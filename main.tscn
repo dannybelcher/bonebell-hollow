@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://c55cm0fja62h3"]
-
-[ext_resource type="PackedScene" uid="uid://kjpmc4oefcnd" path="res://tilemap/layers/ground.tscn" id="1_ig7tw"]
-
-[node name="Main" type="Node2D"]
-
-[node name="Ground" parent="." instance=ExtResource("1_ig7tw")]

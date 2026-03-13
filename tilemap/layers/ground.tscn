@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://kjpmc4oefcnd"]
-
-[sub_resource type="TileSet" id="TileSet_upchj"]
-
-[node name="Ground" type="TileMapLayer"]
-tile_set = SubResource("TileSet_upchj")
