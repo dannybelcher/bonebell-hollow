@@ -1,9 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://736d2ka3w0jq"]
-
-[ext_resource type="Script" path="res://tilemap/layers/ground/ground.gd" id="1_c1s8s"]
-
-[sub_resource type="TileSet" id="TileSet_upchj"]
-
-[node name="Ground" type="TileMapLayer"]
-tile_set = SubResource("TileSet_upchj")
-script = ExtResource("1_c1s8s")

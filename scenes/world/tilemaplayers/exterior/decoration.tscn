@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://cxakytad1uxeb"]
+
+[node name="Ground" type="TileMapLayer"]
