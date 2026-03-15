@@ -1,0 +1,70 @@
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://pf0vr0v7usu8"]
+
+[ext_resource type="FontFile" uid="uid://ydijlkgetwbt" path="res://assets/ui/Fonts/CuteFantasy-5x9.ttf" id="1_vf4fy"]
+[ext_resource type="Texture2D" uid="uid://brq6tiwwosnh8" path="res://assets/ui/UI_Buttons.png" id="2_tljjm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p80ec"]
+texture = ExtResource("2_tljjm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(65, 67, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tljjm"]
+texture = ExtResource("2_tljjm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(65, 19, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vf4fy"]
+texture = ExtResource("2_tljjm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(33, 18, 30, 13)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_laso1"]
+texture = ExtResource("2_tljjm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(1, 17, 30, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oa6i2"]
+texture = ExtResource("2_tljjm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(65, 19, 30, 12)
+
+[resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("1_vf4fy")
+Button/styles/disabled = SubResource("StyleBoxTexture_p80ec")
+Button/styles/focus = SubResource("StyleBoxTexture_tljjm")
+Button/styles/hover = SubResource("StyleBoxTexture_vf4fy")
+Button/styles/normal = SubResource("StyleBoxTexture_laso1")
+Button/styles/pressed = SubResource("StyleBoxTexture_oa6i2")
