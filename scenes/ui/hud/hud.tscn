@@ -11,11 +11,39 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bngdn")
 
-[node name="Button" type="Button" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TabContainer" type="TabContainer" parent="."]
 layout_mode = 0
-offset_left = 152.0
-offset_top = 200.0
-offset_right = 876.0
-offset_bottom = 363.0
+offset_right = 456.0
+offset_bottom = 325.0
+current_tab = 0
+
+[node name="Container" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Button2" type="Button" parent="TabContainer/Container"]
+layout_mode = 2
+text = "TEst
+"
+
+[node name="Button" type="Button" parent="TabContainer/Container"]
+layout_mode = 2
+text = "TEst
+"
+
+[node name="Container2" type="VBoxContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Button2" type="Button" parent="TabContainer/Container2"]
+layout_mode = 2
+text = "TEst
+"
+
+[node name="Button" type="Button" parent="TabContainer/Container2"]
+layout_mode = 2
 text = "TEst
 "
