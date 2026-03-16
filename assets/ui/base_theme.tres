@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=40 format=3 uid="uid://pf0vr0v7usu8"]
+[gd_resource type="Theme" load_steps=54 format=3 uid="uid://pf0vr0v7usu8"]
 
 [ext_resource type="FontFile" uid="uid://ydijlkgetwbt" path="res://assets/ui/Fonts/CuteFantasy-5x9.ttf" id="1_vf4fy"]
 [ext_resource type="Texture2D" uid="uid://brq6tiwwosnh8" path="res://assets/ui/UI_Buttons.png" id="2_tljjm"]
@@ -47,6 +47,48 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(65, 19, 30, 12)
 
+[sub_resource type="ImageTexture" id="ImageTexture_my0ym"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ws32a"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 2, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i50jp"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 2, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1w4a"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 2, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i14yb"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(129, 2, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_laeyf"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(129, 2, 30, 12)
+
 [sub_resource type="DPITexture" id="DPITexture_pnpxf"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M1 0h2v16H1z\"/></svg>
 "
@@ -82,6 +124,30 @@ texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 16.0
 region_rect = Rect2(58, 10, 28, 31)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5dx1"]
+texture = ExtResource("3_tljjm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(58, 10, 28, 31)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ig5r"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(129, 2, 30, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_abtee"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 2, 30, 12)
 
 [sub_resource type="DPITexture" id="DPITexture_tljjm"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"#fefffe\" fill-opacity=\".75\"/><path fill=\"none\" stroke=\"#1a1a1a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".65\" stroke-width=\"2\" d=\"m9 5-3 3 3 3\"/></svg>
@@ -216,6 +282,46 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dkdup"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 17, 14, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lcygd"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 17, 14, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n4fsj"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 17, 14, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sut7a"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(129, 17, 14, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hgmfl"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(129, 17, 14, 30)
+
 [sub_resource type="DPITexture" id="DPITexture_xyr27"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"4\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M0 3V1h16v2z\"/></svg>
 "
@@ -269,6 +375,17 @@ Button/styles/focus = SubResource("StyleBoxTexture_tljjm")
 Button/styles/hover = SubResource("StyleBoxTexture_vf4fy")
 Button/styles/normal = SubResource("StyleBoxTexture_laso1")
 Button/styles/pressed = SubResource("StyleBoxTexture_oa6i2")
+HScrollBar/icons/decrement = SubResource("ImageTexture_my0ym")
+HScrollBar/icons/decrement_highlight = SubResource("ImageTexture_my0ym")
+HScrollBar/icons/decrement_pressed = SubResource("ImageTexture_my0ym")
+HScrollBar/icons/increment = SubResource("ImageTexture_my0ym")
+HScrollBar/icons/increment_highlight = SubResource("ImageTexture_my0ym")
+HScrollBar/icons/increment_pressed = SubResource("ImageTexture_my0ym")
+HScrollBar/styles/grabber = SubResource("StyleBoxTexture_ws32a")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_i50jp")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_e1w4a")
+HScrollBar/styles/scroll = SubResource("StyleBoxTexture_i14yb")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxTexture_laeyf")
 HSlider/constants/center_grabber = 0
 HSlider/constants/grabber_offset = 0
 HSlider/constants/tick_offset = 0
@@ -280,6 +397,14 @@ HSlider/styles/grabber_area = SubResource("StyleBoxTexture_xyr27")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_7jway")
 HSlider/styles/slider = SubResource("StyleBoxTexture_nh3kd")
 Panel/styles/panel = SubResource("StyleBoxTexture_my0ym")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_k5dx1")
+ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
+ProgressBar/constants/outline_size = 0
+ProgressBar/font_sizes/font_size = 16
+ProgressBar/fonts/font = ExtResource("1_vf4fy")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_6ig5r")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_abtee")
 TabContainer/colors/drop_mark_color = Color(1, 1, 1, 1)
 TabContainer/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 TabContainer/colors/font_hovered_color = Color(0.95, 0.95, 0.95, 1)
@@ -329,6 +454,17 @@ TextEdit/icons/tab = SubResource("DPITexture_j05jc")
 TextEdit/styles/focus = SubResource("StyleBoxTexture_pnpxf")
 TextEdit/styles/normal = SubResource("StyleBoxTexture_g2hsx")
 TextEdit/styles/read_only = SubResource("StyleBoxFlat_0rbh8")
+VScrollBar/icons/decrement = SubResource("ImageTexture_my0ym")
+VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_my0ym")
+VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_my0ym")
+VScrollBar/icons/increment = SubResource("ImageTexture_my0ym")
+VScrollBar/icons/increment_highlight = SubResource("ImageTexture_my0ym")
+VScrollBar/icons/increment_pressed = SubResource("ImageTexture_my0ym")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_dkdup")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_lcygd")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_n4fsj")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_sut7a")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxTexture_hgmfl")
 VSlider/constants/center_grabber = 0
 VSlider/constants/grabber_offset = 0
 VSlider/constants/tick_offset = 0
