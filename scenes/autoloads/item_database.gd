@@ -5,6 +5,15 @@ var FILE_CLASS_MAP = {
 	"res://resources/items/weapons.json":  WeaponData,
 }
 
+const CATEGORY_ICONS = {
+	"seed":    "res://assets/farming/seeds/seed_icon.png",
+	"crop":    "res://assets/farming/crops/crop_icon.png",
+	"weapon":  "res://assets/ui/icons/weapon_icon.png",
+	"armor":   "res://assets/ui/icons/armor_icon.png",
+	"potion":  "res://assets/ui/icons/potion_icon.png",
+	"misc":    "res://assets/ui/icons/misc_icon.png",
+}
+
 var _items: Dictionary = {}
 var _cache: Dictionary = {}
 
@@ -37,7 +46,7 @@ func get_seed(id: String) -> SeedData:
 
 func get_weapon(id: String) -> WeaponData:
 	return _items.get(id, null) as WeaponData
-
+	
 func get_icon(id: String) -> Texture2D:
 	var cache_key = "icon_" + id
 	if _cache.has(cache_key):
@@ -50,13 +59,14 @@ func get_icon(id: String) -> Texture2D:
 		path = item.icon
 	else:
 		var category = item.category if item else "misc"
+		path = CATEGORY_ICONS.get(category, CATEGORY_ICONS["misc"])
 
 	if ResourceLoader.exists(path):
 		_cache[cache_key] = load(path)
 		return _cache[cache_key]
 
 	push_warning("ItemDatabase: icon not found for item: %s" % id)
-	return null 
+	return null
 
 func query(filters: Dictionary) -> Array[ItemData]:
 	var results: Array[ItemData] = []
@@ -71,11 +81,11 @@ func query(filters: Dictionary) -> Array[ItemData]:
 			results.append(item)
 	return results
 
-func get_seeds_by_season(season: String) -> Array[SeedData]:
+func get_seeds_by_season(season: int) -> Array[SeedData]:
 	var results: Array[SeedData] = []
 	for id in _items:
 		var item = _items[id]
-		if item is SeedData and (item.season == season or item.season == "any"):
+		if item is SeedData and item.can_grow_in_season(season):
 			results.append(item)
 	return results
 
@@ -83,7 +93,15 @@ func get_seeds_by_region(region: String) -> Array[SeedData]:
 	var results: Array[SeedData] = []
 	for id in _items:
 		var item = _items[id]
-		if item is SeedData and (item.region == region or item.region == "any"):
+		if item is SeedData and (item.region == region or item.region == "common"):
+			results.append(item)
+	return results
+
+func get_seeds_by_season_and_region(season: int, region: String) -> Array[SeedData]:
+	var results: Array[SeedData] = []
+	for id in _items:
+		var item = _items[id]
+		if item is SeedData and item.can_grow_in_season(season) and (item.region == region or item.region == "common"):
 			results.append(item)
 	return results
 
