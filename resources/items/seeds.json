@@ -1,0 +1,62 @@
+[
+	{
+		"id": "wheat_seed",
+		"name": "Wheat Seed",
+		"category": "seed",
+		"value": 5,
+		"stack_size": 99,
+		"grows_into": "wheat",
+		"grow_time": 120.0,
+		"season": "spring",
+		"region": "any",
+		"growth_stages": 4
+	},
+	{
+		"id": "carrot_seed",
+		"name": "Carrot Seed",
+		"category": "seed",
+		"value": 8,
+		"stack_size": 99,
+		"grows_into": "carrot",
+		"grow_time": 180.0,
+		"season": "spring",
+		"region": "human",
+		"growth_stages": 3
+	},
+	{
+		"id": "sunflower_seed",
+		"name": "Sunflower Seed",
+		"category": "seed",
+		"value": 12,
+		"stack_size": 99,
+		"grows_into": "sunflower",
+		"grow_time": 240.0,
+		"season": "summer",
+		"region": "any",
+		"growth_stages": 5
+	},
+	{
+		"id": "pumpkin_seed",
+		"name": "Pumpkin Seed",
+		"category": "seed",
+		"value": 15,
+		"stack_size": 99,
+		"grows_into": "pumpkin",
+		"grow_time": 300.0,
+		"season": "fall",
+		"region": "human",
+		"growth_stages": 4
+	},
+	{
+		"id": "moonbloom_seed",
+		"name": "Moonbloom Seed",
+		"category": "seed",
+		"value": 40,
+		"stack_size": 50,
+		"grows_into": "moonbloom",
+		"grow_time": 600.0,
+		"season": "winter",
+		"region": "elven",
+		"growth_stages": 6
+	}
+]

@@ -1,0 +1,32 @@
+class_name WeaponInstance
+extends ItemInstance
+
+var damage_modifier: float
+var current_durability: float
+
+func get_damage() -> int:
+	var base = (get_data() as WeaponData).damage
+	return base + int(damage_modifier)
+
+func use():
+	current_durability -= 0.01
+	if current_durability <= 0.0:
+		current_durability = 0.0
+
+func is_broken() -> bool:
+	return current_durability <= 0.0
+
+func to_dict() -> Dictionary:
+	var data = super.to_dict()
+	data["damage_modifier"]    = damage_modifier
+	data["current_durability"] = current_durability
+	return data
+
+static func from_dict(data: Dictionary) -> WeaponInstance:
+	var instance = WeaponInstance.new()
+	instance.id                = data.get("id", "")
+	instance.quantity          = data.get("quantity", 1)
+	instance.quality           = data.get("quality", 1)
+	instance.damage_modifier   = data.get("damage_modifier", 0.0)
+	instance.current_durability = data.get("current_durability", 1.0)
+	return instance

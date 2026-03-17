@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=54 format=3 uid="uid://pf0vr0v7usu8"]
+[gd_resource type="Theme" load_steps=57 format=3 uid="uid://pf0vr0v7usu8"]
 
 [ext_resource type="FontFile" uid="uid://ydijlkgetwbt" path="res://assets/ui/Fonts/CuteFantasy-5x9.ttf" id="1_vf4fy"]
 [ext_resource type="Texture2D" uid="uid://brq6tiwwosnh8" path="res://assets/ui/UI_Buttons.png" id="2_tljjm"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c2s3mlyp4qpcn" path="res://assets/ui/UI_Frames.png" id="3_tljjm"]
 [ext_resource type="Texture2D" uid="uid://cg7n7fsp5dnb8" path="res://assets/ui/ui_slider_disabled_icon.png" id="4_laso1"]
 [ext_resource type="Texture2D" uid="uid://be8bxg0iwma01" path="res://assets/ui/UI_Sliders.png" id="5_uu71a"]
+[ext_resource type="FontFile" uid="uid://deu5hy8s1wrtp" path="res://assets/ui/Fonts/m5x7.ttf" id="6_laso1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p80ec"]
 texture = ExtResource("2_tljjm")
@@ -117,6 +118,29 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(129, 2, 30, 12)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uu71a"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ig5r"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_my0ym"]
 texture = ExtResource("3_tljjm")
 texture_margin_left = 8.0
@@ -135,18 +159,18 @@ region_rect = Rect2(58, 10, 28, 31)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ig5r"]
 texture = ExtResource("5_uu71a")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 region_rect = Rect2(200, 85, 32, 6)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_abtee"]
 texture = ExtResource("5_uu71a")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 region_rect = Rect2(152, 85, 32, 6)
 
 [sub_resource type="DPITexture" id="DPITexture_tljjm"]
@@ -396,6 +420,18 @@ HSlider/icons/tick = SubResource("DPITexture_pnpxf")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_xyr27")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_7jway")
 HSlider/styles/slider = SubResource("StyleBoxTexture_nh3kd")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 2
+Label/constants/outline_size = 1
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("6_laso1")
+Label/styles/focus = SubResource("StyleBoxFlat_uu71a")
+Label/styles/normal = SubResource("StyleBoxEmpty_6ig5r")
 Panel/styles/panel = SubResource("StyleBoxTexture_my0ym")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_k5dx1")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
