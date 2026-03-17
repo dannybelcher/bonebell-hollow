@@ -1,0 +1,275 @@
+[
+  {
+    "id": "aster",
+    "name": "Aster",
+    "category": "crop",
+    "value": 70,
+    "stack_size": 99
+  },
+  {
+    "id": "bok_choy",
+    "name": "Bok Choy",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "dahlia",
+    "name": "Dahlia",
+    "category": "crop",
+    "value": 85,
+    "stack_size": 99
+  },
+  {
+    "id": "marguerite",
+    "name": "Marguerite",
+    "category": "crop",
+    "value": 65,
+    "stack_size": 99
+  },
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin",
+    "category": "crop",
+    "value": 215,
+    "stack_size": 99
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "category": "crop",
+    "value": 110,
+    "stack_size": 99
+  },
+  {
+    "id": "soybean",
+    "name": "Soybean",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "beet",
+    "name": "Beet",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "yam",
+    "name": "Yam",
+    "category": "crop",
+    "value": 155,
+    "stack_size": 99
+  },
+  {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "category": "crop",
+    "value": 175,
+    "stack_size": 99
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "category": "crop",
+    "value": 10,
+    "stack_size": 99
+  },
+  {
+    "id": "cauliflower",
+    "name": "Cauliflower",
+    "category": "crop",
+    "value": 190,
+    "stack_size": 99
+  },
+  {
+    "id": "daffodil",
+    "name": "Daffodil",
+    "category": "crop",
+    "value": 40,
+    "stack_size": 99
+  },
+  {
+    "id": "daisy",
+    "name": "Daisy",
+    "category": "crop",
+    "value": 60,
+    "stack_size": 99
+  },
+  {
+    "id": "lavender",
+    "name": "Lavender",
+    "category": "crop",
+    "value": 95,
+    "stack_size": 99
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "category": "crop",
+    "value": 100,
+    "stack_size": 99
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "category": "crop",
+    "value": 20,
+    "stack_size": 99
+  },
+  {
+    "id": "tulip",
+    "name": "Tulip",
+    "category": "crop",
+    "value": 50,
+    "stack_size": 99
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "category": "crop",
+    "value": 25,
+    "stack_size": 99
+  },
+  {
+    "id": "asparagus",
+    "name": "Asparagus",
+    "category": "crop",
+    "value": 30,
+    "stack_size": 99
+  },
+  {
+    "id": "shallot",
+    "name": "Shallot",
+    "category": "crop",
+    "value": 85,
+    "stack_size": 99
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "category": "crop",
+    "value": 5,
+    "stack_size": 99
+  },
+  {
+    "id": "bell_pepper",
+    "name": "Bell Pepper",
+    "category": "crop",
+    "value": 10,
+    "stack_size": 99
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "honeydew",
+    "name": "Honeydew",
+    "category": "crop",
+    "value": 175,
+    "stack_size": 99
+  },
+  {
+    "id": "lily",
+    "name": "Lily",
+    "category": "crop",
+    "value": 110,
+    "stack_size": 99
+  },
+  {
+    "id": "marigold",
+    "name": "Marigold",
+    "category": "crop",
+    "value": 60,
+    "stack_size": 99
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple",
+    "category": "crop",
+    "value": 100,
+    "stack_size": 99
+  },
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "category": "crop",
+    "value": 70,
+    "stack_size": 99
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "category": "crop",
+    "value": 200,
+    "stack_size": 99
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "category": "crop",
+    "value": 30,
+    "stack_size": 99
+  },
+  {
+    "id": "corn",
+    "name": "Corn",
+    "category": "crop",
+    "value": 25,
+    "stack_size": 99
+  },
+  {
+    "id": "eggplant",
+    "name": "Eggplant",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "category": "crop",
+    "value": 20,
+    "stack_size": 99
+  },
+  {
+    "id": "leek",
+    "name": "Leek",
+    "category": "crop",
+    "value": 35,
+    "stack_size": 99
+  },
+  {
+    "id": "radish",
+    "name": "Radish",
+    "category": "crop",
+    "value": 15,
+    "stack_size": 99
+  },
+  {
+    "id": "snowdrop",
+    "name": "Snowdrop",
+    "category": "crop",
+    "value": 70,
+    "stack_size": 99
+  },
+  {
+    "id": "turnip",
+    "name": "Turnip",
+    "category": "crop",
+    "value": 20,
+    "stack_size": 99
+  }
+]
