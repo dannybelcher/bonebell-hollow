@@ -1,8 +1,9 @@
 extends Node
 
 var FILE_CLASS_MAP = {
-	"res://resources/items/seeds.json":      SeedData,
-	"res://resources/items/weapons.json":  WeaponData,
+	"res://resources/items/farming/seeds/seeds.json": SeedData,
+	"res://resources/items/equipment/weapons/weapons.json": WeaponData,
+	"res://resources/items/equipment/tools/tools.json": ItemData
 }
 
 const CATEGORY_ICONS = {

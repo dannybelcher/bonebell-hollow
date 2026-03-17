@@ -1,0 +1,44 @@
+[
+	{
+		"id": "hoe",
+		"name": "Hoe",
+		"category": "tool",
+		"value": -1,
+		"stack_size": 1
+	},
+	{
+		"id": "axe",
+		"name": "Axe",
+		"category": "tool",
+		"value": -1,
+		"stack_size": 1
+	},
+	{
+		"id": "watering_can",
+		"name": "Watering Can",
+		"category": "tool",
+		"value": -1,
+		"stack_size": 1
+	},
+	{
+		"id": "fishing_rod",
+		"name": "Fishing Rod",
+		"category": "tool",
+		"value": -1,
+		"stack_size": 1
+	},
+	{
+		"id": "pickaxe",
+		"name": "Pickaxe",
+		"category": "tool",
+		"value": -1,
+		"stack_size": 1
+	},
+	{
+		"id": "sickle",
+		"name": "Sickle",
+		"category": "tool",
+		"value": -1,
+		"stack_size": 1
+	}
+]
