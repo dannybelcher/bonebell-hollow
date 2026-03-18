@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.5", "Forward Plus")
 GameManager="*res://scenes/autoloads/game_manager.gd"
 ItemDatabase="*res://scenes/autoloads/item_database.gd"
 InventoryManager="*res://scenes/autoloads/inventory_manager.gd"
+InputManager="*res://scenes/autoloads/input_manager.gd"
 
 [display]
 

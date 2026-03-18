@@ -1,6 +1,7 @@
 extends Node
 
 signal inventory_changed
+signal used_item(item: ItemInstance)
 
 const SAVE_FILE = "inventory_saved_data.json"
 
@@ -142,7 +143,7 @@ func get_active_item() -> ItemInstance:
 func use_active_item() -> void:
 	if get_active_item() == null:
 		return
-	remove_item_at("hotbar", active_hotbar_slot, 1)
+	used_item.emit(get_active_item())
 
 func save() -> void:
 	var data = {
