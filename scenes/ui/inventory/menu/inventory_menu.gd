@@ -6,7 +6,6 @@ extends Control
 var _dragged_item:  ItemInstance = null
 var _drag_preview:  Control      = null
 
-
 func _ready() -> void:
 	InventoryManager.initialize(
 		hotbar.get_child_count(),
@@ -17,7 +16,6 @@ func _ready() -> void:
 	InventoryManager.inventory_changed.connect(_refresh)
 	_refresh()
 
-
 func _connect_slots(grid: GridContainer, inventory: String) -> void:
 	for i in grid.get_child_count():
 		var slot = grid.get_child(i)
@@ -26,11 +24,9 @@ func _connect_slots(grid: GridContainer, inventory: String) -> void:
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.gui_input.connect(func(event): _on_slot_input(event, slot))
 
-
 func _refresh() -> void:
 	_refresh_grid(hotbar,   InventoryManager.hotbar_inventory,   "hotbar")
 	_refresh_grid(backpack, InventoryManager.backpack_inventory, "backpack")
-
 
 func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void:
 	var children = grid.get_children()
@@ -58,7 +54,6 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 				var panel: Panel = slot_node.get_node_or_null("Panel")
 				if panel: panel.modulate = Color.WHITE
 
-
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed:
 		return
@@ -77,7 +72,6 @@ func _on_slot_input(event: InputEvent, slot: Control) -> void:
 				_start_drag(inventory, index, true)
 			else:
 				_finish_drag(inventory, index)
-
 
 func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
 	_dragged_item = InventoryManager.begin_drag(inventory, index, half_stack)
@@ -118,11 +112,9 @@ func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
 
 	add_child(_drag_preview)
 
-
 func _finish_drag(to_inv: String, to_idx: int) -> void:
 	InventoryManager.drop_drag(_dragged_item, to_inv, to_idx)
 	_clear_drag()
-
 
 func _clear_drag() -> void:
 	_dragged_item = null
@@ -130,11 +122,9 @@ func _clear_drag() -> void:
 		_drag_preview.queue_free()
 		_drag_preview = null
 
-
 func _process(_delta: float) -> void:
 	if _drag_preview:
 		_drag_preview.global_position = get_global_mouse_position() + Vector2(8, 8)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and _dragged_item != null:
@@ -148,7 +138,6 @@ func _on_button_pressed() -> void:
 	instance.quantity = 1
 	instance.quality = 1
 	InventoryManager.add_item(instance)
-
 
 func _on_button_2_pressed() -> void:
 	InventoryManager.use_active_item()
