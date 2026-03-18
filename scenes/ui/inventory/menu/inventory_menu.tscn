@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3 uid="uid://cj0l6nr7idpig"]
+
+[ext_resource type="Script" uid="uid://djq20ehvgr4go" path="res://scenes/ui/inventory/menu/inventory_menu.gd" id="1_k1hny"]
+[ext_resource type="PackedScene" uid="uid://cx415gf8ysl5" path="res://scenes/ui/inventory/item_slot/item_slot.tscn" id="2_sfr5x"]
+
+[node name="InventoryMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_k1hny")
+
+[node name="Backpack" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_bottom = 20.0
+columns = 3
+
+[node name="ItemSlot" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot2" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot3" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot4" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot5" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot6" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="Hotbar" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 128.0
+offset_right = 144.0
+offset_bottom = 260.0
+
+[node name="ItemSlot5" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot6" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot7" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot8" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot9" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot10" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 56.0
+offset_right = 239.0
+offset_bottom = 91.0
+text = "add item"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 96.0
+offset_right = 239.0
+offset_bottom = 131.0
+text = "use item"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

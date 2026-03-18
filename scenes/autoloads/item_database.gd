@@ -53,20 +53,32 @@ func get_icon(id: String) -> Texture2D:
 	var cache_key = "icon_" + id
 	if _cache.has(cache_key):
 		return _cache[cache_key]
-
+ 
 	var item = get_item(id)
+ 
+	if item is SeedData:
+		var crop_id = id.replace("_seed", "")
+		var path    = "res://assets/farming/crops/%s.png" % crop_id
+		if ResourceLoader.exists(path):
+			var atlas         = AtlasTexture.new()
+			atlas.atlas       = load(path)
+			atlas.region      = Rect2(Vector2(0, 16), Vector2i(16, 16))
+			_cache[cache_key] = atlas
+			return atlas
+		push_warning("ItemDatabase: seed icon not found for: %s at %s" % [id, path])
+		return null
+ 
 	var path = ""
-
 	if item and item.icon != "":
 		path = item.icon
 	else:
 		var category = item.category if item else "misc"
 		path = CATEGORY_ICONS.get(category, CATEGORY_ICONS["misc"])
-
+ 
 	if ResourceLoader.exists(path):
 		_cache[cache_key] = load(path)
 		return _cache[cache_key]
-
+ 
 	push_warning("ItemDatabase: icon not found for item: %s" % id)
 	return null
 
@@ -80,38 +92,6 @@ func query(filters: Dictionary) -> Array[ItemData]:
 				is_match = false
 				break
 		if is_match:
-			results.append(item)
-	return results
-
-func get_seeds_by_season(season: int) -> Array[SeedData]:
-	var results: Array[SeedData] = []
-	for id in _items:
-		var item = _items[id]
-		if item is SeedData and item.can_grow_in_season(season):
-			results.append(item)
-	return results
-
-func get_seeds_by_region(region: String) -> Array[SeedData]:
-	var results: Array[SeedData] = []
-	for id in _items:
-		var item = _items[id]
-		if item is SeedData and (item.region == region or item.region == "common"):
-			results.append(item)
-	return results
-
-func get_seeds_by_season_and_region(season: int, region: String) -> Array[SeedData]:
-	var results: Array[SeedData] = []
-	for id in _items:
-		var item = _items[id]
-		if item is SeedData and item.can_grow_in_season(season) and (item.region == region or item.region == "common"):
-			results.append(item)
-	return results
-
-func get_weapons_by_type(weapon_type: String) -> Array[WeaponData]:
-	var results: Array[WeaponData] = []
-	for id in _items:
-		var item = _items[id]
-		if item is WeaponData and item.weapon_type == weapon_type:
 			results.append(item)
 	return results
 

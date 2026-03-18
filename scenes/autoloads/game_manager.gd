@@ -12,6 +12,8 @@ enum Season {
 
 var season = Season.SPRING
 
+var save_path: String = "res://resources/saves/save_1/"
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("up"):
 		advance_season()
