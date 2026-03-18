@@ -56,7 +56,7 @@ func get_icon(id: String) -> Texture2D:
  
 	var item = get_item(id)
  
-	if item is SeedData:
+	if item.category == "seed":
 		var crop_id = id.replace("_seed", "")
 		var path    = "res://assets/farming/crops/%s.png" % crop_id
 		if ResourceLoader.exists(path):
@@ -67,7 +67,19 @@ func get_icon(id: String) -> Texture2D:
 			return atlas
 		push_warning("ItemDatabase: seed icon not found for: %s at %s" % [id, path])
 		return null
- 
+		
+	if item.category == "crop":
+		var crop_id = id.replace("_seed", "")
+		var path    = "res://assets/farming/crops/%s.png" % crop_id
+		if ResourceLoader.exists(path):
+			var atlas         = AtlasTexture.new()
+			atlas.atlas       = load(path)
+			atlas.region      = Rect2(Vector2(16, 16), Vector2i(16, 16))
+			_cache[cache_key] = atlas
+			return atlas
+		push_warning("ItemDatabase: crop icon not found for: %s at %s" % [id, path])
+		return null
+		
 	var path = ""
 	if item and item.icon != "":
 		path = item.icon

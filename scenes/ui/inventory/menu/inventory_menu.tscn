@@ -116,3 +116,12 @@ layout_mode = 2
 
 [node name="ItemSlot16" parent="Hotbar" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 168.0
+offset_right = 392.0
+offset_bottom = 200.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

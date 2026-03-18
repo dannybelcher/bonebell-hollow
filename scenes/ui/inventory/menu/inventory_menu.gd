@@ -11,6 +11,7 @@ func _ready() -> void:
 		hotbar.get_child_count(),
 		backpack.get_child_count()
 	)
+	
 	_connect_slots(hotbar,   "hotbar")
 	_connect_slots(backpack, "backpack")
 	InventoryManager.inventory_changed.connect(_refresh)
@@ -78,6 +79,32 @@ func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
 	if _dragged_item == null:
 		return
 
+	_make_preview()
+
+func _finish_drag(to_inv: String, to_idx: int) -> void:
+	var result = InventoryManager.drop_drag(_dragged_item, to_inv, to_idx)
+	if result != null:
+		_dragged_item = result
+		_update_drag_preview()
+	else:
+		_clear_drag()
+
+func _clear_drag() -> void:
+	_dragged_item = null
+	if _drag_preview:
+		_drag_preview.queue_free()
+		_drag_preview = null
+		
+func _update_drag_preview() -> void:
+	if _drag_preview:
+		_drag_preview.queue_free()
+		_drag_preview = null
+	if _dragged_item == null:
+		return
+		
+	_make_preview()
+	
+func _make_preview():
 	_drag_preview              = Control.new()
 	_drag_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.custom_minimum_size = Vector2(16, 16)
@@ -111,17 +138,6 @@ func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
 	_drag_preview.add_child(quality)
 
 	add_child(_drag_preview)
-
-func _finish_drag(to_inv: String, to_idx: int) -> void:
-	InventoryManager.drop_drag(_dragged_item, to_inv, to_idx)
-	_clear_drag()
-
-func _clear_drag() -> void:
-	_dragged_item = null
-	if _drag_preview:
-		_drag_preview.queue_free()
-		_drag_preview = null
-
 func _process(_delta: float) -> void:
 	if _drag_preview:
 		_drag_preview.global_position = get_global_mouse_position() + Vector2(8, 8)

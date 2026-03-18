@@ -1,7 +1,7 @@
 extends Node
 
 signal inventory_changed
-signal used_item(item: ItemInstance)
+signal use_item(item: ItemInstance)
 
 const SAVE_FILE = "inventory_saved_data.json"
 
@@ -14,6 +14,8 @@ var _drag_index:  int    = -1
 var active_hotbar_slot: int = 0
 
 func initialize(h_size: int, b_size: int) -> void:
+	GameManager.save_game.connect(save)
+
 	hotbar_size   = h_size
 	backpack_size = b_size
 
@@ -21,6 +23,7 @@ func initialize(h_size: int, b_size: int) -> void:
 		hotbar_inventory = _empty_slots(hotbar_size)
 	if backpack_inventory.size() != backpack_size:
 		backpack_inventory = _empty_slots(backpack_size)
+	load_data()
 
 func add_item(instance: ItemInstance) -> bool:
 	var remaining = instance.quantity
@@ -91,33 +94,46 @@ func begin_drag(inventory: String, index: int, half_stack: bool = false) -> Item
 		inventory_changed.emit()
 		return dragged
 
-func drop_drag(dragged: ItemInstance, to_inv: String, to_idx: int) -> void:
+func drop_drag(dragged: ItemInstance, to_inv: String, to_idx: int) -> ItemInstance:
 	if dragged == null:
-		return
+		return null
 
-	var to_slots = _get_slots(to_inv)
-	var to_item  = to_slots[to_idx]
+	var to_slots  = _get_slots(to_inv)
+	var to_item   = to_slots[to_idx]
+
+	var drop_amount = dragged.quantity
 
 	if to_item == null:
-		to_slots[to_idx] = dragged
+		if drop_amount < dragged.quantity:
+			var placed      = _clone_instance(dragged)
+			placed.quantity = drop_amount
+			to_slots[to_idx] = placed
+			dragged.quantity -= drop_amount
+		else:
+			to_slots[to_idx] = dragged
+			dragged = null
 	elif _can_stack(dragged, to_item):
 		var space    = _get_stack_size(to_item) - to_item.quantity
-		var transfer = min(space, dragged.quantity)
+		var transfer = min(space, drop_amount)
 		to_item.quantity  += transfer
 		dragged.quantity  -= transfer
 		if dragged.quantity > 0:
 			add_item(dragged)
+			dragged = null
 	else:
 		to_slots[to_idx] = dragged
-		var from_slots = _get_slots(_drag_source)
-		if _drag_index >= 0 and from_slots[_drag_index] == null:
-			from_slots[_drag_index] = to_item
-		else:
-			add_item(to_item)
+		dragged = to_item
+		inventory_changed.emit()
+		return dragged
 
-	_drag_source = ""
-	_drag_index  = -1
+	if dragged == null or dragged.quantity <= 0:
+		_drag_source = ""
+		_drag_index  = -1
+		inventory_changed.emit()
+		return null
+
 	inventory_changed.emit()
+	return dragged
 
 func cancel_drag(dragged: ItemInstance) -> void:
 	if dragged == null:
@@ -143,7 +159,7 @@ func get_active_item() -> ItemInstance:
 func use_active_item() -> void:
 	if get_active_item() == null:
 		return
-	used_item.emit(get_active_item())
+	use_item.emit(get_active_item())
 
 func save() -> void:
 	var data = {
