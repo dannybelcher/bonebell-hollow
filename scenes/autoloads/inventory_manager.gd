@@ -12,6 +12,7 @@ var backpack_inventory: Array = []
 var _drag_source: String = ""
 var _drag_index:  int    = -1
 var active_hotbar_slot: int = 0
+var is_open: bool = false
 
 func initialize(h_size: int, b_size: int) -> void:
 	GameManager.save_game.connect(save)
