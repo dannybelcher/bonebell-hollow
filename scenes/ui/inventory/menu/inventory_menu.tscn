@@ -1,7 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://cj0l6nr7idpig"]
+[gd_scene load_steps=5 format=3 uid="uid://cj0l6nr7idpig"]
 
 [ext_resource type="Script" uid="uid://djq20ehvgr4go" path="res://scenes/ui/inventory/menu/inventory_menu.gd" id="1_k1hny"]
+[ext_resource type="Texture2D" uid="uid://c2s3mlyp4qpcn" path="res://assets/ui/UI_Frames.png" id="2_fdtgv"]
 [ext_resource type="PackedScene" uid="uid://cx415gf8ysl5" path="res://scenes/ui/inventory/item_slot/item_slot.tscn" id="2_sfr5x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ym1t"]
+texture = ExtResource("2_fdtgv")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 16.0
+region_rect = Rect2(586, 10, 28, 28)
 
 [node name="InventoryMenu" type="Control"]
 layout_mode = 3
@@ -11,6 +20,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k1hny")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 311.0
+offset_right = 539.0
+offset_bottom = 353.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8ym1t")
+
+[node name="Panel2" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 101.0
+offset_top = 271.0
+offset_right = 539.0
+offset_bottom = 353.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8ym1t")
 
 [node name="Backpack" type="GridContainer" parent="."]
 unique_name_in_owner = true
@@ -119,9 +145,9 @@ layout_mode = 2
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
-offset_left = 320.0
-offset_top = 168.0
-offset_right = 392.0
-offset_bottom = 200.0
+offset_left = 16.0
+offset_top = 312.0
+offset_right = 88.0
+offset_bottom = 344.0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

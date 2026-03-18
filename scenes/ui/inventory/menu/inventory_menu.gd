@@ -39,21 +39,18 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 		var instance = slots[i] if i < slots.size() else null
 
 		if instance == null:
-			if icon:     icon.texture      = null
-			if quantity: quantity.text     = ""
-			if quality:  quality.text      = ""
+			if icon:     icon.texture  = null
+			if quantity: quantity.text = ""
+			if quality:  quality.text  = ""
 		else:
-			var data = ItemDatabase.get_item(instance.id)
-			if icon:     icon.texture      = ItemDatabase.get_icon(instance.id)
-			if quantity: quantity.text     = "x%d" % instance.quantity
-			if quality:  quality.text      = "★%d" % instance.quality
+			if icon:     icon.texture  = ItemDatabase.get_icon(instance.id)
+			if quantity: quantity.text = "x%d" % instance.quantity
+			if quality:  quality.text  = "★%d" % instance.quality
 
-			if inventory == "hotbar" and i == InventoryManager.active_hotbar_slot:
-				var panel: Panel = slot_node.get_node_or_null("Panel")
-				if panel: panel.modulate = Color(1, 0.85, 0.2)
-			else:
-				var panel: Panel = slot_node.get_node_or_null("Panel")
-				if panel: panel.modulate = Color.WHITE
+		if inventory == "hotbar":
+			var indicator = slot_node.get_node_or_null("ActiveIndicator")
+			if indicator:
+				indicator.visible = (i == InventoryManager.active_hotbar_slot)
 
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed:
@@ -148,7 +145,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_clear_drag()
 	if event.is_action_pressed("toggle_inventory"):
 		%Backpack.visible = !%Backpack.visible
-
+		$Panel2.visible = !$Panel2.visible
+	if event.is_action_pressed("toggle_inventory"):
+		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot + 1) % 12)
 func _on_button_pressed() -> void:
 	var instance = ItemInstance.new()
 	
