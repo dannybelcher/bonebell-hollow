@@ -1,8 +1,5 @@
 extends Node2D
 
-signal season_changed(new_season: int)
-signal day_changed(new_day: int)
-
 enum Season {
 	SPRING,
 	SUMMER,
@@ -10,8 +7,10 @@ enum Season {
 	WINTER
 }
 
-var season = Season.SPRING
+signal season_changed(new_season: int)
+signal day_changed(new_day: int)
 
+var season = Season.SPRING
 var save_path: String = "res://resources/saves/save_1/"
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -130,6 +130,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and _dragged_item != null:
 		InventoryManager.cancel_drag(_dragged_item)
 		_clear_drag()
+	if event.is_action_pressed("toggle_inventory"):
+		%Backpack.visible = !%Backpack.visible
 
 func _on_button_pressed() -> void:
 	var instance = ItemInstance.new()

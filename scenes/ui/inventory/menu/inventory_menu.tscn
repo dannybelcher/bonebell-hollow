@@ -5,14 +5,29 @@
 
 [node name="InventoryMenu" type="Control"]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_k1hny")
 
 [node name="Backpack" type="GridContainer" parent="."]
 unique_name_in_owner = true
-layout_mode = 0
-offset_bottom = 20.0
-columns = 3
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -84.0
+offset_right = 214.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+columns = 12
 
 [node name="ItemSlot" parent="Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
@@ -21,6 +36,24 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ItemSlot3" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot7" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot8" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot9" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot10" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot11" parent="Backpack" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot12" parent="Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
 [node name="ItemSlot4" parent="Backpack" instance=ExtResource("2_sfr5x")]
@@ -34,11 +67,19 @@ layout_mode = 2
 
 [node name="Hotbar" type="GridContainer" parent="."]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 104.0
-offset_top = 128.0
-offset_right = 144.0
-offset_bottom = 260.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -44.0
+offset_right = 214.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+columns = 12
 
 [node name="ItemSlot5" parent="Hotbar" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
@@ -56,6 +97,24 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ItemSlot10" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot11" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot12" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot13" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot14" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot15" parent="Hotbar" instance=ExtResource("2_sfr5x")]
+layout_mode = 2
+
+[node name="ItemSlot16" parent="Hotbar" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
 [node name="Button" type="Button" parent="."]
