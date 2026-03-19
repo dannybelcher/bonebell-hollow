@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=57 format=3 uid="uid://pf0vr0v7usu8"]
+[gd_resource type="Theme" load_steps=58 format=3 uid="uid://pf0vr0v7usu8"]
 
 [ext_resource type="FontFile" uid="uid://ydijlkgetwbt" path="res://assets/ui/Fonts/CuteFantasy-5x9.ttf" id="1_vf4fy"]
 [ext_resource type="Texture2D" uid="uid://brq6tiwwosnh8" path="res://assets/ui/UI_Buttons.png" id="2_tljjm"]
@@ -90,6 +90,14 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(129, 2, 30, 12)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l2jhd"]
+texture = ExtResource("5_uu71a")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+region_rect = Rect2(154, 102, 30, 4)
+
 [sub_resource type="DPITexture" id="DPITexture_pnpxf"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M1 0h2v16H1z\"/></svg>
 "
@@ -147,7 +155,7 @@ texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 16.0
-region_rect = Rect2(58, 10, 28, 31)
+region_rect = Rect2(586, 10, 28, 28)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5dx1"]
 texture = ExtResource("3_tljjm")
@@ -410,6 +418,8 @@ HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_i50jp")
 HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_e1w4a")
 HScrollBar/styles/scroll = SubResource("StyleBoxTexture_i14yb")
 HScrollBar/styles/scroll_focus = SubResource("StyleBoxTexture_laeyf")
+HSeparator/constants/separation = 4
+HSeparator/styles/separator = SubResource("StyleBoxTexture_l2jhd")
 HSlider/constants/center_grabber = 0
 HSlider/constants/grabber_offset = 0
 HSlider/constants/tick_offset = 0
@@ -420,11 +430,11 @@ HSlider/icons/tick = SubResource("DPITexture_pnpxf")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_xyr27")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_7jway")
 HSlider/styles/slider = SubResource("StyleBoxTexture_nh3kd")
-Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_color = Color(0, 0, 0, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0)
 Label/constants/line_spacing = 2
-Label/constants/outline_size = 1
+Label/constants/outline_size = 0
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
 Label/constants/shadow_outline_size = 1

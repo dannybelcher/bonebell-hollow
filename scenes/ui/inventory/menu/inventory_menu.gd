@@ -5,6 +5,8 @@ extends Control
 
 var _dragged_item:  ItemInstance = null
 var _drag_preview:  Control      = null
+var _tooltip:       PanelContainer        = null
+
 
 func _ready() -> void:
 	InventoryManager.initialize(
@@ -16,6 +18,7 @@ func _ready() -> void:
 	InventoryManager.inventory_changed.connect(_refresh)
 	_refresh()
 
+
 func _connect_slots(grid: GridContainer, inventory: String) -> void:
 	for i in grid.get_child_count():
 		var slot = grid.get_child(i)
@@ -23,10 +26,14 @@ func _connect_slots(grid: GridContainer, inventory: String) -> void:
 		slot.set_meta("index", i)
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.gui_input.connect(func(event): _on_slot_input(event, slot))
+		slot.mouse_entered.connect(func(): _show_tooltip(slot))
+		slot.mouse_exited.connect(_hide_tooltip)
+
 
 func _refresh() -> void:
 	_refresh_grid(hotbar,   InventoryManager.hotbar_inventory,   "hotbar")
 	_refresh_grid(backpack, InventoryManager.backpack_inventory, "backpack")
+
 
 func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void:
 	var children = grid.get_children()
@@ -38,12 +45,12 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 		var instance = slots[i] if i < slots.size() else null
 
 		if instance == null:
-			if icon:     icon.texture     = null
-			if quantity: quantity.text    = ""
-			if quality:  quality.visible  = false
+			if icon:     icon.texture    = null
+			if quantity: quantity.text   = ""
+			if quality:  quality.visible = false
 		else:
-			if icon:     icon.texture     = ItemDatabase.get_icon(instance.id)
-			if quantity: quantity.text    = "%d" % instance.quantity
+			if icon:     icon.texture    = ItemDatabase.get_icon(instance.id)
+			if quantity: quantity.text   = "%d" % instance.quantity
 			if quality:
 				if instance.quality <= 0:
 					quality.visible = false
@@ -56,6 +63,7 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 			if indicator:
 				indicator.visible = (i == InventoryManager.active_hotbar_slot)
 
+
 func _quality_color(quality: int) -> Color:
 	var colors = [
 		Color.WHITE,
@@ -66,13 +74,71 @@ func _quality_color(quality: int) -> Color:
 	]
 	return colors[clamp(quality, 0, 4)]
 
+func _show_tooltip(slot: Control) -> void:
+	_hide_tooltip()
+	var inventory = slot.get_meta("inventory")
+	var index     = slot.get_meta("index")
+	var slots     = InventoryManager.hotbar_inventory if inventory == "hotbar" else InventoryManager.backpack_inventory
+	var instance  = slots[index] if index < slots.size() else null
+	if instance == null:
+		return
+	var data = ItemDatabase.get_item(instance.id)
+	if data == null:
+		return
+
+	_tooltip              = PanelContainer.new()
+	_tooltip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var vbox              = VBoxContainer.new()
+	vbox.mouse_filter     = Control.MOUSE_FILTER_IGNORE
+	vbox.add_theme_constant_override("separation", 4)
+	_tooltip.add_child(vbox)
+
+	var name_label          = Label.new()
+	name_label.text         = data.name
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(name_label)
+
+	var cat_label           = Label.new()
+	cat_label.text          = data.category.capitalize()
+	cat_label.mouse_filter  = Control.MOUSE_FILTER_IGNORE
+	cat_label.add_theme_font_size_override("font_size", 10)
+	vbox.add_child(cat_label)
+
+	var divider             = HSeparator.new()
+	divider.mouse_filter    = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(divider)
+
+	var desc_label                 = Label.new()
+	desc_label.text                = data.description
+	desc_label.autowrap_mode       = TextServer.AUTOWRAP_WORD_SMART
+	desc_label.custom_minimum_size = Vector2(64, 0)
+	desc_label.mouse_filter        = Control.MOUSE_FILTER_IGNORE
+	desc_label.add_theme_font_size_override("font_size", 10)
+	vbox.add_child(desc_label)
+
+	add_child(_tooltip)
+
+	await get_tree().process_frame
+	var tip_size = _tooltip.size
+	var mouse    = get_global_mouse_position()
+	var screen   = get_viewport().get_visible_rect().size
+	var pos      = mouse + Vector2(12, 12)
+	pos.x        = min(pos.x, screen.x - tip_size.x)
+	pos.y        = min(pos.y, screen.y - tip_size.y)
+	_tooltip.global_position = pos
+		
+func _hide_tooltip() -> void:
+	if _tooltip:
+		_tooltip.queue_free()
+		_tooltip = null
+
+
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed or not InventoryManager.is_open:
 		return
-
 	var inventory = slot.get_meta("inventory")
 	var index     = slot.get_meta("index")
-
 	match event.button_index:
 		MOUSE_BUTTON_LEFT:
 			if _dragged_item == null:
@@ -85,11 +151,14 @@ func _on_slot_input(event: InputEvent, slot: Control) -> void:
 			else:
 				_finish_drag(inventory, index)
 
+
 func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
+	_hide_tooltip()
 	_dragged_item = InventoryManager.begin_drag(inventory, index, half_stack)
 	if _dragged_item == null:
 		return
 	_make_preview()
+
 
 func _finish_drag(to_inv: String, to_idx: int) -> void:
 	var result = InventoryManager.drop_drag(_dragged_item, to_inv, to_idx)
@@ -99,11 +168,13 @@ func _finish_drag(to_inv: String, to_idx: int) -> void:
 	else:
 		_clear_drag()
 
+
 func _clear_drag() -> void:
 	_dragged_item = null
 	if _drag_preview:
 		_drag_preview.queue_free()
 		_drag_preview = null
+
 
 func _update_drag_preview() -> void:
 	if _drag_preview:
@@ -112,6 +183,7 @@ func _update_drag_preview() -> void:
 	if _dragged_item == null:
 		return
 	_make_preview()
+
 
 func _make_preview() -> void:
 	_drag_preview              = Control.new()
@@ -137,22 +209,24 @@ func _make_preview() -> void:
 	quantity.mouse_filter   = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quantity)
 
-	var quality           = TextureRect.new()
-	quality.texture       = ItemDatabase.get_icon(_dragged_item.id)
-	quality.modulate      = _quality_color(_dragged_item.quality)
-	quality.expand_mode   = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
-	quality.stretch_mode  = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	quality.offset_top    = -8
-	quality.offset_left   = 16
+	var quality             = TextureRect.new()
+	quality.texture         = ItemDatabase.get_icon(_dragged_item.id)
+	quality.modulate        = _quality_color(_dragged_item.quality)
+	quality.expand_mode     = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+	quality.stretch_mode    = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	quality.offset_top      = -8
+	quality.offset_left     = 16
 	quality.custom_minimum_size = Vector2(8, 8)
-	quality.mouse_filter  = Control.MOUSE_FILTER_IGNORE
+	quality.mouse_filter    = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quality)
 
 	add_child(_drag_preview)
 
+
 func _process(_delta: float) -> void:
 	if _drag_preview:
 		_drag_preview.global_position = get_global_mouse_position() + Vector2(8, 8)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and _dragged_item != null:
