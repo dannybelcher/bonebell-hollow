@@ -1,7 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://cx415gf8ysl5"]
+[gd_scene load_steps=5 format=3 uid="uid://cx415gf8ysl5"]
 
 [ext_resource type="Texture2D" uid="uid://c2s3mlyp4qpcn" path="res://assets/ui/UI_Frames.png" id="1_fmj2s"]
-[ext_resource type="Texture2D" uid="uid://2rf0kua4ng1o" path="res://assets/ui/UI_Selectors.png" id="2_3d48e"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3d48e"]
 texture = ExtResource("1_fmj2s")
@@ -11,16 +10,16 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(1199, 303, 18, 18)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g6ten"]
+texture = ExtResource("1_fmj2s")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(1199, 271, 18, 18)
+
 [sub_resource type="LabelSettings" id="LabelSettings_dxu0c"]
 font_size = 8
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yqtdo"]
-texture = ExtResource("2_3d48e")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-region_rect = Rect2(154, 58, 28, 28)
 
 [node name="ItemSlot" type="Control"]
 custom_minimum_size = Vector2(32, 32)
@@ -35,6 +34,13 @@ layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_3d48e")
+
+[node name="ActiveIndicator" type="Panel" parent="."]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g6ten")
 
 [node name="Icon" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(16, 16)
@@ -62,14 +68,3 @@ offset_bottom = 8.0
 text = "1"
 label_settings = SubResource("LabelSettings_dxu0c")
 horizontal_alignment = 2
-
-[node name="ActiveIndicator" type="Panel" parent="."]
-visible = false
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 0
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 35.0
-offset_bottom = 35.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_yqtdo")
