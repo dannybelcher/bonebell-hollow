@@ -45,8 +45,11 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 			if icon:     icon.texture     = ItemDatabase.get_icon(instance.id)
 			if quantity: quantity.text    = "%d" % instance.quantity
 			if quality:
-				quality.visible  = true
-				quality.modulate = _quality_color(instance.quality)
+				if instance.quality <= 0:
+					quality.visible = false
+				else:
+					quality.visible  = true
+					quality.modulate = _quality_color(instance.quality)
 
 		if inventory == "hotbar":
 			var indicator = slot_node.get_node_or_null("ActiveIndicator")

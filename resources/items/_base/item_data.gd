@@ -2,6 +2,7 @@ class_name ItemData
 
 var id: String
 var name: String
+var description: String
 var category: String
 var value: int
 var stack_size: int
@@ -15,6 +16,7 @@ static func from_dict(data: Dictionary) -> ItemData:
 func _parse_base(data: Dictionary):
 	id         = data.get("id", "")
 	name       = data.get("name", "")
+	description = data.get("description", "")
 	category   = data.get("category", "misc")
 	value      = data.get("value", 0)
 	stack_size = data.get("stack_size", 99)

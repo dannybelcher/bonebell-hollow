@@ -2,6 +2,7 @@
 	{
 		"id": "aster_seed",
 		"name": "Aster Seed",
+		"description": "Plant in fall. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 45,
 		"stack_size": 99,
@@ -15,6 +16,7 @@
 	{
 		"id": "bok_choy_seed",
 		"name": "Bok Choy Seed",
+		"description": "Plant in fall. Takes 5 days to mature.",
 		"category": "seed",
 		"value": 10,
 		"stack_size": 99,
@@ -28,6 +30,7 @@
 	{
 		"id": "dahlia_seed",
 		"name": "Dahlia Seed",
+		"description": "Plant in fall. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 55,
 		"stack_size": 99,
@@ -41,6 +44,7 @@
 	{
 		"id": "marguerite_seed",
 		"name": "Marguerite Seed",
+		"description": "Plant in fall. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 40,
 		"stack_size": 99,
@@ -54,6 +58,7 @@
 	{
 		"id": "pumpkin_seed",
 		"name": "Pumpkin Seed",
+		"description": "Plant in fall. Takes 13 days to mature.",
 		"category": "seed",
 		"value": 100,
 		"stack_size": 99,
@@ -67,6 +72,7 @@
 	{
 		"id": "rose_seed",
 		"name": "Rose Seed",
+		"description": "Plant in fall. Takes 8 days to mature.",
 		"category": "seed",
 		"value": 75,
 		"stack_size": 99,
@@ -80,6 +86,7 @@
 	{
 		"id": "soybean_seed",
 		"name": "Soybean Seed",
+		"description": "Plant in fall. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 10,
 		"stack_size": 99,
@@ -93,6 +100,7 @@
 	{
 		"id": "spinach_seed",
 		"name": "Spinach Seed",
+		"description": "Plant in fall. Takes 5 days to mature.",
 		"category": "seed",
 		"value": 10,
 		"stack_size": 99,
@@ -106,6 +114,7 @@
 	{
 		"id": "beet_seed",
 		"name": "Beet Seed",
+		"description": "Plant in fall or winter. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 5,
 		"stack_size": 99,
@@ -119,6 +128,7 @@
 	{
 		"id": "yam_seed",
 		"name": "Yam Seed",
+		"description": "Plant in fall or winter. Takes 10 days to mature.",
 		"category": "seed",
 		"value": 65,
 		"stack_size": 99,
@@ -132,6 +142,7 @@
 	{
 		"id": "cabbage_seed",
 		"name": "Cabbage Seed",
+		"description": "Plant in winter. Takes 11 days to mature.",
 		"category": "seed",
 		"value": 75,
 		"stack_size": 99,
@@ -145,6 +156,7 @@
 	{
 		"id": "carrot_seed",
 		"name": "Carrot Seed",
+		"description": "Plant in spring. Takes 4 days to mature.",
 		"category": "seed",
 		"value": 10,
 		"stack_size": 99,
@@ -158,6 +170,7 @@
 	{
 		"id": "cauliflower_seed",
 		"name": "Cauliflower Seed",
+		"description": "Plant in spring. Takes 12 days to mature.",
 		"category": "seed",
 		"value": 85,
 		"stack_size": 99,
@@ -171,6 +184,7 @@
 	{
 		"id": "daffodil_seed",
 		"name": "Daffodil Seed",
+		"description": "Plant in spring. Takes 5 days to mature.",
 		"category": "seed",
 		"value": 20,
 		"stack_size": 99,
@@ -184,6 +198,7 @@
 	{
 		"id": "daisy_seed",
 		"name": "Daisy Seed",
+		"description": "Plant in spring. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 30,
 		"stack_size": 99,
@@ -197,6 +212,7 @@
 	{
 		"id": "lavender_seed",
 		"name": "Lavender Seed",
+		"description": "Plant in spring. Takes 8 days to mature.",
 		"category": "seed",
 		"value": 60,
 		"stack_size": 99,
@@ -210,6 +226,7 @@
 	{
 		"id": "onion_seed",
 		"name": "Onion Seed",
+		"description": "Plant in spring. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 50,
 		"stack_size": 99,
@@ -223,6 +240,7 @@
 	{
 		"id": "potato_seed",
 		"name": "Potato Seed",
+		"description": "Plant in spring. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 10,
 		"stack_size": 99,
@@ -236,6 +254,7 @@
 	{
 		"id": "tulip_seed",
 		"name": "Tulip Seed",
+		"description": "Plant in spring. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 25,
 		"stack_size": 99,
@@ -249,6 +268,7 @@
 	{
 		"id": "strawberry_seed",
 		"name": "Strawberry Seed",
+		"description": "Plant in spring or summer. Takes 11 days to mature. Regrows every 6 days.",
 		"category": "seed",
 		"value": 60,
 		"stack_size": 99,
@@ -262,6 +282,7 @@
 	{
 		"id": "asparagus_seed",
 		"name": "Asparagus Seed",
+		"description": "Plant in spring. Takes 10 days to mature. Regrows every 4 days.",
 		"category": "seed",
 		"value": 85,
 		"stack_size": 99,
@@ -269,12 +290,13 @@
 		"grow_time": 10,
 		"regrowth_days": 4,
 		"yield": 2,
-		"seasons": [0, 1],
+		"seasons": [0],
 		"region": "human"
 	},
 	{
 		"id": "shallot_seed",
 		"name": "Shallot Seed",
+		"description": "Plant in spring or summer. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 45,
 		"stack_size": 99,
@@ -288,6 +310,7 @@
 	{
 		"id": "wheat_seed",
 		"name": "Wheat Seed",
+		"description": "Plant in spring, summer, or fall. Takes 4 days to mature.",
 		"category": "seed",
 		"value": 5,
 		"stack_size": 99,
@@ -301,6 +324,7 @@
 	{
 		"id": "bell_pepper_seed",
 		"name": "Bell Pepper Seed",
+		"description": "Plant in summer. Takes 4 days to mature. Regrows every 4 days.",
 		"category": "seed",
 		"value": 30,
 		"stack_size": 99,
@@ -314,6 +338,7 @@
 	{
 		"id": "cucumber_seed",
 		"name": "Cucumber Seed",
+		"description": "Plant in summer. Takes 9 days to mature. Regrows every 5 days.",
 		"category": "seed",
 		"value": 30,
 		"stack_size": 99,
@@ -327,6 +352,7 @@
 	{
 		"id": "honeydew_seed",
 		"name": "Honeydew Seed",
+		"description": "Plant in summer. Takes 11 days to mature.",
 		"category": "seed",
 		"value": 85,
 		"stack_size": 99,
@@ -340,6 +366,7 @@
 	{
 		"id": "lily_seed",
 		"name": "Lily Seed",
+		"description": "Plant in summer. Takes 9 days to mature.",
 		"category": "seed",
 		"value": 70,
 		"stack_size": 99,
@@ -353,6 +380,7 @@
 	{
 		"id": "marigold_seed",
 		"name": "Marigold Seed",
+		"description": "Plant in summer. Takes 6 days to mature.",
 		"category": "seed",
 		"value": 35,
 		"stack_size": 99,
@@ -366,6 +394,7 @@
 	{
 		"id": "pineapple_seed",
 		"name": "Pineapple Seed",
+		"description": "Plant in summer. Takes 14 days to mature. Regrows every 7 days.",
 		"category": "seed",
 		"value": 100,
 		"stack_size": 99,
@@ -379,6 +408,7 @@
 	{
 		"id": "sunflower_seed",
 		"name": "Sunflower Seed",
+		"description": "Plant in summer. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 40,
 		"stack_size": 99,
@@ -392,6 +422,7 @@
 	{
 		"id": "watermelon_seed",
 		"name": "Watermelon Seed",
+		"description": "Plant in summer. Takes 13 days to mature.",
 		"category": "seed",
 		"value": 100,
 		"stack_size": 99,
@@ -405,6 +436,7 @@
 	{
 		"id": "garlic_seed",
 		"name": "Garlic Seed",
+		"description": "Plant in summer. Takes 8 days to mature.",
 		"category": "seed",
 		"value": 20,
 		"stack_size": 99,
@@ -418,6 +450,7 @@
 	{
 		"id": "corn_seed",
 		"name": "Corn Seed",
+		"description": "Plant in summer or fall. Takes 11 days to mature. Regrows every 5 days.",
 		"category": "seed",
 		"value": 55,
 		"stack_size": 99,
@@ -431,6 +464,7 @@
 	{
 		"id": "eggplant_seed",
 		"name": "Eggplant Seed",
+		"description": "Plant in summer or fall. Takes 10 days to mature. Regrows every 5 days.",
 		"category": "seed",
 		"value": 30,
 		"stack_size": 99,
@@ -444,6 +478,7 @@
 	{
 		"id": "tomato_seed",
 		"name": "Tomato Seed",
+		"description": "Plant in summer or fall. Takes 5 days to mature. Regrows every 5 days.",
 		"category": "seed",
 		"value": 45,
 		"stack_size": 99,
@@ -457,6 +492,7 @@
 	{
 		"id": "leek_seed",
 		"name": "Leek Seed",
+		"description": "Plant in winter. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 25,
 		"stack_size": 99,
@@ -470,6 +506,7 @@
 	{
 		"id": "radish_seed",
 		"name": "Radish Seed",
+		"description": "Plant in winter. Takes 4 days to mature.",
 		"category": "seed",
 		"value": 10,
 		"stack_size": 99,
@@ -483,6 +520,7 @@
 	{
 		"id": "snowdrop_seed",
 		"name": "Snowdrop Seed",
+		"description": "Plant in winter. Takes 7 days to mature.",
 		"category": "seed",
 		"value": 35,
 		"stack_size": 99,
@@ -496,6 +534,7 @@
 	{
 		"id": "turnip_seed",
 		"name": "Turnip Seed",
+		"description": "Plant in winter. Takes 5 days to mature.",
 		"category": "seed",
 		"value": 15,
 		"stack_size": 99,
