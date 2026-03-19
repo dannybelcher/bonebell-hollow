@@ -34,27 +34,26 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 		var slot_node  = children[i]
 		var icon:     TextureRect = slot_node.get_node_or_null("Icon")
 		var quantity: Label       = slot_node.get_node_or_null("Quantity")
-		var quality:  Label       = slot_node.get_node_or_null("Quality")
+		var quality:  TextureRect = slot_node.get_node_or_null("Quality")
 		var instance = slots[i] if i < slots.size() else null
 
 		if instance == null:
-			if icon:     icon.texture  = null
-			if quantity: quantity.text = ""
-			if quality:
-				quality.text = ""
-				quality.remove_theme_color_override("font_color")
+			if icon:     icon.texture     = null
+			if quantity: quantity.text    = ""
+			if quality:  quality.visible  = false
 		else:
-			if icon:     icon.texture  = ItemDatabase.get_icon(instance.id)
-			if quantity: quantity.text = "%d" % instance.quantity
-			if quality:  _apply_quality(quality, instance.quality)
+			if icon:     icon.texture     = ItemDatabase.get_icon(instance.id)
+			if quantity: quantity.text    = "%d" % instance.quantity
+			if quality:
+				quality.visible  = true
+				quality.modulate = _quality_color(instance.quality)
 
 		if inventory == "hotbar":
 			var indicator = slot_node.get_node_or_null("ActiveIndicator")
 			if indicator:
 				indicator.visible = (i == InventoryManager.active_hotbar_slot)
 
-func _apply_quality(label: Label, quality: int) -> void:
-	var stars  = ["", "★", "★", "★", "★"]
+func _quality_color(quality: int) -> Color:
 	var colors = [
 		Color.WHITE,
 		Color(0.8,  0.5,  0.2),
@@ -62,9 +61,7 @@ func _apply_quality(label: Label, quality: int) -> void:
 		Color(1.0,  0.85, 0.2),
 		Color(0.4,  0.9,  1.0),
 	]
-	var idx        = clamp(quality, 0, 4)
-	label.text     = stars[idx]
-	label.add_theme_color_override("font_color", colors[idx])
+	return colors[clamp(quality, 0, 4)]
 
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed or not InventoryManager.is_open:
@@ -126,23 +123,26 @@ func _make_preview() -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(icon)
 
-	var label_settings      = LabelSettings.new()
+	var label_settings       = LabelSettings.new()
 	label_settings.font_size = 12
 
-	var quantity              = Label.new()
-	quantity.label_settings   = label_settings
-	quantity.text             = "x%d" % _dragged_item.quantity
-	quantity.offset_top       = 16
-	quantity.offset_left      = 16
-	quantity.mouse_filter     = Control.MOUSE_FILTER_IGNORE
+	var quantity            = Label.new()
+	quantity.label_settings = label_settings
+	quantity.text           = "x%d" % _dragged_item.quantity
+	quantity.offset_top     = 16
+	quantity.offset_left    = 16
+	quantity.mouse_filter   = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quantity)
 
-	var quality             = Label.new()
-	quality.label_settings  = label_settings
-	quality.offset_top      = -8
-	quality.offset_left     = 16
-	quality.mouse_filter    = Control.MOUSE_FILTER_IGNORE
-	_apply_quality(quality, _dragged_item.quality)
+	var quality           = TextureRect.new()
+	quality.texture       = ItemDatabase.get_icon(_dragged_item.id)
+	quality.modulate      = _quality_color(_dragged_item.quality)
+	quality.expand_mode   = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+	quality.stretch_mode  = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	quality.offset_top    = -8
+	quality.offset_left   = 16
+	quality.custom_minimum_size = Vector2(8, 8)
+	quality.mouse_filter  = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quality)
 
 	add_child(_drag_preview)
