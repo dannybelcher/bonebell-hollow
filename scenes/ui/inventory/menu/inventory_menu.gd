@@ -11,7 +11,6 @@ func _ready() -> void:
 		hotbar.get_child_count(),
 		backpack.get_child_count()
 	)
-	
 	_connect_slots(hotbar,   "hotbar")
 	_connect_slots(backpack, "backpack")
 	InventoryManager.inventory_changed.connect(_refresh)
@@ -41,16 +40,31 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 		if instance == null:
 			if icon:     icon.texture  = null
 			if quantity: quantity.text = ""
-			if quality:  quality.text  = ""
+			if quality:
+				quality.text = ""
+				quality.remove_theme_color_override("font_color")
 		else:
 			if icon:     icon.texture  = ItemDatabase.get_icon(instance.id)
-			if quantity: quantity.text = "x%d" % instance.quantity
-			if quality:  quality.text  = "★%d" % instance.quality
+			if quantity: quantity.text = "%d" % instance.quantity
+			if quality:  _apply_quality(quality, instance.quality)
 
 		if inventory == "hotbar":
 			var indicator = slot_node.get_node_or_null("ActiveIndicator")
 			if indicator:
 				indicator.visible = (i == InventoryManager.active_hotbar_slot)
+
+func _apply_quality(label: Label, quality: int) -> void:
+	var stars  = ["", "★", "★", "★", "★"]
+	var colors = [
+		Color.WHITE,
+		Color(0.8,  0.5,  0.2),
+		Color(0.75, 0.75, 0.75),
+		Color(1.0,  0.85, 0.2),
+		Color(0.4,  0.9,  1.0),
+	]
+	var idx        = clamp(quality, 0, 4)
+	label.text     = stars[idx]
+	label.add_theme_color_override("font_color", colors[idx])
 
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed or not InventoryManager.is_open:
@@ -75,7 +89,6 @@ func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
 	_dragged_item = InventoryManager.begin_drag(inventory, index, half_stack)
 	if _dragged_item == null:
 		return
-
 	_make_preview()
 
 func _finish_drag(to_inv: String, to_idx: int) -> void:
@@ -91,17 +104,16 @@ func _clear_drag() -> void:
 	if _drag_preview:
 		_drag_preview.queue_free()
 		_drag_preview = null
-		
+
 func _update_drag_preview() -> void:
 	if _drag_preview:
 		_drag_preview.queue_free()
 		_drag_preview = null
 	if _dragged_item == null:
 		return
-		
 	_make_preview()
-	
-func _make_preview():
+
+func _make_preview() -> void:
 	_drag_preview              = Control.new()
 	_drag_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.custom_minimum_size = Vector2(16, 16)
@@ -113,29 +125,28 @@ func _make_preview():
 	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(icon)
-	var label = LabelSettings.new()
-	label.font_size = 8
-	
-	var quantity          = Label.new()
-	quantity.label_settings = label
-	quantity.text         = "x%d" % _dragged_item.quantity
 
-	quantity.offset_top   = 16
-	quantity.offset_left = 16
-	quantity.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var label_settings      = LabelSettings.new()
+	label_settings.font_size = 12
+
+	var quantity              = Label.new()
+	quantity.label_settings   = label_settings
+	quantity.text             = "x%d" % _dragged_item.quantity
+	quantity.offset_top       = 16
+	quantity.offset_left      = 16
+	quantity.mouse_filter     = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quantity)
 
-	var quality           = Label.new()
-	quality.label_settings = label
-	quality.text          = "★%d" % _dragged_item.quality
-
-	quality.offset_top = -8
-	quality.offset_left = 16
-	quality.mouse_filter  = Control.MOUSE_FILTER_IGNORE
+	var quality             = Label.new()
+	quality.label_settings  = label_settings
+	quality.offset_top      = -8
+	quality.offset_left     = 16
+	quality.mouse_filter    = Control.MOUSE_FILTER_IGNORE
+	_apply_quality(quality, _dragged_item.quality)
 	_drag_preview.add_child(quality)
 
 	add_child(_drag_preview)
-	
+
 func _process(_delta: float) -> void:
 	if _drag_preview:
 		_drag_preview.global_position = get_global_mouse_position() + Vector2(8, 8)
@@ -144,29 +155,28 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and _dragged_item != null:
 		InventoryManager.cancel_drag(_dragged_item)
 		_clear_drag()
-		
+
 	if event.is_action_pressed("toggle_inventory"):
 		if _dragged_item != null:
 			return
-			
 		%Backpack.visible = !%Backpack.visible
-		$Panel2.visible = !$Panel2.visible
+		$Panel2.visible   = !$Panel2.visible
 		InventoryManager.is_open = $Panel2.visible
-		
+
 	if event.is_action_pressed("hotbar_left"):
 		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot - 1 + InventoryManager.hotbar_size) % InventoryManager.hotbar_size)
 	if event.is_action_pressed("hotbar_right"):
 		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot + 1) % InventoryManager.hotbar_size)
 
-	if event.is_action_pressed("hotbar_1"):  InventoryManager.set_active_hotbar_slot(0)
-	if event.is_action_pressed("hotbar_2"):  InventoryManager.set_active_hotbar_slot(1)
-	if event.is_action_pressed("hotbar_3"):  InventoryManager.set_active_hotbar_slot(2)
-	if event.is_action_pressed("hotbar_4"):  InventoryManager.set_active_hotbar_slot(3)
-	if event.is_action_pressed("hotbar_5"):  InventoryManager.set_active_hotbar_slot(4)
-	if event.is_action_pressed("hotbar_6"):  InventoryManager.set_active_hotbar_slot(5)
-	if event.is_action_pressed("hotbar_7"):  InventoryManager.set_active_hotbar_slot(6)
-	if event.is_action_pressed("hotbar_8"):  InventoryManager.set_active_hotbar_slot(7)
-	if event.is_action_pressed("hotbar_9"):  InventoryManager.set_active_hotbar_slot(8)
-	if event.is_action_pressed("hotbar_0"):  InventoryManager.set_active_hotbar_slot(9)
-	if event.is_action_pressed("hotbar_minus"):  InventoryManager.set_active_hotbar_slot(10)
-	if event.is_action_pressed("hotbar_equal"):  InventoryManager.set_active_hotbar_slot(11)
+	if event.is_action_pressed("hotbar_1"):     InventoryManager.set_active_hotbar_slot(0)
+	if event.is_action_pressed("hotbar_2"):     InventoryManager.set_active_hotbar_slot(1)
+	if event.is_action_pressed("hotbar_3"):     InventoryManager.set_active_hotbar_slot(2)
+	if event.is_action_pressed("hotbar_4"):     InventoryManager.set_active_hotbar_slot(3)
+	if event.is_action_pressed("hotbar_5"):     InventoryManager.set_active_hotbar_slot(4)
+	if event.is_action_pressed("hotbar_6"):     InventoryManager.set_active_hotbar_slot(5)
+	if event.is_action_pressed("hotbar_7"):     InventoryManager.set_active_hotbar_slot(6)
+	if event.is_action_pressed("hotbar_8"):     InventoryManager.set_active_hotbar_slot(7)
+	if event.is_action_pressed("hotbar_9"):     InventoryManager.set_active_hotbar_slot(8)
+	if event.is_action_pressed("hotbar_0"):     InventoryManager.set_active_hotbar_slot(9)
+	if event.is_action_pressed("hotbar_minus"): InventoryManager.set_active_hotbar_slot(10)
+	if event.is_action_pressed("hotbar_equal"): InventoryManager.set_active_hotbar_slot(11)

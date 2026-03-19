@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cx415gf8ysl5"]
+[gd_scene load_steps=4 format=3 uid="uid://cx415gf8ysl5"]
 
 [ext_resource type="Texture2D" uid="uid://c2s3mlyp4qpcn" path="res://assets/ui/UI_Frames.png" id="1_fmj2s"]
 
@@ -18,9 +18,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(1199, 271, 18, 18)
 
-[sub_resource type="LabelSettings" id="LabelSettings_dxu0c"]
-font_size = 8
-
 [node name="ItemSlot" type="Control"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 3
@@ -36,6 +33,7 @@ offset_bottom = 32.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_3d48e")
 
 [node name="ActiveIndicator" type="Panel" parent="."]
+visible = false
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_right = 32.0
@@ -52,19 +50,20 @@ offset_bottom = 24.0
 
 [node name="Quantity" type="Label" parent="."]
 layout_mode = 0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 27.0
+offset_left = 1.0
+offset_top = 22.0
+offset_right = 31.0
 offset_bottom = 32.0
+theme_override_font_sizes/font_size = 12
 text = "1"
-label_settings = SubResource("LabelSettings_dxu0c")
 horizontal_alignment = 2
 
 [node name="Quality" type="Label" parent="."]
 layout_mode = 0
-offset_left = 24.0
-offset_right = 27.0
-offset_bottom = 8.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 11.0
+theme_override_font_sizes/font_size = 12
 text = "1"
-label_settings = SubResource("LabelSettings_dxu0c")
 horizontal_alignment = 2
