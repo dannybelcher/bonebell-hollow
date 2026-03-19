@@ -118,20 +118,26 @@ func _show_tooltip(slot: Control) -> void:
 	vbox.add_child(desc_label)
 
 	if data is ConsumableItemData:
-		var stats = []
-		if data.health_restore != 0:  stats.append("Health: %s%d" % ["+" if data.health_restore > 0 else "", data.health_restore])
-		if data.stamina_restore != 0: stats.append("Stamina: %s%d" % ["+" if data.stamina_restore > 0 else "", data.stamina_restore])
-		if data.mana_restore != 0:    stats.append("Mana: %s%d" % ["+" if data.mana_restore > 0 else "", data.mana_restore])
+		var stat_configs = []
+		if data.health_restore != 0:
+			stat_configs.append(["Health: %s%d" % ["+" if data.health_restore > 0 else "", data.health_restore], Color(0.722, 0.0, 0.039, 1.0)])
+		if data.stamina_restore != 0:
+			stat_configs.append(["Stamina: %s%d" % ["+" if data.stamina_restore > 0 else "", data.stamina_restore], Color(0.0, 0.433, 0.026, 1.0)])
+		if data.mana_restore != 0:
+			stat_configs.append(["Mana: %s%d" % ["+" if data.mana_restore > 0 else "", data.mana_restore], Color(0.0, 0.305, 0.635, 1.0)])
 
-		if stats.size() > 0:
-			var stat_label                = Label.new()
-			stat_label.text               = "\n".join(stats)
-			stat_label.autowrap_mode      = TextServer.AUTOWRAP_WORD_SMART
+		for config in stat_configs:
+			var stat_label                 = Label.new()
+			stat_label.text                = config[0]
+			stat_label.autowrap_mode       = TextServer.AUTOWRAP_WORD_SMART
 			stat_label.custom_minimum_size = Vector2(64, 0)
-			stat_label.mouse_filter       = Control.MOUSE_FILTER_IGNORE
-			var stat_settings             = LabelSettings.new()
-			stat_settings.font_size       = 10
-			stat_label.label_settings     = stat_settings
+			stat_label.mouse_filter        = Control.MOUSE_FILTER_IGNORE
+			var stat_settings              = LabelSettings.new()
+			stat_settings.font_size        = 12
+			stat_settings.font_color       = config[1]
+			stat_settings.outline_size     = 0
+			stat_settings.outline_color    = Color(0, 0, 0)
+			stat_label.label_settings      = stat_settings
 			vbox.add_child(stat_label)
 	
 	add_child(_tooltip)
