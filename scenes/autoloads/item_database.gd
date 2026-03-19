@@ -2,7 +2,7 @@ extends Node
 
 var FILE_CLASS_MAP = {
 	"res://resources/items/farming/seeds/seeds.json": SeedData,
-	"res://resources/items/farming/crops/crops.json": ItemData,
+	"res://resources/items/farming/crops/crops.json": ConsumableItemData,
 	"res://resources/items/equipment/weapons/weapons.json": WeaponData,
 	"res://resources/items/equipment/tools/tools.json": ItemData
 }

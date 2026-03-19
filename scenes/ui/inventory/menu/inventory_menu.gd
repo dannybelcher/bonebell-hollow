@@ -117,6 +117,23 @@ func _show_tooltip(slot: Control) -> void:
 	desc_label.add_theme_font_size_override("font_size", 10)
 	vbox.add_child(desc_label)
 
+	if data is ConsumableItemData:
+		var stats = []
+		if data.health_restore != 0:  stats.append("Health: %s%d" % ["+" if data.health_restore > 0 else "", data.health_restore])
+		if data.stamina_restore != 0: stats.append("Stamina: %s%d" % ["+" if data.stamina_restore > 0 else "", data.stamina_restore])
+		if data.mana_restore != 0:    stats.append("Mana: %s%d" % ["+" if data.mana_restore > 0 else "", data.mana_restore])
+
+		if stats.size() > 0:
+			var stat_label                = Label.new()
+			stat_label.text               = "\n".join(stats)
+			stat_label.autowrap_mode      = TextServer.AUTOWRAP_WORD_SMART
+			stat_label.custom_minimum_size = Vector2(64, 0)
+			stat_label.mouse_filter       = Control.MOUSE_FILTER_IGNORE
+			var stat_settings             = LabelSettings.new()
+			stat_settings.font_size       = 10
+			stat_label.label_settings     = stat_settings
+			vbox.add_child(stat_label)
+	
 	add_child(_tooltip)
 
 	await get_tree().process_frame
