@@ -231,7 +231,7 @@
 	"category": "crop",
 	"value": 175,
 	"stack_size": 99,
-	"description": "A sweet, light-green-fleshed melon",
+	"description": "A sweet, light-green-fleshed melon. Pairs well in a fruit salad.",
 	"health_restore": 20
   },
   {
@@ -258,7 +258,7 @@
 	"category": "crop",
 	"value": 100,
 	"stack_size": 99,
-	"description": "A a tropical, sweet, and tangy fruit. IT is formed from many individual berries fused together around a central core.",
+	"description": "A tropical, sweet, and tangy fruit. It forms when many individual berries fuse together.",
 	"health_restore": 20
   },
   {
@@ -276,7 +276,7 @@
 	"category": "crop",
 	"value": 200,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "Green and sweet with a deep red interior. They make an excellent source of food and water.",
 	"health_restore": 20
   },
   {
