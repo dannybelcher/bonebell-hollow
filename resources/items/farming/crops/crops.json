@@ -222,7 +222,7 @@
 	"category": "crop",
 	"value": 15,
 	"stack_size": 99,
-	"description": "It grows on a creeping vine. The aroma and flavor are very mild.",
+	"description": "A simple cucumber that grows on a creeping vine. The aroma and flavor are very mild.",
 	"health_restore": 20
   },
   {
@@ -285,7 +285,7 @@
 	"category": "crop",
 	"value": 30,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "A pungent bulb split into cloves. Can be used as seasoning or a culinary ingredient.",
 	"health_restore": 20
   },
   {
@@ -294,7 +294,7 @@
 	"category": "crop",
 	"value": 25,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "An ear of corn with many kernels. It can be used as animal feed or for food.",
 	"health_restore": 20
   },
   {
@@ -303,7 +303,7 @@
 	"category": "crop",
 	"value": 15,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "Purple and spongey, it is a hardy plant that is actually a berry.",
 	"health_restore": 20
   },
   {
@@ -312,7 +312,7 @@
 	"category": "crop",
 	"value": 20,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "A member of the nightshade family, it has a strong flavor and is used in a multitude of dishes.",
 	"health_restore": 20
   },
   {
@@ -321,7 +321,7 @@
 	"category": "crop",
 	"value": 35,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "Mild and onion-like, the stalk can be cut and prepared in a variety of ways.",
 	"health_restore": 20
   },
   {
@@ -330,7 +330,7 @@
 	"category": "crop",
 	"value": 15,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "A crisp, peppery root vegetable. They can be eaten raw in salads or cooked.",
 	"health_restore": 20
   },
   {
@@ -348,7 +348,7 @@
 	"category": "crop",
 	"value": 20,
 	"stack_size": 99,
-	"description": "A simple crop",
+	"description": "A versatile root vegetable. Known for their crisp texture and nutty flavor that sweetens when cooked.",
 	"health_restore": 20
   }
 ]
