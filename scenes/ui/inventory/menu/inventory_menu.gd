@@ -286,3 +286,4 @@ func _on_button_pressed() -> void:
 	var instance = ConsumableItemInstance.new().init_from_id("radish", 1)
 	InventoryManager.add_item(instance)
 	InventoryManager.save()
+	print(InventoryManager.get_active_item().category)
