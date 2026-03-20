@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dl3vnfocgskwl"]
+[gd_scene load_steps=5 format=3 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
 [ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
+[ext_resource type="PackedScene" uid="uid://clenh2pgnlnrs" path="res://scenes/entities/characters/player/player.tscn" id="3_f8fyy"]
+[ext_resource type="PackedScene" uid="uid://dqljm0xmsqqic" path="res://scenes/world/maps/exterior/human_exterior_map.tscn" id="4_wbupf"]
 
 [node name="Main" type="Node2D"]
 
@@ -10,3 +12,13 @@
 [node name="HUD" parent="UI" instance=ExtResource("1_mli2r")]
 
 [node name="InventoryMenu" parent="UI" instance=ExtResource("2_f8fyy")]
+
+[node name="Maps" type="Node2D" parent="."]
+
+[node name="HumanExteriorMap" parent="Maps" instance=ExtResource("4_wbupf")]
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("3_f8fyy")]
+position = Vector2(400, 245)
