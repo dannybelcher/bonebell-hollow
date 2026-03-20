@@ -160,6 +160,7 @@ func get_active_item() -> ItemInstance:
 func use_active_item() -> void:
 	if get_active_item() == null:
 		return
+
 	use_item.emit(get_active_item())
 
 func save() -> void:
@@ -251,7 +252,7 @@ func _deserialize_slots(data: Array, expected_size: int) -> Array:
 	for i in min(data.size(), expected_size):
 		if data[i] != null:
 			match ItemDatabase.get_item(data[i].id).category:
-				"consumable":
+				"consumable", "crop":
 					slots[i] = ConsumableItemInstance.from_dict(data[i])
 				"seed":
 					slots[i] = SeedItemInstance.from_dict(data[i])

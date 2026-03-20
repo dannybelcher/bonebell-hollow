@@ -41,8 +41,17 @@ func _load_file(path: String, data_class) -> void:
 		_items[item.id] = item
 
 func get_item(id: String) -> ItemData:
-	return _items.get(id, null)
-
+	var item = _items.get(id, null)
+	match item.category:
+		"seed":
+			return get_seed(id)
+		"weapon":
+			return get_weapon(id)
+		"crop":
+			return get_consumable(id)
+		_:
+			return item
+			
 func get_seed(id: String) -> SeedItemData:
 	return _items.get(id, null) as SeedItemData
 

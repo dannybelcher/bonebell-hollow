@@ -18,6 +18,40 @@ func _ready() -> void:
 	InventoryManager.inventory_changed.connect(_refresh)
 	_refresh()
 
+func _process(_delta: float) -> void:
+	if _drag_preview:
+		_drag_preview.global_position = get_global_mouse_position() + Vector2(8, 8)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and _dragged_item != null:
+		InventoryManager.cancel_drag(_dragged_item)
+		_clear_drag()
+
+	if event.is_action_pressed("toggle_inventory"):
+		if _dragged_item != null:
+			return
+		%Backpack.visible = !%Backpack.visible
+		$Panel2.visible   = !$Panel2.visible
+		InventoryManager.is_open = $Panel2.visible
+
+	if event.is_action_pressed("hotbar_left"):
+		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot - 1 + InventoryManager.hotbar_size) % InventoryManager.hotbar_size)
+	if event.is_action_pressed("hotbar_right"):
+		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot + 1) % InventoryManager.hotbar_size)
+
+	if event.is_action_pressed("hotbar_1"):     InventoryManager.set_active_hotbar_slot(0)
+	if event.is_action_pressed("hotbar_2"):     InventoryManager.set_active_hotbar_slot(1)
+	if event.is_action_pressed("hotbar_3"):     InventoryManager.set_active_hotbar_slot(2)
+	if event.is_action_pressed("hotbar_4"):     InventoryManager.set_active_hotbar_slot(3)
+	if event.is_action_pressed("hotbar_5"):     InventoryManager.set_active_hotbar_slot(4)
+	if event.is_action_pressed("hotbar_6"):     InventoryManager.set_active_hotbar_slot(5)
+	if event.is_action_pressed("hotbar_7"):     InventoryManager.set_active_hotbar_slot(6)
+	if event.is_action_pressed("hotbar_8"):     InventoryManager.set_active_hotbar_slot(7)
+	if event.is_action_pressed("hotbar_9"):     InventoryManager.set_active_hotbar_slot(8)
+	if event.is_action_pressed("hotbar_0"):     InventoryManager.set_active_hotbar_slot(9)
+	if event.is_action_pressed("hotbar_minus"): InventoryManager.set_active_hotbar_slot(10)
+	if event.is_action_pressed("hotbar_equal"): InventoryManager.set_active_hotbar_slot(11)
+
 
 func _connect_slots(grid: GridContainer, inventory: String) -> void:
 	for i in grid.get_child_count():
@@ -29,11 +63,9 @@ func _connect_slots(grid: GridContainer, inventory: String) -> void:
 		slot.mouse_entered.connect(func(): _show_tooltip(slot))
 		slot.mouse_exited.connect(_hide_tooltip)
 
-
 func _refresh() -> void:
 	_refresh_grid(hotbar,   InventoryManager.hotbar_inventory,   "hotbar")
 	_refresh_grid(backpack, InventoryManager.backpack_inventory, "backpack")
-
 
 func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void:
 	var children = grid.get_children()
@@ -63,7 +95,6 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 			var indicator = slot_node.get_node_or_null("ActiveIndicator")
 			if indicator:
 				indicator.visible = (i == InventoryManager.active_hotbar_slot)
-
 
 func _quality_color(quality: int) -> Color:
 	var colors = [
@@ -157,7 +188,6 @@ func _hide_tooltip() -> void:
 		_tooltip.queue_free()
 		_tooltip = null
 
-
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed or not InventoryManager.is_open:
 		return
@@ -175,14 +205,12 @@ func _on_slot_input(event: InputEvent, slot: Control) -> void:
 			else:
 				_finish_drag(inventory, index)
 
-
 func _start_drag(inventory: String, index: int, half_stack: bool) -> void:
 	_hide_tooltip()
 	_dragged_item = InventoryManager.begin_drag(inventory, index, half_stack)
 	if _dragged_item == null:
 		return
 	_make_preview()
-
 
 func _finish_drag(to_inv: String, to_idx: int) -> void:
 	var result = InventoryManager.drop_drag(_dragged_item, to_inv, to_idx)
@@ -192,13 +220,11 @@ func _finish_drag(to_inv: String, to_idx: int) -> void:
 	else:
 		_clear_drag()
 
-
 func _clear_drag() -> void:
 	_dragged_item = null
 	if _drag_preview:
 		_drag_preview.queue_free()
 		_drag_preview = null
-
 
 func _update_drag_preview() -> void:
 	if _drag_preview:
@@ -207,7 +233,6 @@ func _update_drag_preview() -> void:
 	if _dragged_item == null:
 		return
 	_make_preview()
-
 
 func _make_preview() -> void:
 	_drag_preview              = Control.new()
@@ -243,44 +268,5 @@ func _make_preview() -> void:
 
 	add_child(_drag_preview)
 
-
-func _process(_delta: float) -> void:
-	if _drag_preview:
-		_drag_preview.global_position = get_global_mouse_position() + Vector2(8, 8)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and _dragged_item != null:
-		InventoryManager.cancel_drag(_dragged_item)
-		_clear_drag()
-
-	if event.is_action_pressed("toggle_inventory"):
-		if _dragged_item != null:
-			return
-		%Backpack.visible = !%Backpack.visible
-		$Panel2.visible   = !$Panel2.visible
-		InventoryManager.is_open = $Panel2.visible
-
-	if event.is_action_pressed("hotbar_left"):
-		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot - 1 + InventoryManager.hotbar_size) % InventoryManager.hotbar_size)
-	if event.is_action_pressed("hotbar_right"):
-		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot + 1) % InventoryManager.hotbar_size)
-
-	if event.is_action_pressed("hotbar_1"):     InventoryManager.set_active_hotbar_slot(0)
-	if event.is_action_pressed("hotbar_2"):     InventoryManager.set_active_hotbar_slot(1)
-	if event.is_action_pressed("hotbar_3"):     InventoryManager.set_active_hotbar_slot(2)
-	if event.is_action_pressed("hotbar_4"):     InventoryManager.set_active_hotbar_slot(3)
-	if event.is_action_pressed("hotbar_5"):     InventoryManager.set_active_hotbar_slot(4)
-	if event.is_action_pressed("hotbar_6"):     InventoryManager.set_active_hotbar_slot(5)
-	if event.is_action_pressed("hotbar_7"):     InventoryManager.set_active_hotbar_slot(6)
-	if event.is_action_pressed("hotbar_8"):     InventoryManager.set_active_hotbar_slot(7)
-	if event.is_action_pressed("hotbar_9"):     InventoryManager.set_active_hotbar_slot(8)
-	if event.is_action_pressed("hotbar_0"):     InventoryManager.set_active_hotbar_slot(9)
-	if event.is_action_pressed("hotbar_minus"): InventoryManager.set_active_hotbar_slot(10)
-	if event.is_action_pressed("hotbar_equal"): InventoryManager.set_active_hotbar_slot(11)
-
-
 func _on_button_pressed() -> void:
-	var instance = ConsumableItemInstance.new().init_from_id("radish", 1, randi_range(1,4))
-	InventoryManager.add_item(instance)
-	InventoryManager.save()
+	InventoryManager.use_active_item()
