@@ -280,3 +280,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("hotbar_0"):     InventoryManager.set_active_hotbar_slot(9)
 	if event.is_action_pressed("hotbar_minus"): InventoryManager.set_active_hotbar_slot(10)
 	if event.is_action_pressed("hotbar_equal"): InventoryManager.set_active_hotbar_slot(11)
+
+
+func _on_button_pressed() -> void:
+	print(9)
+	var instance = ConsumableItemInstance.new()
+	instance.id = "radish"
+	#instance.quality = 1
+	instance.quantity = 1
+	InventoryManager.add_item(instance)
+	InventoryManager.save()

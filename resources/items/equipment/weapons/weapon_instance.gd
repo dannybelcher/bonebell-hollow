@@ -26,7 +26,7 @@ static func from_dict(data: Dictionary) -> WeaponInstance:
 	var instance = WeaponInstance.new()
 	instance.id                = data.get("id", "")
 	instance.quantity          = data.get("quantity", 1)
-	instance.quality           = data.get("quality", 1)
+	instance.quality           = 0
 	instance.damage_modifier   = data.get("damage_modifier", 0.0)
 	instance.current_durability = data.get("current_durability", 1.0)
 	return instance
