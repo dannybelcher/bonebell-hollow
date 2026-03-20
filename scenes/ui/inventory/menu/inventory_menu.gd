@@ -284,9 +284,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_button_pressed() -> void:
 	print(9)
-	var instance = ConsumableItemInstance.new()
-	instance.id = "radish"
-	#instance.quality = 1
-	instance.quantity = 1
+	var instance = ConsumableItemInstance.new().init_from_id("radish", 1)
 	InventoryManager.add_item(instance)
 	InventoryManager.save()

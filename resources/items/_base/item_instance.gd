@@ -4,7 +4,13 @@ extends RefCounted
 var id: String
 var quantity: int
 var quality: int
-var category: String
+
+func init_from_id(item_id: String, amount: int) -> ItemInstance:
+	id = item_id
+	quantity = amount
+	var data = ItemDatabase.get_item(id)
+	return self
+
 func get_data() -> ItemData:
 	return ItemDatabase.get_item(id)
 
@@ -29,7 +35,4 @@ static func from_dict(data: Dictionary) -> ItemInstance:
 	instance.id       = data.get("id", "")
 	instance.quantity = data.get("quantity", 1)
 	instance.quality  = data.get("quality", 1)
-	
-	var item_data = ItemDatabase.get_item(instance.id)
-	instance.category = item_data.category if item_data else "misc"
 	return instance
