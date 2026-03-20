@@ -1,4 +1,4 @@
-class_name SeedData
+class_name SeedItemData
 extends ItemData
 
 var grows_into: String 
@@ -15,8 +15,8 @@ func can_grow_in_season(season: int) -> bool:
 func regrows() -> bool:
 	return regrowth_days > 0
 
-static func from_dict(data: Dictionary) -> SeedData:
-	var seed = SeedData.new()
+static func from_dict(data: Dictionary) -> SeedItemData:
+	var seed = SeedItemData.new()
 	seed._parse_base(data)
 	seed.grows_into    = data.get("grows_into", "")
 	seed.grow_time     = data.get("grow_time", 1)

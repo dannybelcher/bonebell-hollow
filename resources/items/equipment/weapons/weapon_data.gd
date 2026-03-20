@@ -1,4 +1,4 @@
-class_name WeaponData
+class_name WeaponItemData
 extends ItemData
 
 var damage: int
@@ -8,8 +8,8 @@ var durability: float
 var range: float
 var knockback: float
 
-static func from_dict(data: Dictionary) -> WeaponData:
-	var weapon = WeaponData.new()
+static func from_dict(data: Dictionary) -> WeaponItemData:
+	var weapon = WeaponItemData.new()
 	weapon._parse_base(data)
 	weapon.damage       = data.get("damage", 10)
 	weapon.attack_speed = data.get("attack_speed", 1.0)

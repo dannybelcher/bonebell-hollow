@@ -1,11 +1,11 @@
-class_name SeedInstance
+class_name SeedItemInstance
 extends ItemInstance
 
 var growth_speed_modifier: float = 1.0
 var yield_modifier: int = 0
 
 func get_actual_grow_time() -> float:
-	var base = (get_data() as SeedData).grow_time
+	var base = (get_data() as SeedItemData).grow_time
 	return base / growth_speed_modifier
 
 func to_dict() -> Dictionary:
@@ -14,8 +14,8 @@ func to_dict() -> Dictionary:
 	data["yield_modifier"]        = yield_modifier
 	return data
 
-static func from_dict(data: Dictionary) -> SeedInstance:
-	var instance = SeedInstance.new()
+static func from_dict(data: Dictionary) -> SeedItemInstance:
+	var instance = SeedItemInstance.new()
 	instance.id                    = data.get("id", "")
 	instance.quantity              = data.get("quantity", 1)
 	instance.quality               = 0

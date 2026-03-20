@@ -1,9 +1,9 @@
 extends Node
 
 var FILE_CLASS_MAP = {
-	"res://resources/items/farming/seeds/seeds.json": SeedData,
+	"res://resources/items/farming/seeds/seeds.json": SeedItemData,
 	"res://resources/items/farming/crops/crops.json": ConsumableItemData,
-	"res://resources/items/equipment/weapons/weapons.json": WeaponData,
+	"res://resources/items/equipment/weapons/weapons.json": WeaponItemData,
 	"res://resources/items/equipment/tools/tools.json": ItemData
 }
 
@@ -43,11 +43,11 @@ func _load_file(path: String, data_class) -> void:
 func get_item(id: String) -> ItemData:
 	return _items.get(id, null)
 
-func get_seed(id: String) -> SeedData:
-	return _items.get(id, null) as SeedData
+func get_seed(id: String) -> SeedItemData:
+	return _items.get(id, null) as SeedItemData
 
-func get_weapon(id: String) -> WeaponData:
-	return _items.get(id, null) as WeaponData
+func get_weapon(id: String) -> WeaponItemData:
+	return _items.get(id, null) as WeaponItemData
 	
 func get_icon(id: String) -> Texture2D:
 	var cache_key = "icon_" + id

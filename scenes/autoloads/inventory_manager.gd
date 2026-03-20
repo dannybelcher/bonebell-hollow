@@ -249,8 +249,12 @@ func _deserialize_slots(data: Array, expected_size: int) -> Array:
 	var slots = _empty_slots(expected_size)
 	for i in min(data.size(), expected_size):
 		if data[i] != null:
-			if data[i].category == "crop":
+			if data[i].category == "consumable":
 				slots[i] = ConsumableItemInstance.from_dict(data[i])
+			if data[i].category == "seed":
+				slots[i] = SeedItemInstance.from_dict(data[i])
+			if data[i].category == "weapon":
+				slots[i] = WeaponItemInstance.from_dict(data[i])
 			else:	
 				slots[i] = ItemInstance.from_dict(data[i])
 	return slots
