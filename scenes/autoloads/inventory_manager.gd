@@ -188,6 +188,7 @@ func load_data() -> void:
 		return
 	hotbar_inventory   = _deserialize_slots(parsed.get("hotbar",   []), hotbar_size)
 	backpack_inventory = _deserialize_slots(parsed.get("backpack", []), backpack_size)
+	
 	inventory_changed.emit()
 
 func _get_slots(inventory: String) -> Array:

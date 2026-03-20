@@ -49,6 +49,7 @@ func _refresh_grid(grid: GridContainer, slots: Array, inventory: String) -> void
 			if quantity: quantity.text   = ""
 			if quality:  quality.visible = false
 		else:
+			print(instance.id)
 			if icon:     icon.texture    = ItemDatabase.get_icon(instance.id)
 			if quantity: quantity.text   = "%d" % instance.quantity
 			if quality:
