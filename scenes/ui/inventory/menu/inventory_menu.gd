@@ -227,20 +227,17 @@ func _make_preview() -> void:
 
 	var quantity            = Label.new()
 	quantity.label_settings = label_settings
-	quantity.text           = "x%d" % _dragged_item.quantity
-	quantity.offset_top     = 16
-	quantity.offset_left    = 16
+	quantity.text           = "%d" % _dragged_item.quantity
+	quantity.offset_top     = 14
+	quantity.offset_left    = 14
 	quantity.mouse_filter   = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quantity)
 
 	var quality             = TextureRect.new()
-	quality.texture         = ItemDatabase.get_icon(_dragged_item.id)
+	quality.texture         = preload("uid://crep58m5xqfy0")
 	quality.modulate        = _quality_color(_dragged_item.quality)
-	quality.expand_mode     = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
-	quality.stretch_mode    = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	quality.offset_top      = -8
-	quality.offset_left     = 16
-	quality.custom_minimum_size = Vector2(8, 8)
+	quality.offset_top      = -6
+	quality.offset_left     = 13
 	quality.mouse_filter    = Control.MOUSE_FILTER_IGNORE
 	_drag_preview.add_child(quality)
 
@@ -284,6 +281,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_button_pressed() -> void:
-	var instance = ConsumableItemInstance.new().init_from_id("radish", 1)
+	var instance = ConsumableItemInstance.new().init_from_id("radish", 1, randi_range(1,4))
 	InventoryManager.add_item(instance)
 	InventoryManager.save()
