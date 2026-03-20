@@ -5,9 +5,9 @@ var health_modifier: int
 var stamina_modifier: int
 var mana_modifier: int
 
-func init_from_id(item_id: String, amount: int, _quality: int = 1) -> ItemInstance:
+func init_from_id(item_id: String, _quantity: int = 1, _quality: int = 1) -> ItemInstance:
 	id = item_id
-	quantity = amount
+	quantity = _quantity
 	quality = _quality
 	var data = ItemDatabase.get_item(id)
 	return self

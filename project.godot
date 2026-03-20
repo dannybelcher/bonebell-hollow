@@ -19,6 +19,7 @@ GameManager="*res://scenes/autoloads/game_manager.gd"
 ItemDatabase="*res://scenes/autoloads/item_database.gd"
 InventoryManager="*res://scenes/autoloads/inventory_manager.gd"
 InputManager="*res://scenes/autoloads/input_manager.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]
 
@@ -26,6 +27,10 @@ window/size/viewport_width=854
 window/size/viewport_height=480
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [gui]
 

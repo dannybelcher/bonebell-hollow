@@ -5,9 +5,9 @@ var id: String
 var quantity: int
 var quality: int
 
-func init_from_id(item_id: String, amount: int) -> ItemInstance:
+func init_from_id(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
 	id = item_id
-	quantity = amount
+	quantity = _quantity
 	var data = ItemDatabase.get_item(id)
 	return self
 
@@ -34,5 +34,5 @@ static func from_dict(data: Dictionary) -> ItemInstance:
 	var instance = ItemInstance.new()
 	instance.id       = data.get("id", "")
 	instance.quantity = data.get("quantity", 1)
-	instance.quality  = data.get("quality", 1)
+	instance.quality  = data.get("quality", 0)
 	return instance
