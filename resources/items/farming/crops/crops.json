@@ -68,7 +68,7 @@
     "category": "crop",
     "value": 110,
     "stack_size": 99,
-    "description": "The light pink tone symoblizes admiration and gratitude.",
+    "description": "The light pink tone symbolizes admiration and gratitude.",
     "health_restore": 20
   },
   {
@@ -122,7 +122,7 @@
     "category": "crop",
     "value": 10,
     "stack_size": 99,
-    "description": "A simple orange carrot. It was originally cultivated for its leaves and seeds.",
+    "description": "Originally cultivated for its leaves and seeds, this humble root has since become a kitchen staple.",
     "health_restore": 20,
     "stamina_restore": 100,
     "mana_restore": 5
@@ -196,7 +196,7 @@
     "category": "crop",
     "value": 25,
     "stack_size": 99,
-    "description": "Bright red and juicy. The seeds on the outside are actually small fruits."
+    "description": "Sweet enough to eat straight off the vine, the seeds on the outside are actually small fruits."
   },
   {
     "id": "asparagus",
@@ -303,7 +303,7 @@
     "category": "crop",
     "value": 30,
     "stack_size": 99,
-    "description": "A pungent bulb split into cloves. Can be used as seasoning or a culinary ingredient.",
+    "description": "A pungent bulb split into cloves, prized by cooks for its bold and savory depth.",
     "health_restore": 20
   },
   {
@@ -312,7 +312,7 @@
     "category": "crop",
     "value": 25,
     "stack_size": 99,
-    "description": "An ear of corn with many kernels. It can be used as animal feed or for food.",
+    "description": "A versatile crop with countless uses, from hearty stews to animal feed and beyond.",
     "health_restore": 20
   },
   {
@@ -321,7 +321,7 @@
     "category": "crop",
     "value": 15,
     "stack_size": 99,
-    "description": "Purple and spongey, it is a hardy plant that is actually a berry.",
+    "description": "Purple and spongy, it is a hardy plant that is actually a berry.",
     "health_restore": 20
   },
   {
