@@ -32,7 +32,7 @@
     "category": "crop",
     "value": 65,
     "stack_size": 99,
-    "description": "Related to thte daisy, this flower represents purity and innocence.",
+    "description": "Related to the daisy, this flower represents purity and innocence.",
     "health_restore": 20
   },
   {
@@ -151,7 +151,7 @@
     "category": "crop",
     "value": 60,
     "stack_size": 99,
-    "description": "Considered less flashy than other flower types, it signifies loyalty and the ability to keep a secret.",
+    "description": "Considered less flashy than other flower types, it signifies a deep sense of loyalty.",
     "health_restore": 20
   },
   {
@@ -187,7 +187,7 @@
     "category": "crop",
     "value": 50,
     "stack_size": 99,
-    "description": "An early spring flower, it conveys perfections and prosperity.",
+    "description": "An early spring flower, it conveys perfection and prosperity.",
     "health_restore": 20
   },
   {
@@ -204,7 +204,7 @@
     "category": "crop",
     "value": 30,
     "stack_size": 99,
-    "description": "The stout stems stand like needles. They make great appetizers and side dishes.",
+    "description": "The slender spears shoot up quickly in spring. They make great appetizers and side dishes.",
     "health_restore": 20
   },
   {
