@@ -4,7 +4,6 @@ extends RefCounted
 var id: String
 var quantity: int
 var quality: int
-var category: String
 
 func init_from_id(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
 	id = item_id
@@ -23,9 +22,7 @@ func get_icon() -> Texture2D:
 
 func to_dict() -> Dictionary:
 	var item_data = ItemDatabase.get_item(id)
-	var category = item_data.category if item_data else "misc"
 	return {
-		"category": category,
 		"id": id,
 		"quantity": quantity,
 		"quality": quality,
@@ -36,5 +33,4 @@ static func from_dict(data: Dictionary) -> ItemInstance:
 	instance.id       = data.get("id", "")
 	instance.quantity = data.get("quantity", 1)
 	instance.quality  = data.get("quality", 0)
-	instance.category = data.get("category", "misc")
 	return instance

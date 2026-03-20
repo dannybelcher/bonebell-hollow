@@ -48,6 +48,9 @@ func get_seed(id: String) -> SeedItemData:
 
 func get_weapon(id: String) -> WeaponItemData:
 	return _items.get(id, null) as WeaponItemData
+
+func get_consumable(id: String) -> ConsumableItemData:
+	return _items.get(id, null) as ConsumableItemData
 	
 func get_icon(id: String) -> Texture2D:
 	var cache_key = "icon_" + id

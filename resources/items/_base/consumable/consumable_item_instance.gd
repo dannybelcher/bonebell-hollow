@@ -25,7 +25,6 @@ static func from_dict(data: Dictionary) -> ConsumableItemInstance:
 	instance.id                    = data.get("id", "")
 	instance.quantity              = data.get("quantity", 1)
 	instance.quality               = data.get("quality", 1)
-	instance.category = "consumable"
 
 	instance.health_modifier = data.get("health_modifier", 0)
 	instance.stamina_modifier = data.get("stamina_modifier", 0)
