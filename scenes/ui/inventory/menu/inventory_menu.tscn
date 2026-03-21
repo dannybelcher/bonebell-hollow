@@ -159,7 +159,10 @@ layout_mode = 2
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = 386.0
+offset_top = 389.0
+offset_right = 455.0
+offset_bottom = 424.0
+text = "Add item"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
