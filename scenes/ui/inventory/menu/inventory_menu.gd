@@ -31,8 +31,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _dragged_item != null:
 			return
 		%Backpack.visible = !%Backpack.visible
-		$Panel2.visible   = !$Panel2.visible
-		InventoryManager.is_open = $Panel2.visible
+		$Backpack.visible   = !$Backpack.visible
+		InventoryManager.is_open = $Backpack.visible
 
 	if event.is_action_pressed("hotbar_left"):
 		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot - 1 + InventoryManager.hotbar_size) % InventoryManager.hotbar_size)

@@ -36,52 +36,57 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_8ym1t")
 
-[node name="Panel2" type="Panel" parent="."]
+[node name="Backpack" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel2" type="Panel" parent="Backpack"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -219.0
-offset_top = -85.0
-offset_right = 219.0
-offset_bottom = -7.0
+offset_left = 188.0
+offset_top = 355.0
+offset_right = 626.0
+offset_bottom = 433.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_8ym1t")
 
-[node name="Panel3" type="Panel" parent="."]
+[node name="Panel3" type="Panel" parent="Backpack"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -219.0
-offset_top = -121.0
-offset_right = 219.0
-offset_bottom = -7.0
+offset_left = 188.0
+offset_top = 319.0
+offset_right = 626.0
+offset_bottom = 433.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_8ym1t")
 
-[node name="Panel4" type="Panel" parent="."]
+[node name="Panel4" type="Panel" parent="Backpack"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -219.0
-offset_top = -157.0
-offset_right = 219.0
-offset_bottom = -7.0
+offset_left = 188.0
+offset_top = 283.0
+offset_right = 626.0
+offset_bottom = 433.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_8ym1t")
 
-[node name="Backpack" type="GridContainer" parent="."]
+[node name="Backpack" type="GridContainer" parent="Backpack"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -89,152 +94,150 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -214.0
-offset_top = -80.0
-offset_right = 214.0
-offset_bottom = -48.0
+offset_left = 193.0
+offset_top = 360.0
+offset_right = 621.0
+offset_bottom = 392.0
 grow_horizontal = 2
 grow_vertical = 0
 columns = 12
 
-[node name="ItemSlot" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot2" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot2" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot3" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot3" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot7" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot7" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot8" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot8" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot9" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot9" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot10" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot10" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot11" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot11" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot12" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot12" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot4" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot4" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot5" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot5" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot6" parent="Backpack" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot6" parent="Backpack/Backpack" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="Backpack2" type="GridContainer" parent="."]
-unique_name_in_owner = true
+[node name="Backpack2" type="GridContainer" parent="Backpack"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -214.0
-offset_top = -116.0
-offset_right = 214.0
-offset_bottom = -84.0
+offset_left = 193.0
+offset_top = 324.0
+offset_right = 621.0
+offset_bottom = 356.0
 grow_horizontal = 2
 grow_vertical = 0
 columns = 12
 
-[node name="ItemSlot" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot2" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot2" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot3" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot3" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot7" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot7" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot8" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot8" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot9" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot9" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot10" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot10" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot11" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot11" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot12" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot12" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot4" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot4" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot5" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot5" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot6" parent="Backpack2" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot6" parent="Backpack/Backpack2" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="Backpack3" type="GridContainer" parent="."]
-unique_name_in_owner = true
+[node name="Backpack3" type="GridContainer" parent="Backpack"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -214.0
-offset_top = -152.0
-offset_right = 214.0
-offset_bottom = -120.0
+offset_left = 193.0
+offset_top = 288.0
+offset_right = 621.0
+offset_bottom = 320.0
 grow_horizontal = 2
 grow_vertical = 0
 columns = 12
 
-[node name="ItemSlot" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot2" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot2" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot3" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot3" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot7" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot7" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot8" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot8" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot9" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot9" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot10" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot10" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot11" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot11" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot12" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot12" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot4" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot4" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot5" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot5" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
-[node name="ItemSlot6" parent="Backpack3" instance=ExtResource("2_sfr5x")]
+[node name="ItemSlot6" parent="Backpack/Backpack3" instance=ExtResource("2_sfr5x")]
 layout_mode = 2
 
 [node name="Hotbar" type="GridContainer" parent="."]
