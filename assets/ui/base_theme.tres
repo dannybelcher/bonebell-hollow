@@ -92,11 +92,11 @@ region_rect = Rect2(129, 2, 30, 12)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l2jhd"]
 texture = ExtResource("5_uu71a")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
-region_rect = Rect2(154, 102, 30, 4)
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+region_rect = Rect2(155, 102, 28, 2)
 
 [sub_resource type="DPITexture" id="DPITexture_pnpxf"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M1 0h2v16H1z\"/></svg>
