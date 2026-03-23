@@ -12,6 +12,7 @@
 
 [sub_resource type="Resource" id="Resource_2mfmy"]
 script = ExtResource("2_v8srq")
+current_health = 30
 current_speed = 30
 max_speed = 100
 metadata/_custom_type_script = "uid://b8e4kolupp4cs"
@@ -10065,45 +10066,38 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_c14xj")
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_v8srq")
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_2mfmy")
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_fjvuc")
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_5poen")
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_d1hxy")
 hframes = 24
 vframes = 22
-frame = 1
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 visible = false

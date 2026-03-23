@@ -6,10 +6,10 @@ var speed_modifier: float
 var current_durability: float
 var current_element: GameManager.Element
 
-func init_from_id(item_id: String, _quantity: int = 1, _quality: int = 0, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0, _current_durability = 0) -> ItemInstance:
+func init_from_id(item_id: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0, _current_durability = 0) -> ItemInstance:
 	id = item_id
-	quantity = _quantity
-	quality = _quality
+	quantity = 1
+	quality = 0
 	damage_modifier = _damage_modifier
 	speed_modifier = _speed_modifier
 	current_element = _current_element

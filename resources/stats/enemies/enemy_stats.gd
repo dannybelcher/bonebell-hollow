@@ -6,3 +6,6 @@ class_name EnemyStats
 @export var weapon: String
 @export var loot_table: Array[LootData]
 @export var xp_reward: int
+
+@export var element: GameManager.Element
+@export var weaknesses: Array[GameManager.Element]

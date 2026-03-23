@@ -61,10 +61,10 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 	move_and_slide()
 
-func _select_weapon(weapon: String) -> WeaponItemInstance:
+func _select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0) -> WeaponItemInstance:
 	if weapon != "":
 		selected_weapon = WeaponItemInstance.new()
-		return selected_weapon.init_from_id(stats.weapon)
+		return selected_weapon.init_from_id(stats.weapon,_damage_modifier, _speed_modifier, _current_element)
 	else:
 		return null
 		
@@ -95,9 +95,22 @@ func update_blend_position(direction_vector: Vector2) -> void:
 		animation_tree.set(path, -direction_vector)
 	
 func take_hit(damage: int, type: int, element: int):
-	#if element damage = .75 or 1.25 + weakness to type
-	#then damage - defense clamp to 1
-	print("ouch!")
+	if stats.current_health > 0:
+		var adjusted_damage = damage
+		if stats is EnemyStats:
+			if stats.weaknesses.size() and element in stats.weaknesses:
+				adjusted_damage *= 1.25
+			if stats.element == element:
+				adjusted_damage *= .75
+				
+		adjusted_damage = clamp(adjusted_damage - (stats.base_defense + stats.defense_modifier), 1, adjusted_damage - (stats.base_defense + stats.defense_modifier))
+		stats.current_health -= adjusted_damage
+		
+		print("ouch!", adjusted_damage, stats.current_health)
+		if stats.current_health <= 0:
+			print("final hit")
+	else: 
+		print("dead")
 
 func hit(foe: Character):
 	if selected_weapon:
