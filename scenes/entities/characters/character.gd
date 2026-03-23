@@ -83,4 +83,4 @@ func update_blend_position(direction_vector: Vector2) -> void:
 		direction_vector = direction_vector.normalized()
 
 	for path in blend_paths:
-		animation_tree.set(path, direction_vector)
+		animation_tree.set(path, -direction_vector)
