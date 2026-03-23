@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://cj0qfv2pfh4wm"]
+[gd_scene load_steps=7 format=3 uid="uid://cj0qfv2pfh4wm"]
 
 [ext_resource type="Theme" uid="uid://pf0vr0v7usu8" path="res://assets/ui/base_theme.tres" id="1_bngdn"]
+[ext_resource type="Script" uid="uid://clcmq1ahni0g2" path="res://scenes/ui/hud/hud.gd" id="2_as3gr"]
 [ext_resource type="Texture2D" uid="uid://be8bxg0iwma01" path="res://assets/ui/UI_Sliders.png" id="2_qao66"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_as3gr"]
@@ -35,6 +36,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bngdn")
+script = ExtResource("2_as3gr")
 
 [node name="Stats" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -83,7 +85,7 @@ grow_horizontal = 0
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="WorldInfo/VBoxContainer2"]
+[node name="Gold" type="Label" parent="WorldInfo/VBoxContainer2"]
 layout_mode = 2
 text = "Spring 8, Year 3
 Weather: Rain

@@ -14,6 +14,7 @@ var _drag_index:  int    = -1
 var active_hotbar_slot: int = 0
 var is_open: bool = false
 var backpack_level: int = 1
+var gold: int = 300
 
 func initialize(h_size: int, b_size: int) -> void:
 	GameManager.save_game.connect(save)
@@ -166,11 +167,12 @@ func use_active_item() -> void:
 
 func save() -> void:
 	var data = {
-		"hotbar":         _serialize_slots(hotbar_inventory),
-		"backpack":       _serialize_slots(backpack_inventory),
+		"gold": gold,
+		"backpack_level": backpack_level,
 		"hotbar_size":    hotbar_size,
 		"backpack_size":  backpack_size,
-		"backpack_level": backpack_level
+		"hotbar":         _serialize_slots(hotbar_inventory),
+		"backpack":       _serialize_slots(backpack_inventory),
 	}
 	var path = GameManager.save_path + SAVE_FILE
 	var file = FileAccess.open(path, FileAccess.WRITE)
@@ -192,6 +194,7 @@ func load_data() -> void:
 	hotbar_inventory   = _deserialize_slots(parsed.get("hotbar",   []), hotbar_size)
 	backpack_inventory = _deserialize_slots(parsed.get("backpack", []), backpack_size)
 	backpack_level = parsed.get("backpack_level", 1)
+	gold = parsed.get("gold", 300)
 	inventory_changed.emit()
 
 func _get_slots(inventory: String) -> Array:

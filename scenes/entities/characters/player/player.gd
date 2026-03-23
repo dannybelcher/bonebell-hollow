@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 300.0
+const SPEED = 50.0
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2(
