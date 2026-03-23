@@ -2,6 +2,7 @@ class_name WeaponItemInstance
 extends ItemInstance
 
 var damage_modifier: float
+var speed_modifier: float
 var current_durability: float
 
 func get_damage() -> int:
@@ -19,6 +20,7 @@ func is_broken() -> bool:
 func to_dict() -> Dictionary:
 	var data = super.to_dict()
 	data["damage_modifier"]    = damage_modifier
+	data["speed_modifier"]    = speed_modifier
 	data["current_durability"] = current_durability
 	return data
 
@@ -29,5 +31,6 @@ static func from_dict(data: Dictionary) -> WeaponItemInstance:
 	instance.quality           = 0
 
 	instance.damage_modifier   = data.get("damage_modifier", 0.0)
+	instance.speed_modifier   = data.get("speed_modifier", 0.0)
 	instance.current_durability = data.get("current_durability", 1.0)
 	return instance
