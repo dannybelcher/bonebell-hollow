@@ -210,7 +210,7 @@ func _can_stack(a: ItemInstance, b: ItemInstance) -> bool:
 	return a.id == b.id and a.quality == b.quality
 
 func _get_stack_size(instance: ItemInstance) -> int:
-	var data = ItemDatabase.get_item(instance.id)
+	var data = instance.get_data()
 	return data.stack_size if data else 99
 
 func _stack_into(slots: Array, instance: ItemInstance, remaining: int) -> int:

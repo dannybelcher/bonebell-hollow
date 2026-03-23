@@ -9,7 +9,6 @@ func init_from_id(item_id: String, _quantity: int = 1, _quality: int = 1) -> Ite
 	id = item_id
 	quantity = _quantity
 	quality = _quality
-	var data = ItemDatabase.get_item(id)
 	return self
 	
 func to_dict() -> Dictionary:

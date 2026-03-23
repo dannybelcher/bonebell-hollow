@@ -8,7 +8,7 @@ var quality: int
 func init_from_id(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
 	id = item_id
 	quantity = _quantity
-	var data = ItemDatabase.get_item(id)
+	var data = get_data()
 	return self
 
 func get_data() -> ItemData:
@@ -21,7 +21,7 @@ func get_icon() -> Texture2D:
 	return ItemDatabase.get_icon(id)
 
 func to_dict() -> Dictionary:
-	var item_data = ItemDatabase.get_item(id)
+	var item_data = get_data()
 	return {
 		"id": id,
 		"quantity": quantity,

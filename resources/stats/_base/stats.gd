@@ -12,11 +12,8 @@ class_name Stats
 @export var current_stamina: int
 @export var max_stamina: int
 
-@export var current_attack: int
-@export var max_attack: int
-
-@export var current_defense: int
-@export var max_defense: int
-
 @export var current_speed: int
 @export var max_speed: int
+
+@export var attack_modifier: float
+@export var defense_modifier: float

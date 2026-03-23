@@ -1,9 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://dl3vnfocgskwl"]
+[gd_scene load_steps=12 format=3 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
 [ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
 [ext_resource type="PackedScene" uid="uid://clenh2pgnlnrs" path="res://scenes/entities/characters/player/player.tscn" id="3_f8fyy"]
 [ext_resource type="PackedScene" uid="uid://dqljm0xmsqqic" path="res://scenes/world/maps/exterior/human_exterior_map.tscn" id="4_wbupf"]
+[ext_resource type="PackedScene" uid="uid://ctmxavri2ncwc" path="res://scenes/entities/characters/character.tscn" id="5_tt8nk"]
+[ext_resource type="Script" uid="uid://oxbhmfr1s2rm" path="res://resources/stats/_base/stats.gd" id="6_6r0uj"]
+[ext_resource type="PackedScene" uid="uid://sm78fkvrq27i" path="res://scenes/entities/characters/enemies/enemy.tscn" id="7_6r0uj"]
+[ext_resource type="Script" uid="uid://b8df7ioj6pw1w" path="res://resources/stats/enemies/loot_data.gd" id="8_j0vxu"]
+[ext_resource type="Script" uid="uid://bds4s1o8n0lr3" path="res://resources/stats/enemies/enemy_stats.gd" id="9_ggrwn"]
+
+[sub_resource type="Resource" id="Resource_j0r68"]
+script = ExtResource("6_6r0uj")
+metadata/_custom_type_script = "uid://oxbhmfr1s2rm"
+
+[sub_resource type="Resource" id="Resource_j0vxu"]
+script = ExtResource("9_ggrwn")
+current_speed = 76
+metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]
 
@@ -22,3 +36,15 @@ y_sort_enabled = true
 
 [node name="Player" parent="YSort" instance=ExtResource("3_f8fyy")]
 position = Vector2(400, 245)
+
+[node name="Character" parent="." instance=ExtResource("5_tt8nk")]
+modulate = Color(0.18431373, 0.50980395, 1, 1)
+position = Vector2(458, 184)
+stats = SubResource("Resource_j0r68")
+
+[node name="Enemy" parent="." instance=ExtResource("7_6r0uj")]
+modulate = Color(1, 0.039215688, 0.10980392, 1)
+position = Vector2(686, 294)
+stop_distance = null
+stats = SubResource("Resource_j0vxu")
+equipped_weapon = null

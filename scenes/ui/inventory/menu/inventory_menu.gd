@@ -155,7 +155,7 @@ func _show_tooltip(slot: Control) -> void:
 	var instance  = slots[index] if index < slots.size() else null
 	if instance == null:
 		return
-	var data = ItemDatabase.get_item(instance.id)
+	var data = instance.get_data()
 	if data == null:
 		return
 

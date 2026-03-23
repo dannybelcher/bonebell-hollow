@@ -7,8 +7,9 @@ class_name Character
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
 @onready var sprites: Node2D = $Sprites
 
-var last_direction: Vector2 = Vector2.DOWN
+var equipped_weapon: WeaponItemInstance
 
+var last_direction: Vector2 = Vector2.DOWN
 var blend_paths := [
 	# MOVE
 	"parameters/StateMachine/MoveState/Idle/blend_position",
@@ -69,6 +70,7 @@ func _update_move_state() -> void:
 		sprites.scale.x = -1
 	elif velocity.x > 0:
 		sprites.scale.x = 1
+		
 func _update_animation() -> void:
 	if playback.get_current_node() != "MoveState":
 		playback.travel("MoveState")
@@ -84,3 +86,6 @@ func update_blend_position(direction_vector: Vector2) -> void:
 
 	for path in blend_paths:
 		animation_tree.set(path, -direction_vector)
+
+func take_hit(damage: int, type: int, element: int):
+	print("ouch!")

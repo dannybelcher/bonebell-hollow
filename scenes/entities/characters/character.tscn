@@ -1,13 +1,13 @@
 [gd_scene load_steps=309 format=3 uid="uid://ctmxavri2ncwc"]
 
 [ext_resource type="Script" uid="uid://4mqnlb2c51f5" path="res://scenes/entities/characters/character.gd" id="1_y6gjo"]
-[ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entity/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_ru37r"]
-[ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/entity/characters/spritesheets/skin/skin_master_sheet.png" id="3_2cwm6"]
-[ext_resource type="Texture2D" uid="uid://dcau8ijy34onq" path="res://assets/entity/characters/spritesheets/equipment/clothing/tunics/tunic_1/tunic_blue_master_sheet.png" id="4_fkoeo"]
-[ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/entity/characters/spritesheets/hand/hand_primary_no_outline_master_sheet.png" id="5_gxwu6"]
-[ext_resource type="Texture2D" uid="uid://qwo57f85jay5" path="res://assets/entity/characters/spritesheets/equipment/clothing/boots/_boots_purple_master_sheet.png" id="6_8jwhh"]
-[ext_resource type="Texture2D" uid="uid://b2xj0n3587end" path="res://assets/entity/characters/spritesheets/equipment/weapons/swords/gold_sword_master_sheet.png" id="7_vxusf"]
-[ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/entity/characters/spritesheets/outline/outline_master_sheet.png" id="8_tsqjw"]
+[ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_ru37r"]
+[ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/entities/characters/spritesheets/skin/skin_master_sheet.png" id="3_2cwm6"]
+[ext_resource type="Texture2D" uid="uid://dcau8ijy34onq" path="res://assets/entities/characters/spritesheets/equipment/clothing/tunics/tunic_1/tunic_blue_master_sheet.png" id="4_fkoeo"]
+[ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/entities/characters/spritesheets/hand/hand_primary_no_outline_master_sheet.png" id="5_gxwu6"]
+[ext_resource type="Texture2D" uid="uid://qwo57f85jay5" path="res://assets/entities/characters/spritesheets/equipment/clothing/boots/_boots_purple_master_sheet.png" id="6_8jwhh"]
+[ext_resource type="Texture2D" uid="uid://b2xj0n3587end" path="res://assets/entities/characters/spritesheets/equipment/weapons/swords/gold_sword_master_sheet.png" id="7_vxusf"]
+[ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/entities/characters/spritesheets/outline/outline_master_sheet.png" id="8_tsqjw"]
 
 [sub_resource type="Animation" id="Animation_yp6y1"]
 length = 0.001
@@ -10058,38 +10058,45 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_ru37r")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_2cwm6")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_fkoeo")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_gxwu6")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_8jwhh")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_vxusf")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 visible = false

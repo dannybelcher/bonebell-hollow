@@ -7,6 +7,17 @@ enum Season {
 	WINTER
 }
 
+enum Element {
+	NONE,
+	NATURE,
+	WATER,
+	FIRE,
+	ICE,
+	LIGHTNING,
+	HOLY,
+	NECROTIC
+}
+
 signal season_changed(new_season: int)
 signal day_changed(new_day: int)
 signal save_game
