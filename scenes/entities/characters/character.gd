@@ -7,8 +7,6 @@ class_name Character
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
 @onready var sprites: Node2D = $Sprites
 
-var equipped_weapon: WeaponItemInstance
-
 var last_direction: Vector2 = Vector2.DOWN
 var blend_paths := [
 	# MOVE
@@ -55,7 +53,7 @@ var blend_paths := [
 
 func _ready() -> void:
 	animation_tree.active = true
-
+	
 func _physics_process(delta: float) -> void:
 	_update_move_state()
 	_update_animation()
@@ -86,6 +84,25 @@ func update_blend_position(direction_vector: Vector2) -> void:
 
 	for path in blend_paths:
 		animation_tree.set(path, -direction_vector)
-
+	
 func take_hit(damage: int, type: int, element: int):
+	#if element damage = .75 or 1.25 + weakness to type
+	#then damage - defense clamp to 1
 	print("ouch!")
+
+func hit(foe: Character):
+	if stats.weapon:
+		foe.take_hit(
+			stats.base_damage + \
+			stats.damage_modifier + \
+			stats.weapon.get_damage(), \
+			stats.weapon.get_data().weapon_type,
+			stats.weapon.get_element()
+		)
+	else: 
+		foe.take_hit(
+			stats.base_damage + \
+			stats.damage_modifier, \
+			0,
+			0
+		)

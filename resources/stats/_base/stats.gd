@@ -2,6 +2,7 @@ extends Resource
 class_name Stats
 
 @export var name: String
+@export var race: GameManager.Race
 
 @export var current_health: int
 @export var max_health: int
@@ -15,5 +16,8 @@ class_name Stats
 @export var current_speed: int
 @export var max_speed: int
 
-@export var attack_modifier: float
+@export var base_damage: int
+@export var base_defense: int
+
+@export var damage_modifier: float
 @export var defense_modifier: float

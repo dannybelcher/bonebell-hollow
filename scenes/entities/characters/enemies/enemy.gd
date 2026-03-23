@@ -16,7 +16,7 @@ func _chase_player() -> Vector2:
 	
 	if to_player.length() < stop_distance:
 		
-		player.take_hit(equipped_weapon.get_damage() if equipped_weapon else 0, 0, 0)
+		hit(player)
 		return Vector2.ZERO
 	
 	return to_player.normalized()

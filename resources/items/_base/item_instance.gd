@@ -8,7 +8,7 @@ var quality: int
 func init_from_id(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
 	id = item_id
 	quantity = _quantity
-	var data = get_data()
+	quality = _quality
 	return self
 
 func get_data() -> ItemData:

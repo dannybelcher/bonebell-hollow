@@ -3,5 +3,6 @@ class_name EnemyStats
 
 @export var level: int = 1
 @export var tier: int = 1
+@export var weapon: String
 @export var loot_table: Array[LootData]
 @export var xp_reward: int
