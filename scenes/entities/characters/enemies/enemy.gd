@@ -3,6 +3,10 @@ class_name Enemy
 
 @export var stop_distance: float = 24.0
 
+func _ready() -> void:
+	super._ready()
+	_select_weapon(stats.weapon)
+	
 func _physics_process(delta: float) -> void:
 	velocity = _chase_player() * stats.current_speed
 	super(delta)

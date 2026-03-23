@@ -16,6 +16,7 @@ metadata/_custom_type_script = "uid://oxbhmfr1s2rm"
 
 [sub_resource type="Resource" id="Resource_j0vxu"]
 script = ExtResource("9_ggrwn")
+weapon = "wooden_sword"
 current_speed = 76
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
@@ -45,6 +46,4 @@ stats = SubResource("Resource_j0r68")
 [node name="Enemy" parent="." instance=ExtResource("7_6r0uj")]
 modulate = Color(1, 0.039215688, 0.10980392, 1)
 position = Vector2(686, 294)
-stop_distance = null
 stats = SubResource("Resource_j0vxu")
-equipped_weapon = null

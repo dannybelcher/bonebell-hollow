@@ -7,6 +7,8 @@ class_name Character
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
 @onready var sprites: Node2D = $Sprites
 
+var selected_weapon: WeaponItemInstance
+
 var last_direction: Vector2 = Vector2.DOWN
 var blend_paths := [
 	# MOVE
@@ -59,6 +61,13 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 	move_and_slide()
 
+func _select_weapon(weapon: String) -> WeaponItemInstance:
+	if weapon != "":
+		selected_weapon = WeaponItemInstance.new()
+		return selected_weapon.init_from_id(stats.weapon)
+	else:
+		return null
+		
 func _update_move_state() -> void:
 	if velocity != Vector2.ZERO:
 		last_direction = velocity
@@ -91,13 +100,15 @@ func take_hit(damage: int, type: int, element: int):
 	print("ouch!")
 
 func hit(foe: Character):
-	if stats.weapon:
+	if selected_weapon:
+		var damage = stats.base_damage + \
+					stats.damage_modifier + \
+					selected_weapon.get_damage()
+					
 		foe.take_hit(
-			stats.base_damage + \
-			stats.damage_modifier + \
-			stats.weapon.get_damage(), \
-			stats.weapon.get_data().weapon_type,
-			stats.weapon.get_element()
+			damage, \
+			selected_weapon.get_data().weapon_type,
+			selected_weapon.get_element()
 		)
 	else: 
 		foe.take_hit(

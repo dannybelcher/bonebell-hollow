@@ -10050,7 +10050,6 @@ radius = 8.0
 
 [node name="Enemy" type="CharacterBody2D"]
 script = ExtResource("1_wasqw")
-stop_distance = null
 
 [node name="Sprites" type="Node2D" parent="."]
 
@@ -10059,45 +10058,45 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_5apcq")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_bfgux")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_i8yos")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_j44p2")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_o02q5")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_5u8mn")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 visible = false
