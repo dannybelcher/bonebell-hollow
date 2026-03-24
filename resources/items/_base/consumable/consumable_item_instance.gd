@@ -14,10 +14,10 @@ func init_from_id(item_id: String, _quantity: int = 1, _quality: int = 1, _healt
 	mana_modifier = _mana_modifier
 	return self
 	
-func use(player: Player):
-	player.stats.current_health += get_data().health_restore + health_modifier
-	player.stats.current_stamina += get_data().stamina_restore + stamina_modifier
-	player.stats.current_mana += get_data().mana_restore + mana_modifier
+func use(character: Character):
+	character.stats.current_health += get_data().health_restore + health_modifier
+	character.stats.current_stamina += get_data().stamina_restore + stamina_modifier
+	character.stats.current_mana += get_data().mana_restore + mana_modifier
 	
 func to_dict() -> Dictionary:
 	var data = super.to_dict()

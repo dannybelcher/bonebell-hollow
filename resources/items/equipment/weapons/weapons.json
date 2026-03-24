@@ -1,9 +1,9 @@
 [
 	{
-		"id": "wooden_sword",
-		"name": "Wooden Sword",
+		"id": "bronze_sword",
+		"name": "Bronze Sword",
 		"category": "weapon",
-		"weapon_type": "sword",
+		"weapon_type": "swords",
 		"value": 20,
 		"stack_size": 1,
 		"damage": 8,
@@ -12,6 +12,19 @@
 		"range": 48.0,
 		"knockback": 80.0,
 		"animation": "Sword1State",
-		"animation_sheet": "res://assets/entities/characters/spritesheets/equipment/weapons/swords/bronze_sword_master_sheet.png"
+	},
+		{
+		"id": "platinum_sword",
+		"name": "Platinum Sword",
+		"category": "weapon",
+		"weapon_type": "swords",
+		"value": 20,
+		"stack_size": 1,
+		"damage": 80,
+		"attack_speed": 1.2,
+		"durability": 1.0,
+		"range": 48.0,
+		"knockback": 80.0,
+		"animation": "Sword2State",
 	},
 ]
