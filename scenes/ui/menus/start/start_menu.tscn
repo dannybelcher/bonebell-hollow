@@ -60,6 +60,3 @@ text = "Start
 [node name="QuitButton" type="Button" parent="TitleScreen/VBoxContainer"]
 layout_mode = 2
 text = "Quit"
-
-[connection signal="pressed" from="TitleScreen/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="TitleScreen/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
