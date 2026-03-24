@@ -1,4 +1,4 @@
-[gd_scene load_steps=310 format=3 uid="uid://sm78fkvrq27i"]
+[gd_scene load_steps=311 format=3 uid="uid://sm78fkvrq27i"]
 
 [ext_resource type="Script" uid="uid://i1lcfqcbkel4" path="res://scenes/entities/characters/enemies/enemy.gd" id="1_wasqw"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_5apcq"]
@@ -10292,6 +10292,9 @@ radius = 6.0
 radius = 1.9999999
 height = 18.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_inhee"]
+radius = 7.0
+
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 5
 collision_mask = 0
@@ -10404,5 +10407,12 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CapsuleShape2D_djmnf")
 disabled = true
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_inhee")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_weapon_area_collision"]
