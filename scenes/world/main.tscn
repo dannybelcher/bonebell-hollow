@@ -18,6 +18,9 @@ metadata/_custom_type_script = "uid://oxbhmfr1s2rm"
 script = ExtResource("9_ggrwn")
 weapon = "platinum_sword"
 race = 3
+current_health = 30
+max_health = 30
+current_speed = 70
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]
@@ -38,11 +41,12 @@ y_sort_enabled = true
 [node name="Player" parent="YSort" instance=ExtResource("3_f8fyy")]
 position = Vector2(400, 245)
 
-[node name="Character" parent="." instance=ExtResource("5_tt8nk")]
+[node name="Character" parent="YSort" instance=ExtResource("5_tt8nk")]
 modulate = Color(0.18431373, 0.50980395, 1, 1)
 position = Vector2(458, 184)
 stats = SubResource("Resource_j0r68")
 
-[node name="Enemy" parent="." instance=ExtResource("7_6r0uj")]
+[node name="Enemy" parent="YSort" instance=ExtResource("7_6r0uj")]
 position = Vector2(370, 303)
+stop_distance = 16.0
 stats = SubResource("Resource_j0vxu")

@@ -25,6 +25,6 @@
 		"durability": 1.0,
 		"range": 48.0,
 		"knockback": 80.0,
-		"animation": "Sword2State",
+		"animation": "Sword1State",
 	},
 ]

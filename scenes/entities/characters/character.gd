@@ -58,6 +58,8 @@ func _ready() -> void:
 	animation_tree.active = true
 	
 func _physics_process(delta: float) -> void:
+	if playback.get_current_node() == "DeathState":
+		return
 	_update_move_state()
 	_update_animation()
 	move_and_slide()
@@ -69,6 +71,9 @@ func select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _c
 		%EquippedItem.texture = load(selected_weapon.get_data().animation_sheet as String)
 
 func _update_move_state() -> void:
+	if playback.get_current_node() == "DeathState":
+		return
+
 	if velocity != Vector2.ZERO:
 		last_direction = velocity
 		update_blend_position(velocity)
@@ -82,7 +87,7 @@ func _update_move_state() -> void:
 	elif velocity.y != 0:
 		sprites.scale.x = 1
 		area_2d.scale.x = 1
-
+		
 func _update_animation() -> void:
 	if playback.get_current_node() != "MoveState":
 		playback.travel("MoveState")
@@ -99,7 +104,7 @@ func update_blend_position(direction_vector: Vector2) -> void:
 	for path in blend_paths:
 		animation_tree.set(path, -direction_vector)
 	
-func take_hit(damage: int, type: int, element: int):
+func take_hit(damage: int, type: String, element: int):
 	if stats.current_health > 0:
 		var adjusted_damage = damage
 		if stats is EnemyStats:
@@ -112,9 +117,9 @@ func take_hit(damage: int, type: int, element: int):
 		stats.current_health -= adjusted_damage
 		
 		if stats.current_health <= 0:
-			print("final hit")
+			_handle_death()
 	else: 
-		print("dead")
+		_handle_death()
 
 func hit(foe: Character):
 	if selected_weapon:
@@ -131,10 +136,16 @@ func hit(foe: Character):
 		foe.take_hit(
 			stats.base_damage + \
 			stats.damage_modifier, \
-			0,
+			"",
 			0
 		)
 
 func _on_weapon_area_collision(area: Area2D) -> void:
 	if area.get_parent() is Character:
 		hit(area.get_parent())
+
+func _handle_death():
+	print(9)
+	playback.travel("DeathState")
+	print(playback.get_current_node())
+	stats.current_speed = 0
