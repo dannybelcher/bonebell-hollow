@@ -1,4 +1,4 @@
-[gd_scene load_steps=309 format=3 uid="uid://sm78fkvrq27i"]
+[gd_scene load_steps=310 format=3 uid="uid://sm78fkvrq27i"]
 
 [ext_resource type="Script" uid="uid://i1lcfqcbkel4" path="res://scenes/entities/characters/enemies/enemy.gd" id="1_wasqw"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_5apcq"]
@@ -34,6 +34,66 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Area2D/CollisionShape2D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.9999999]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [18.0]
 }
 
 [sub_resource type="Animation" id="Animation_4sqj5"]
@@ -7585,6 +7645,66 @@ tracks/7/keys = {
 "update": 1,
 "values": [222, 223, 224, 225, 226, 227]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 9), Vector2(0, 9)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Area2D/CollisionShape2D:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.9999999]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [18.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_oa5k3"]
 resource_name = "sword1_side"
@@ -7686,6 +7806,66 @@ tracks/7/keys = {
 "update": 1,
 "values": [216, 217, 218, 219, 220, 221]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(9, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D/CollisionShape2D:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5707964]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.9999999]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [18.0]
+}
 
 [sub_resource type="Animation" id="Animation_cpqlp"]
 resource_name = "sword1_up"
@@ -7786,6 +7966,66 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [228, 229, 230, 231, 232, 233]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.9999999]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [18.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, -9)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Area2D/CollisionShape2D:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_j4kch"]
@@ -9092,210 +9332,210 @@ _data = {
 &"water_up": SubResource("Animation_4wq4u")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v8srq"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fg4d2"]
 animation = &"sword1_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2mfmy"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r5ktu"]
 animation = &"sword1_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjvuc"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2kmww"]
 animation = &"sword1_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5poen"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rrse3"]
 animation = &"sword1_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_swy72"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_v8srq")
+blend_point_0/node = SubResource("AnimationNodeAnimation_fg4d2")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_2mfmy")
+blend_point_1/node = SubResource("AnimationNodeAnimation_r5ktu")
 blend_point_1/pos = Vector2(0.9, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_fjvuc")
+blend_point_2/node = SubResource("AnimationNodeAnimation_2kmww")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_5poen")
+blend_point_3/node = SubResource("AnimationNodeAnimation_rrse3")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d1hxy"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kfm1u"]
 animation = &"axe_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6et17"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2asmf"]
 animation = &"axe_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idkno"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mi7rp"]
 animation = &"axe_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pis2f"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rfd0b"]
 animation = &"axe_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wnsg8"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_d1hxy")
+blend_point_0/node = SubResource("AnimationNodeAnimation_kfm1u")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_6et17")
+blend_point_1/node = SubResource("AnimationNodeAnimation_2asmf")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_idkno")
+blend_point_2/node = SubResource("AnimationNodeAnimation_mi7rp")
 blend_point_2/pos = Vector2(0.9, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_pis2f")
+blend_point_3/node = SubResource("AnimationNodeAnimation_rfd0b")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wbjfm"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4h3c0"]
 animation = &"bow_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6cjdr"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hybw4"]
 animation = &"bow_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nn875"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ro3ys"]
 animation = &"bow_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g4hte"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tumyl"]
 animation = &"bow_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wo0do"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_wbjfm")
+blend_point_0/node = SubResource("AnimationNodeAnimation_4h3c0")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_6cjdr")
+blend_point_1/node = SubResource("AnimationNodeAnimation_hybw4")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_nn875")
+blend_point_2/node = SubResource("AnimationNodeAnimation_ro3ys")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_g4hte")
+blend_point_3/node = SubResource("AnimationNodeAnimation_tumyl")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ika3w"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q73sg"]
 animation = &"crossbow_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kktj4"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_brtka"]
 animation = &"crossbow_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wfexj"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5i5j1"]
 animation = &"crossbow_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qxvoq"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yg1da"]
 animation = &"crossbow_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_yg7ny"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_ika3w")
+blend_point_0/node = SubResource("AnimationNodeAnimation_q73sg")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_kktj4")
+blend_point_1/node = SubResource("AnimationNodeAnimation_brtka")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_wfexj")
+blend_point_2/node = SubResource("AnimationNodeAnimation_5i5j1")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_qxvoq")
+blend_point_3/node = SubResource("AnimationNodeAnimation_yg1da")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kat2j"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sv163"]
 animation = &"death_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o73wy"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rin6q"]
 animation = &"death_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ag0md"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v38bf"]
 animation = &"death_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k1iti"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lb06j"]
 animation = &"death_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_7qyq2"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_kat2j")
+blend_point_0/node = SubResource("AnimationNodeAnimation_sv163")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_o73wy")
+blend_point_1/node = SubResource("AnimationNodeAnimation_rin6q")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_ag0md")
+blend_point_2/node = SubResource("AnimationNodeAnimation_v38bf")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_k1iti")
+blend_point_3/node = SubResource("AnimationNodeAnimation_lb06j")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_62lkq"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7tid2"]
 animation = &"cast_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0p4yl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nqtkt"]
 animation = &"cast_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2aka6"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b8uwo"]
 animation = &"cast_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8mvwm"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tddfg"]
 animation = &"cast_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_j01x1"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_62lkq")
+blend_point_0/node = SubResource("AnimationNodeAnimation_7tid2")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_0p4yl")
+blend_point_1/node = SubResource("AnimationNodeAnimation_nqtkt")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_2aka6")
+blend_point_2/node = SubResource("AnimationNodeAnimation_b8uwo")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_8mvwm")
+blend_point_3/node = SubResource("AnimationNodeAnimation_tddfg")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ppf0o"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1o1vy"]
 animation = &"catch_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aswlo"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q54tm"]
 animation = &"catch_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vscvo"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0x812"]
 animation = &"catch_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mm2qc"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6plmm"]
 animation = &"catch_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ma3ry"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_ppf0o")
+blend_point_0/node = SubResource("AnimationNodeAnimation_1o1vy")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_aswlo")
+blend_point_1/node = SubResource("AnimationNodeAnimation_q54tm")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_vscvo")
+blend_point_2/node = SubResource("AnimationNodeAnimation_0x812")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_mm2qc")
+blend_point_3/node = SubResource("AnimationNodeAnimation_6plmm")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gkg35"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mnof0"]
 animation = &"fish_idle_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nnfy7"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0nqny"]
 animation = &"fish_idle_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_12e68"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6gp87"]
 animation = &"fish_idle_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_khgnl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xggxh"]
 animation = &"fish_idle_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_er5j2"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_gkg35")
+blend_point_0/node = SubResource("AnimationNodeAnimation_mnof0")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_nnfy7")
+blend_point_1/node = SubResource("AnimationNodeAnimation_0nqny")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_12e68")
+blend_point_2/node = SubResource("AnimationNodeAnimation_6gp87")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_khgnl")
+blend_point_3/node = SubResource("AnimationNodeAnimation_xggxh")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lr1kf"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oq0kd"]
 animation = &"reel_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_akmh8"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b28ur"]
 animation = &"reel_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fwh7c"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xr2ix"]
 animation = &"reel_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qrosp"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xlpx4"]
 animation = &"reel_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_3cvyd"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_lr1kf")
+blend_point_0/node = SubResource("AnimationNodeAnimation_oq0kd")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_akmh8")
+blend_point_1/node = SubResource("AnimationNodeAnimation_b28ur")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_fwh7c")
+blend_point_2/node = SubResource("AnimationNodeAnimation_xr2ix")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_qrosp")
+blend_point_3/node = SubResource("AnimationNodeAnimation_xlpx4")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
@@ -9335,164 +9575,164 @@ states/ReelState/position = Vector2(527, 199)
 transitions = ["Start", "CastState", SubResource("AnimationNodeStateMachineTransition_kucic"), "CastState", "IdleState", SubResource("AnimationNodeStateMachineTransition_e6v62"), "IdleState", "ReelState", SubResource("AnimationNodeStateMachineTransition_inv2m"), "ReelState", "CatchState", SubResource("AnimationNodeStateMachineTransition_g5xcf"), "CatchState", "End", SubResource("AnimationNodeStateMachineTransition_u4ov6"), "IdleState", "CatchState", SubResource("AnimationNodeStateMachineTransition_ao65e")]
 graph_offset = Vector2(-118.33515, 11.587468)
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_11i8g"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jxq1n"]
 animation = &"hammer_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_swrmh"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ycqsh"]
 animation = &"hammer_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q4xg3"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cl3bf"]
 animation = &"hammer_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aeogx"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1onko"]
 animation = &"hammer_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_kucic"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_11i8g")
+blend_point_0/node = SubResource("AnimationNodeAnimation_jxq1n")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_swrmh")
+blend_point_1/node = SubResource("AnimationNodeAnimation_ycqsh")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_q4xg3")
+blend_point_2/node = SubResource("AnimationNodeAnimation_cl3bf")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_aeogx")
+blend_point_3/node = SubResource("AnimationNodeAnimation_1onko")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a18pr"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_53vmx"]
 animation = &"hurt_right"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r1l72"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yybko"]
 animation = &"hurt_right"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gagny"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2ocaq"]
 animation = &"hurt_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fte0u"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4fwk1"]
 animation = &"hurt_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_dagc5"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_a18pr")
+blend_point_0/node = SubResource("AnimationNodeAnimation_53vmx")
 blend_point_0/pos = Vector2(-0.9, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_r1l72")
+blend_point_1/node = SubResource("AnimationNodeAnimation_yybko")
 blend_point_1/pos = Vector2(0.9, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_gagny")
+blend_point_2/node = SubResource("AnimationNodeAnimation_2ocaq")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_fte0u")
+blend_point_3/node = SubResource("AnimationNodeAnimation_4fwk1")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kaswp"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3q0s3"]
 animation = &"hoe_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hfg6k"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7naw8"]
 animation = &"hoe_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b1d4i"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ea71n"]
 animation = &"hoe_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6fyqt"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sen12"]
 animation = &"hoe_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ao65e"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_kaswp")
+blend_point_0/node = SubResource("AnimationNodeAnimation_3q0s3")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_hfg6k")
+blend_point_1/node = SubResource("AnimationNodeAnimation_7naw8")
 blend_point_1/pos = Vector2(0.90000004, -0.1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_b1d4i")
+blend_point_2/node = SubResource("AnimationNodeAnimation_ea71n")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_6fyqt")
+blend_point_3/node = SubResource("AnimationNodeAnimation_sen12")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lqrus"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nysjw"]
 animation = &"jump_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qjtcl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_357kk"]
 animation = &"jump_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mlfcx"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t7pt1"]
 animation = &"jump_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_snne2"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ploru"]
 animation = &"jump_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_p46qh"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_lqrus")
+blend_point_0/node = SubResource("AnimationNodeAnimation_nysjw")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_qjtcl")
+blend_point_1/node = SubResource("AnimationNodeAnimation_357kk")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_mlfcx")
+blend_point_2/node = SubResource("AnimationNodeAnimation_t7pt1")
 blend_point_2/pos = Vector2(0.90000004, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_snne2")
+blend_point_3/node = SubResource("AnimationNodeAnimation_ploru")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e1877"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j6ma3"]
 animation = &"idle_right"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xmmfo"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nurcb"]
 animation = &"idle_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_74j4c"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vye30"]
 animation = &"idle_right"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u7p1e"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_urnvy"]
 animation = &"idle_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ve82l"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_e1877")
+blend_point_0/node = SubResource("AnimationNodeAnimation_j6ma3")
 blend_point_0/pos = Vector2(-0.9, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_xmmfo")
+blend_point_1/node = SubResource("AnimationNodeAnimation_nurcb")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_74j4c")
+blend_point_2/node = SubResource("AnimationNodeAnimation_vye30")
 blend_point_2/pos = Vector2(0.9, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_u7p1e")
+blend_point_3/node = SubResource("AnimationNodeAnimation_urnvy")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gaaf5"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0pbg6"]
 animation = &"run_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ky1wl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjrui"]
 animation = &"run_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wjdxd"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_trmj3"]
 animation = &"run_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xg30i"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7pbnj"]
 animation = &"run_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_65p6p"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_gaaf5")
+blend_point_0/node = SubResource("AnimationNodeAnimation_0pbg6")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_ky1wl")
+blend_point_1/node = SubResource("AnimationNodeAnimation_hjrui")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_wjdxd")
+blend_point_2/node = SubResource("AnimationNodeAnimation_trmj3")
 blend_point_2/pos = Vector2(0.9, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_xg30i")
+blend_point_3/node = SubResource("AnimationNodeAnimation_7pbnj")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5irq2"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u8njl"]
 animation = &"walk_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_supoh"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fgdek"]
 animation = &"walk_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cbn2u"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tkkoo"]
 animation = &"walk_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tagrg"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wvfve"]
 animation = &"walk_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_86gxa"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_5irq2")
+blend_point_0/node = SubResource("AnimationNodeAnimation_u8njl")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_supoh")
+blend_point_1/node = SubResource("AnimationNodeAnimation_fgdek")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_cbn2u")
+blend_point_2/node = SubResource("AnimationNodeAnimation_tkkoo")
 blend_point_2/pos = Vector2(0.90000004, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_tagrg")
+blend_point_3/node = SubResource("AnimationNodeAnimation_wvfve")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
@@ -9534,210 +9774,210 @@ states/Walk/position = Vector2(472.75, 238.5)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5k01n"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_ry8fs"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jcxr1"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_ve82l"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_86gxa"), "Run", "Walk", SubResource("AnimationNodeStateMachineTransition_p1oc2"), "Walk", "Run", SubResource("AnimationNodeStateMachineTransition_mfwwi")]
 graph_offset = Vector2(-61.88252, 20.15989)
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tlhtt"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6pv3k"]
 animation = &"pickaxe_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xjkua"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xwtye"]
 animation = &"pickaxe_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hlrrc"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k36kd"]
 animation = &"pickaxe_down"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tmnfy"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_co3pw"]
 animation = &"pickaxe_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_5ydoo"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_tlhtt")
+blend_point_0/node = SubResource("AnimationNodeAnimation_6pv3k")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_xjkua")
+blend_point_1/node = SubResource("AnimationNodeAnimation_xwtye")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_hlrrc")
+blend_point_2/node = SubResource("AnimationNodeAnimation_k36kd")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_tmnfy")
+blend_point_3/node = SubResource("AnimationNodeAnimation_co3pw")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ou8uu"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_au2qh"]
 animation = &"pickup_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i4qss"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dxqei"]
 animation = &"pickup_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c2lgx"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0pej8"]
 animation = &"pickup_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vtmay"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lrjx6"]
 animation = &"pickup_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_inv2m"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_ou8uu")
+blend_point_0/node = SubResource("AnimationNodeAnimation_au2qh")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_i4qss")
+blend_point_1/node = SubResource("AnimationNodeAnimation_dxqei")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_c2lgx")
+blend_point_2/node = SubResource("AnimationNodeAnimation_0pej8")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_vtmay")
+blend_point_3/node = SubResource("AnimationNodeAnimation_lrjx6")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qi4i2"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vm0p1"]
 animation = &"plant_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wgg62"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uei7v"]
 animation = &"plant_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sruj7"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ene2x"]
 animation = &"plant_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qn8b1"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lceiq"]
 animation = &"plant_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_e6v62"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_qi4i2")
+blend_point_0/node = SubResource("AnimationNodeAnimation_vm0p1")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_wgg62")
+blend_point_1/node = SubResource("AnimationNodeAnimation_uei7v")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_sruj7")
+blend_point_2/node = SubResource("AnimationNodeAnimation_ene2x")
 blend_point_2/pos = Vector2(1, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_qn8b1")
+blend_point_3/node = SubResource("AnimationNodeAnimation_lceiq")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l4efg"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_82h56"]
 animation = &"shovel_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hqd16"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u32y2"]
 animation = &"shovel_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1701t"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g4giv"]
 animation = &"shovel_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ndhfk"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_707qx"]
 animation = &"shovel_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_g5xcf"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_l4efg")
+blend_point_0/node = SubResource("AnimationNodeAnimation_82h56")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_hqd16")
+blend_point_1/node = SubResource("AnimationNodeAnimation_u32y2")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_1701t")
+blend_point_2/node = SubResource("AnimationNodeAnimation_g4giv")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_ndhfk")
+blend_point_3/node = SubResource("AnimationNodeAnimation_707qx")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j0phl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_goc65"]
 animation = &"sickle_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_86mko"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ip2f8"]
 animation = &"sickle_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rebk8"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nlvnr"]
 animation = &"sickle_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k38wd"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mh868"]
 animation = &"sickle_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_v1nc6"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_j0phl")
+blend_point_0/node = SubResource("AnimationNodeAnimation_goc65")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_86mko")
+blend_point_1/node = SubResource("AnimationNodeAnimation_ip2f8")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_rebk8")
+blend_point_2/node = SubResource("AnimationNodeAnimation_nlvnr")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_k38wd")
+blend_point_3/node = SubResource("AnimationNodeAnimation_mh868")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ohu5b"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_838qq"]
 animation = &"spear1_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r5ld0"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3npbp"]
 animation = &"spear1_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vqxw7"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qmson"]
 animation = &"spear1_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uxilm"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4fadr"]
 animation = &"spear1_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wyab0"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_ohu5b")
+blend_point_0/node = SubResource("AnimationNodeAnimation_838qq")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_r5ld0")
+blend_point_1/node = SubResource("AnimationNodeAnimation_3npbp")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_vqxw7")
+blend_point_2/node = SubResource("AnimationNodeAnimation_qmson")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_uxilm")
+blend_point_3/node = SubResource("AnimationNodeAnimation_4fadr")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xh55h"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c6k2p"]
 animation = &"spear2_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1npqu"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uj40f"]
 animation = &"spear2_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pqd23"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_js8qc"]
 animation = &"spear2_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b28gw"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_354d1"]
 animation = &"spear2_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_8px8f"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_xh55h")
+blend_point_0/node = SubResource("AnimationNodeAnimation_c6k2p")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_1npqu")
+blend_point_1/node = SubResource("AnimationNodeAnimation_uj40f")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_pqd23")
+blend_point_2/node = SubResource("AnimationNodeAnimation_js8qc")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_b28gw")
+blend_point_3/node = SubResource("AnimationNodeAnimation_354d1")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ib3kw"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_osaeh"]
 animation = &"swim_idle_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_beyw3"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_osjl2"]
 animation = &"swim_idle_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ads3l"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ft4hv"]
 animation = &"swim_idle_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qg7vw"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uxq4w"]
 animation = &"swim_idle_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_61iqv"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_ib3kw")
+blend_point_0/node = SubResource("AnimationNodeAnimation_osaeh")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_beyw3")
+blend_point_1/node = SubResource("AnimationNodeAnimation_osjl2")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_ads3l")
+blend_point_2/node = SubResource("AnimationNodeAnimation_ft4hv")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_qg7vw")
+blend_point_3/node = SubResource("AnimationNodeAnimation_uxq4w")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2ok57"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b8pdf"]
 animation = &"swim_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rwcxn"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yo4te"]
 animation = &"swim_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7a44v"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mbi4f"]
 animation = &"swim_down"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3uwrf"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ujyy5"]
 animation = &"swim_up"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_yrx1h"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_2ok57")
+blend_point_0/node = SubResource("AnimationNodeAnimation_b8pdf")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_rwcxn")
+blend_point_1/node = SubResource("AnimationNodeAnimation_yo4te")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_7a44v")
+blend_point_2/node = SubResource("AnimationNodeAnimation_mbi4f")
 blend_point_2/pos = Vector2(0, -1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_3uwrf")
+blend_point_3/node = SubResource("AnimationNodeAnimation_ujyy5")
 blend_point_3/pos = Vector2(0, 1)
 blend_mode = 1
 
@@ -9759,95 +9999,95 @@ states/Walk/node = SubResource("AnimationNodeBlendSpace2D_yrx1h")
 states/Walk/position = Vector2(604, 89.5)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_3cvyd"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_mw68x"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_m3jwe")]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wfr05"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qwdku"]
 animation = &"sword1_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j2qdo"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g0ov0"]
 animation = &"sword1_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pfhdn"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0u3ku"]
 animation = &"sword1_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nxnqb"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v8t1s"]
 animation = &"sword1_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_u4ov6"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_wfr05")
+blend_point_0/node = SubResource("AnimationNodeAnimation_qwdku")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_j2qdo")
+blend_point_1/node = SubResource("AnimationNodeAnimation_g0ov0")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_pfhdn")
+blend_point_2/node = SubResource("AnimationNodeAnimation_0u3ku")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_nxnqb")
+blend_point_3/node = SubResource("AnimationNodeAnimation_v8t1s")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a2hrl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xm60w"]
 animation = &"sword2_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uf6nu"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eqja4"]
 animation = &"sword2_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ob32q"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6fyvx"]
 animation = &"sword2_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cdyvg"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lwfjh"]
 animation = &"sword2_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_elfpb"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_a2hrl")
+blend_point_0/node = SubResource("AnimationNodeAnimation_xm60w")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_uf6nu")
+blend_point_1/node = SubResource("AnimationNodeAnimation_eqja4")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_ob32q")
+blend_point_2/node = SubResource("AnimationNodeAnimation_6fyvx")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_cdyvg")
+blend_point_3/node = SubResource("AnimationNodeAnimation_lwfjh")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jwngr"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wt2pn"]
 animation = &"wand_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tpwrh"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wmjrg"]
 animation = &"wand_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_say0v"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cmc0v"]
 animation = &"wand_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pbdep"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eumhr"]
 animation = &"wand_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_rjriu"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_jwngr")
+blend_point_0/node = SubResource("AnimationNodeAnimation_wt2pn")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_tpwrh")
+blend_point_1/node = SubResource("AnimationNodeAnimation_wmjrg")
 blend_point_1/pos = Vector2(0.90000004, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_say0v")
+blend_point_2/node = SubResource("AnimationNodeAnimation_cmc0v")
 blend_point_2/pos = Vector2(0, 1)
-blend_point_3/node = SubResource("AnimationNodeAnimation_pbdep")
+blend_point_3/node = SubResource("AnimationNodeAnimation_eumhr")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xjn66"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p34b4"]
 animation = &"water_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i3vf4"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b5t5j"]
 animation = &"water_up"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_skwtd"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gy02m"]
 animation = &"water_side"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2ff7v"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_68r1d"]
 animation = &"water_down"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_mw68x"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_xjn66")
+blend_point_0/node = SubResource("AnimationNodeAnimation_p34b4")
 blend_point_0/pos = Vector2(-0.90000004, 0)
-blend_point_1/node = SubResource("AnimationNodeAnimation_i3vf4")
+blend_point_1/node = SubResource("AnimationNodeAnimation_b5t5j")
 blend_point_1/pos = Vector2(0, 1)
-blend_point_2/node = SubResource("AnimationNodeAnimation_skwtd")
+blend_point_2/node = SubResource("AnimationNodeAnimation_gy02m")
 blend_point_2/pos = Vector2(1, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_2ff7v")
+blend_point_3/node = SubResource("AnimationNodeAnimation_68r1d")
 blend_point_3/pos = Vector2(0, -1)
 blend_mode = 1
 
@@ -10038,15 +10278,19 @@ states/WaterState/position = Vector2(33.048447, 140.0945)
 transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_cs2k0"), "MoveState", "AxeState", SubResource("AnimationNodeStateMachineTransition_m6j64"), "AxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ep33s"), "MoveState", "JumpState", SubResource("AnimationNodeStateMachineTransition_2kip3"), "JumpState", "MoveState", SubResource("AnimationNodeStateMachineTransition_0jhgp"), "MoveState", "DeathState", SubResource("AnimationNodeStateMachineTransition_dagc5"), "HitState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wnsg8"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_l4pw4"), "MoveState", "PickaxeState", SubResource("AnimationNodeStateMachineTransition_wo0do"), "PickaxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yg7ny"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_ma3ry"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_er5j2"), "MoveState", "PlantState", SubResource("AnimationNodeStateMachineTransition_v1nc6"), "PlantState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wyab0"), "MoveState", "WaterState", SubResource("AnimationNodeStateMachineTransition_8px8f"), "WaterState", "MoveState", SubResource("AnimationNodeStateMachineTransition_elfpb"), "MoveState", "HoeState", SubResource("AnimationNodeStateMachineTransition_swy72"), "HoeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_61iqv"), "MoveState", "FishState", SubResource("AnimationNodeStateMachineTransition_rjriu"), "FishState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yrx1h"), "MoveState", "SwimState", SubResource("AnimationNodeStateMachineTransition_5ydoo"), "SwimState", "MoveState", SubResource("AnimationNodeStateMachineTransition_j01x1"), "MoveState", "ShovelState", SubResource("AnimationNodeStateMachineTransition_hmkph"), "MoveState", "PickupState", SubResource("AnimationNodeStateMachineTransition_7oxr3"), "MoveState", "Sword1State", SubResource("AnimationNodeStateMachineTransition_a3obu"), "MoveState", "Sword2State", SubResource("AnimationNodeStateMachineTransition_m6fku"), "MoveState", "SickleState", SubResource("AnimationNodeStateMachineTransition_ntlni"), "MoveState", "Spear1State", SubResource("AnimationNodeStateMachineTransition_f5nxe"), "MoveState", "Spear2State", SubResource("AnimationNodeStateMachineTransition_tka1x"), "MoveState", "BowState", SubResource("AnimationNodeStateMachineTransition_otdu0"), "MoveState", "CrossbowState", SubResource("AnimationNodeStateMachineTransition_yi7d7"), "MoveState", "WandState", SubResource("AnimationNodeStateMachineTransition_fi1e6"), "MoveState", "HammerState", SubResource("AnimationNodeStateMachineTransition_7gy0g"), "SickleState", "MoveState", SubResource("AnimationNodeStateMachineTransition_tp8b0"), "ShovelState", "MoveState", SubResource("AnimationNodeStateMachineTransition_nbr5b"), "PickupState", "MoveState", SubResource("AnimationNodeStateMachineTransition_oa5k3"), "Sword1State", "MoveState", SubResource("AnimationNodeStateMachineTransition_tytah"), "Spear1State", "MoveState", SubResource("AnimationNodeStateMachineTransition_cpqlp"), "Sword2State", "MoveState", SubResource("AnimationNodeStateMachineTransition_31drk"), "Spear2State", "MoveState", SubResource("AnimationNodeStateMachineTransition_j4kch"), "BowState", "MoveState", SubResource("AnimationNodeStateMachineTransition_l4skd"), "CrossbowState", "MoveState", SubResource("AnimationNodeStateMachineTransition_c11bt"), "WandState", "MoveState", SubResource("AnimationNodeStateMachineTransition_nl6bq"), "HammerState", "MoveState", SubResource("AnimationNodeStateMachineTransition_hjiu0")]
 graph_offset = Vector2(-204.84729, 80.20297)
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1mwk0"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hij4c"]
 graph_offset = Vector2(0, 28.799995)
 nodes/output/position = Vector2(350, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_gjstf"]
-radius = 8.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_lfvvh"]
+radius = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_djmnf"]
+radius = 1.9999999
+height = 18.0
 
 [node name="Enemy" type="CharacterBody2D"]
 script = ExtResource("1_wasqw")
@@ -10058,45 +10302,45 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_5apcq")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_bfgux")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_i8yos")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_j44p2")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_o02q5")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_5u8mn")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 visible = false
@@ -10115,7 +10359,7 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-tree_root = SubResource("AnimationNodeBlendTree_1mwk0")
+tree_root = SubResource("AnimationNodeBlendTree_hij4c")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/StateMachine/AttackState/blend_position = Vector2(-0.33013433, 0.3125)
@@ -10149,5 +10393,10 @@ parameters/StateMachine/WandState/blend_position = Vector2(0, 0)
 parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-shape = SubResource("CircleShape2D_gjstf")
+shape = SubResource("CircleShape2D_lfvvh")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_djmnf")
+disabled = true
