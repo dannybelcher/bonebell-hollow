@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Bonebell Hollow"
-run/main_scene="uid://dl3vnfocgskwl"
+run/main_scene="uid://gf7yp6ebru43"
 config/features=PackedStringArray("4.5", "Forward Plus")
 
 [autoload]
