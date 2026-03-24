@@ -163,7 +163,7 @@ func use_active_item() -> void:
 	if get_active_item() == null:
 		return
 
-	use_item.emit(get_active_item())
+	get_active_item().use(get_tree().get_first_node_in_group("player"))
 
 func save() -> void:
 	var data = {
@@ -266,3 +266,7 @@ func _deserialize_slots(data: Array, expected_size: int) -> Array:
 				_:
 					slots[i] = ItemInstance.from_dict(data[i])
 	return slots
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("use"):
+		use_active_item()

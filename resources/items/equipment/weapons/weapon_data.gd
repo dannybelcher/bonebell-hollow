@@ -17,6 +17,7 @@ var durability: float
 var range: float
 var knockback: float
 var element: GameManager.Element
+var animation: String
 
 static func from_dict(data: Dictionary) -> WeaponItemData:
 	var weapon = WeaponItemData.new()
@@ -28,4 +29,5 @@ static func from_dict(data: Dictionary) -> WeaponItemData:
 	weapon.range        = data.get("range", 64.0)
 	weapon.knockback    = data.get("knockback", 100.0)
 	weapon.element    = data.get("element", 0)
+	weapon.animation   = data.get("animation", "")
 	return weapon

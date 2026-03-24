@@ -11,6 +11,7 @@
 		"durability": 1.0,
 		"range": 48.0,
 		"knockback": 80.0,
+		"animation": "Sword1State",
 		"drop_scene": "res://scenes/props/drops/wooden_sword_drop.tscn",
 		"pickup_sound": "res://assets/audio/sfx/pickup_wood.ogg"
 	},

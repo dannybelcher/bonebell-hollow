@@ -28,6 +28,9 @@ func to_dict() -> Dictionary:
 		"quality": quality,
 	}
 
+func use(player: Player):
+	pass
+	
 static func from_dict(data: Dictionary) -> ItemInstance:
 	var instance = ItemInstance.new()
 	instance.id       = data.get("id", "")
