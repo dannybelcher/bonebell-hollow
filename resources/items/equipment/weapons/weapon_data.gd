@@ -12,7 +12,7 @@ enum WeaponType {
 
 var damage: int
 var speed: float
-var weapon_type: WeaponType
+var weapon_type: String
 var durability: float
 var range: float
 var knockback: float
@@ -31,4 +31,5 @@ static func from_dict(data: Dictionary) -> WeaponItemData:
 	weapon.knockback    = data.get("knockback", 100.0)
 	weapon.element    = data.get("element", 0)
 	weapon.animation   = data.get("animation", "")
+	weapon.animation_sheet = "res://assets/entities/characters/spritesheets/equipment/weapons/" + weapon.weapon_type + "/" + weapon.id + "_master_sheet.png"
 	return weapon
