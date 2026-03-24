@@ -62,15 +62,12 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 	move_and_slide()
 
-func select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0) -> WeaponItemInstance:
+func select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0):
 	if weapon != "":
 		selected_weapon = WeaponItemInstance.new()
-		print(ItemDatabase.get_item(weapon))
-		%EquippedItem.texture = load(ItemDatabase.get_item(weapon).animation_sheet as String)
-		return selected_weapon.init_from_id(weapon,_damage_modifier, _speed_modifier, _current_element)
-	else:
-		return null
-		
+		selected_weapon = selected_weapon.init_from_id(weapon,_damage_modifier, _speed_modifier, _current_element)
+		%EquippedItem.texture = load(selected_weapon.get_data().animation_sheet as String)
+
 func _update_move_state() -> void:
 	if velocity != Vector2.ZERO:
 		last_direction = velocity
