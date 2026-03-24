@@ -9986,11 +9986,11 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mw68x"]
 advance_mode = 2
-advance_expression = "input_vector.length() > 0.0"
+advance_expression = "velocity.x != 0.0 or velocity.y != 0.0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m3jwe"]
 advance_mode = 2
-advance_expression = "input_vector.length() == 0.0"
+advance_expression = "!(velocity.x != 0.0 or velocity.y != 0.0)"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ao65e"]
 states/Idle/node = SubResource("AnimationNodeBlendSpace2D_61iqv")

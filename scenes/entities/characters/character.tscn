@@ -9986,11 +9986,11 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mw68x"]
 advance_mode = 2
-advance_expression = "input_vector.length() > 0.0"
+advance_expression = "velocity.x != 0.0 or velocity.y != 0.0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m3jwe"]
 advance_mode = 2
-advance_expression = "input_vector.length() == 0.0"
+advance_expression = "!(velocity.x != 0.0 or velocity.y != 0.0)"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ao65e"]
 states/Idle/node = SubResource("AnimationNodeBlendSpace2D_61iqv")
@@ -10306,7 +10306,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_ru37r")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -10314,14 +10314,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_2cwm6")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_fkoeo")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -10329,28 +10329,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_gxwu6")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_8jwhh")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_vxusf")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true

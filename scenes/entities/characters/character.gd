@@ -49,6 +49,7 @@ var blend_paths := [
 
 func _ready() -> void:
 	animation_tree.active = true
+	playback.travel("MoveState")
 
 func _physics_process(_delta: float) -> void:
 	if _is_locked():
@@ -76,9 +77,6 @@ func _update_move_state() -> void:
 		area_2d.scale.x  = 1
 
 func _update_animation() -> void:
-	if not playback.get_current_node() == "MoveState":
-		playback.travel("MoveState")
-
 	if velocity != Vector2.ZERO:
 		last_direction = velocity.normalized()
 
