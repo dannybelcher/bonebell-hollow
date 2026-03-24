@@ -6,7 +6,6 @@ class_name Character
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
 @onready var sprites: Node2D = $Sprites
-@onready var hitbox: Area2D = $Hitbox
 
 var selected_weapon: WeaponItemInstance
 
@@ -76,10 +75,8 @@ func _update_move_state() -> void:
 
 	if velocity.x < 0:
 		sprites.scale.x = -1
-		hitbox.scale.x = -1
 	elif velocity.x > 0:
 		sprites.scale.x = 1
-		hitbox.scale.x = 1
 		
 func _update_animation() -> void:
 	if playback.get_current_node() != "MoveState":

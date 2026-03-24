@@ -19,8 +19,8 @@ func _chase_player() -> Vector2:
 	var to_player = player.global_position - global_position
 	
 	if to_player.length() < stop_distance:
-		playback.travel("Sword1State")
-		#hit(player)
+		
+		hit(player)
 		return Vector2.ZERO
 	
 	return to_player.normalized()
