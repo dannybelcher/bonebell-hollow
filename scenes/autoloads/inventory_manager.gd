@@ -240,11 +240,7 @@ func _place_in_empty(slots: Array, instance: ItemInstance, remaining: int) -> in
 	return remaining
 
 func _clone_instance(instance: ItemInstance) -> ItemInstance:
-	var clone      = ItemInstance.new()
-	clone.id       = instance.id
-	clone.quantity = instance.quantity
-	clone.quality  = instance.quality
-	return clone
+	return instance
 
 func _serialize_slots(slots: Array) -> Array:
 	var out = []
