@@ -28,7 +28,7 @@ func to_dict() -> Dictionary:
 		"quality": quality,
 	}
 
-func use(player: Player):
+func use(character: Character):
 	pass
 	
 static func from_dict(data: Dictionary) -> ItemInstance:

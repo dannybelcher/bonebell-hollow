@@ -28,12 +28,12 @@ func get_element() -> GameManager.Element:
 	else:
 		return base
 	
-func use(player: Player):
+func use(character: Character):
 	current_durability -= 0.01
 	if current_durability <= 0.0:
 		current_durability = 0.0
-	player.select_weapon(id, damage_modifier, speed_modifier, current_element)
-	player.playback.travel(get_data().animation)
+	character.select_weapon(id, damage_modifier, speed_modifier, current_element)
+	character.playback.travel(get_data().animation)
 	
 func is_broken() -> bool:
 	return current_durability <= 0.0
