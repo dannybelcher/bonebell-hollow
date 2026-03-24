@@ -62,10 +62,12 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 	move_and_slide()
 
-func _select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0) -> WeaponItemInstance:
+func select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0) -> WeaponItemInstance:
 	if weapon != "":
 		selected_weapon = WeaponItemInstance.new()
-		return selected_weapon.init_from_id(stats.weapon,_damage_modifier, _speed_modifier, _current_element)
+		print(ItemDatabase.get_item(weapon))
+		%EquippedItem.texture = load(ItemDatabase.get_item(weapon).animation_sheet as String)
+		return selected_weapon.init_from_id(weapon,_damage_modifier, _speed_modifier, _current_element)
 	else:
 		return null
 		
@@ -112,7 +114,6 @@ func take_hit(damage: int, type: int, element: int):
 		adjusted_damage = clamp(adjusted_damage - (stats.base_defense + stats.defense_modifier), 1, adjusted_damage - (stats.base_defense + stats.defense_modifier))
 		stats.current_health -= adjusted_damage
 		
-		print("ouch!", adjusted_damage, stats.current_health)
 		if stats.current_health <= 0:
 			print("final hit")
 	else: 

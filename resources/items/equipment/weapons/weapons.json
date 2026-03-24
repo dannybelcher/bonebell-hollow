@@ -12,52 +12,6 @@
 		"range": 48.0,
 		"knockback": 80.0,
 		"animation": "Sword1State",
-		"drop_scene": "res://scenes/props/drops/wooden_sword_drop.tscn",
-		"pickup_sound": "res://assets/audio/sfx/pickup_wood.ogg"
+		"animation_sheet": "res://assets/entities/characters/spritesheets/equipment/weapons/swords/bronze_sword_master_sheet.png"
 	},
-	{
-		"id": "iron_sword",
-		"name": "Iron Sword",
-		"category": "weapon",
-		"weapon_type": "sword",
-		"value": 100,
-		"stack_size": 1,
-		"damage": 20,
-		"attack_speed": 1.0,
-		"durability": 1.0,
-		"range": 56.0,
-		"knockback": 120.0,
-		"drop_scene": "res://scenes/props/drops/iron_sword_drop.tscn",
-		"pickup_sound": "res://assets/audio/sfx/pickup_metal.ogg"
-	},
-	{
-		"id": "steel_axe",
-		"name": "Steel Axe",
-		"category": "weapon",
-		"weapon_type": "axe",
-		"value": 150,
-		"stack_size": 1,
-		"damage": 28,
-		"attack_speed": 0.7,
-		"durability": 1.0,
-		"range": 52.0,
-		"knockback": 200.0,
-		"drop_scene": "res://scenes/props/drops/steel_axe_drop.tscn",
-		"pickup_sound": "res://assets/audio/sfx/pickup_metal.ogg"
-	},
-	{
-		"id": "elven_bow",
-		"name": "Elven Bow",
-		"category": "weapon",
-		"weapon_type": "bow",
-		"value": 200,
-		"stack_size": 1,
-		"damage": 18,
-		"attack_speed": 0.9,
-		"durability": 1.0,
-		"range": 300.0,
-		"knockback": 60.0,
-		"drop_scene": "res://scenes/props/drops/elven_bow_drop.tscn",
-		"pickup_sound": "res://assets/audio/sfx/pickup_wood.ogg"
-	}
 ]

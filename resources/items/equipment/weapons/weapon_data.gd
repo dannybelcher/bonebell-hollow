@@ -18,6 +18,7 @@ var range: float
 var knockback: float
 var element: GameManager.Element
 var animation: String
+var animation_sheet: String
 
 static func from_dict(data: Dictionary) -> WeaponItemData:
 	var weapon = WeaponItemData.new()

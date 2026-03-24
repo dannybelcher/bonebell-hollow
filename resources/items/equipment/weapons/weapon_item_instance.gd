@@ -32,7 +32,7 @@ func use(player: Player):
 	current_durability -= 0.01
 	if current_durability <= 0.0:
 		current_durability = 0.0
-	player.selected_weapon = self
+	player.select_weapon(id, damage_modifier, speed_modifier, current_element)
 	player.playback.travel(get_data().animation)
 	
 func is_broken() -> bool:

@@ -5,7 +5,7 @@ class_name Enemy
 
 func _ready() -> void:
 	super._ready()
-	_select_weapon(stats.weapon)
+	select_weapon(stats.weapon)
 	
 func _physics_process(delta: float) -> void:
 	velocity = _chase_player() * stats.current_speed
