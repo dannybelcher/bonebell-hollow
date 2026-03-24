@@ -12,6 +12,7 @@ var selected_weapon: WeaponItemInstance
 var last_direction: Vector2 = Vector2.DOWN
 var is_run_pressed: bool = false
 var is_swimming: bool = false
+var is_dead: bool = false
 
 const LOCKED_STATES = ["DeathState", "HitState"]
 
@@ -58,9 +59,6 @@ func _physics_process(_delta: float) -> void:
 	_update_animation()
 	move_and_slide()
 
-func _is_locked() -> bool:
-	return playback.get_current_node() in LOCKED_STATES
-
 func _update_move_state() -> void:
 	if velocity != Vector2.ZERO:
 		last_direction = velocity
@@ -87,6 +85,9 @@ func update_blend_position(direction_vector: Vector2) -> void:
 		direction_vector = direction_vector.normalized()
 	for path in blend_paths:
 		animation_tree.set(path, -direction_vector)
+
+func _is_locked() -> bool:
+	return playback.get_current_node() in LOCKED_STATES
 
 func select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0) -> void:
 	if weapon == "":
@@ -131,9 +132,17 @@ func hit(foe: Character) -> void:
 		foe.take_hit(stats.base_damage + stats.damage_modifier, "", 0)
 
 func _handle_death() -> void:
+	is_dead = true
 	stats.current_speed = 0
 	playback.travel("DeathState")
-
+	##drop_loot
+	_fade_out()
+	
 func _on_weapon_area_collision(area: Area2D) -> void:
 	if area.get_parent() is Character:
 		hit(area.get_parent())
+
+func _fade_out(time: float = 3.0) -> void:
+	var tween = create_tween()
+	tween.tween_property(sprites, "modulate:a", 0.0, time)
+	tween.tween_callback(queue_free)

@@ -8,7 +8,10 @@ func _ready() -> void:
 	select_weapon(stats.weapon)
 	
 func _physics_process(delta: float) -> void:
-	velocity = _chase_player() * stats.current_speed
+	if is_dead:
+		return
+		
+	velocity = _chase_player() * (stats.current_speed if is_run_pressed else stats.current_speed * 1.25)
 	super(delta)
 
 func _chase_player() -> Vector2:
@@ -20,7 +23,7 @@ func _chase_player() -> Vector2:
 	var to_player = player.global_position - global_position
 	
 	if to_player.length() < stop_distance:
-		#selected_weapon.use(self)
+		selected_weapon.use(self)
 		return Vector2.ZERO
 	
 	return to_player.normalized()
