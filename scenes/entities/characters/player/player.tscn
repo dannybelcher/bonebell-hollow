@@ -1,4 +1,4 @@
-[gd_scene load_steps=312 format=3 uid="uid://clenh2pgnlnrs"]
+[gd_scene load_steps=313 format=3 uid="uid://clenh2pgnlnrs"]
 
 [ext_resource type="Script" uid="uid://d5xjhesx601g" path="res://scenes/entities/characters/player/player.gd" id="1_uatu6"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_c14xj"]
@@ -10300,7 +10300,12 @@ radius = 6.0
 radius = 1.9999999
 height = 18.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_sti0d"]
+radius = 7.0
+
 [node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_uatu6")
 stats = SubResource("Resource_2mfmy")
 
@@ -10311,45 +10316,45 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_c14xj")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_v8srq")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("4_2mfmy")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_fjvuc")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 visible = false
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("6_5poen")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 texture = ExtResource("7_d1hxy")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 3
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 visible = false
@@ -10405,7 +10410,19 @@ parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
 shape = SubResource("CircleShape2D_e0sn6")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CapsuleShape2D_a7bly")
 disabled = true
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_sti0d")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_weapon_area_collision"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

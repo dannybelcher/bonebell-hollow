@@ -130,3 +130,8 @@ func hit(foe: Character):
 			0,
 			0
 		)
+
+func _on_weapon_area_collision(area: Area2D) -> void:
+	print(1,area.get_parent().name)
+	if area.get_parent() is Character:
+		hit(area.get_parent())
