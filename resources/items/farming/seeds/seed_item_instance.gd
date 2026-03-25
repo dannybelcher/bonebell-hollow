@@ -3,7 +3,7 @@ extends ItemInstance
 
 var growth_speed_modifier: float = 1.0
 var yield_modifier: int = 0
-
+	
 func get_actual_grow_time() -> float:
 	var base = (get_data() as SeedItemData).grow_time
 	return base / growth_speed_modifier

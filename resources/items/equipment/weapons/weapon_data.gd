@@ -33,3 +33,8 @@ static func from_dict(data: Dictionary) -> WeaponItemData:
 	weapon.animation   = data.get("animation", "")
 	weapon.animation_sheet = "res://assets/entities/characters/spritesheets/equipment/weapons/" + weapon.weapon_type + "/" + weapon.id + "_master_sheet.png"
 	return weapon
+
+func create_instance(quantity: int = 1, quality: int = 1) -> ItemInstance:
+	var instance = WeaponItemInstance.new()
+	instance.init_instance(id, quantity, quality)
+	return instance

@@ -5,16 +5,6 @@ var damage_modifier: float
 var speed_modifier: float
 var current_durability: float
 var current_element: GameManager.Element
-
-func init_from_id(item_id: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0, _current_durability = 0) -> ItemInstance:
-	id = item_id
-	quantity = 1
-	quality = 0
-	damage_modifier = _damage_modifier
-	speed_modifier = _speed_modifier
-	current_element = _current_element
-	current_durability = _current_durability
-	return self
 	
 func get_damage() -> int:
 	var base = (get_data() as WeaponItemData).damage
@@ -32,7 +22,9 @@ func use(character: Character):
 	current_durability -= 0.01
 	if current_durability <= 0.0:
 		current_durability = 0.0
-	character.select_weapon(id, damage_modifier, speed_modifier, current_element)
+	
+	character.equipped_item.texture = load(get_data().animation_sheet as String)
+
 	character.playback.travel(get_data().animation)
 	
 func is_broken() -> bool:

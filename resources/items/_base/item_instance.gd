@@ -5,7 +5,7 @@ var id: String
 var quantity: int
 var quality: int
 
-func init_from_id(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
+func init_instance(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
 	id = item_id
 	quantity = _quantity
 	quality = _quality
@@ -29,6 +29,12 @@ func to_dict() -> Dictionary:
 	}
 
 func use(character: Character):
+	pass
+
+func drop():
+	InventoryManager.add_item(self)
+	
+func pickup():
 	pass
 	
 static func from_dict(data: Dictionary) -> ItemInstance:

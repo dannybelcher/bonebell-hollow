@@ -26,3 +26,8 @@ static func from_dict(data: Dictionary) -> SeedItemData:
 	seed.region        = data.get("region", "common")
 	seed.growth_stages = data.get("growth_stages", 4)
 	return seed
+
+func create_instance(quantity: int = 1, quality: int = 1) -> ItemInstance:
+	var instance = SeedItemInstance.new()
+	instance.init_instance(id, quantity, quality)
+	return instance

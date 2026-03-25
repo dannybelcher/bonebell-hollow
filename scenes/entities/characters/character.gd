@@ -7,6 +7,7 @@ class_name Character
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
 @onready var sprites: Node2D = $Sprites
 @onready var area_2d: Area2D = $Area2D
+@onready var equipped_item: Sprite2D = %EquippedItem
 
 var selected_weapon: WeaponItemInstance
 var last_direction: Vector2 = Vector2.DOWN
@@ -89,12 +90,11 @@ func update_blend_position(direction_vector: Vector2) -> void:
 func _is_locked() -> bool:
 	return playback.get_current_node() in LOCKED_STATES
 
-func select_weapon(weapon: String, _damage_modifier = 0, _speed_modifier = 0, _current_element = 0) -> void:
+func select_weapon(weapon: String, modifiers: Array[ItemModifier] = []) -> void:
 	if weapon == "":
 		return
-	selected_weapon        = WeaponItemInstance.new()
-	selected_weapon        = selected_weapon.init_from_id(weapon, _damage_modifier, _speed_modifier, _current_element)
-	%EquippedItem.texture  = load(selected_weapon.get_data().animation_sheet as String)
+		
+	selected_weapon = ItemDatabase.create_instance(weapon, 1, 0, modifiers)
 
 func take_hit(damage: int, type: String, element: int) -> void:
 	if _is_locked():

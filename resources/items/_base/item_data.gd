@@ -21,3 +21,8 @@ func _parse_base(data: Dictionary):
 	value      = data.get("value", 0)
 	stack_size = data.get("stack_size", 99)
 	icon       = data.get("icon", "")
+
+func create_instance(quantity: int = 1, quality: int = 1) -> ItemInstance:
+	var instance = ItemInstance.new()
+	instance.init_instance(id, quantity, quality)
+	return instance

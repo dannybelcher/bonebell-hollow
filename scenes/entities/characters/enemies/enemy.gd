@@ -5,7 +5,7 @@ class_name Enemy
 
 func _ready() -> void:
 	super._ready()
-	select_weapon(stats.weapon)
+	select_weapon(stats.weapon, stats.weapon_modifiers)
 	
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -27,3 +27,24 @@ func _chase_player() -> Vector2:
 		return Vector2.ZERO
 	
 	return to_player.normalized()
+
+func _handle_death() -> void:
+	super._handle_death()
+	_drop_items()
+	
+func _drop_items():
+	for loot in stats.loot_table:
+		if randf() > loot.chance:
+			continue
+
+		var quantity = randi_range(loot.min_quantity, loot.max_quantity)
+		var quality  = randi_range(loot.min_quality, loot.max_quality)
+
+		var item_instance = ItemDatabase.create_instance(
+			loot.item_id,
+			quantity,
+			quality,
+			loot.modifiers
+		)
+
+		item_instance.drop()

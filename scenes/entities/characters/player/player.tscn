@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_c14xj"]
 [ext_resource type="Script" uid="uid://b8e4kolupp4cs" path="res://resources/stats/player/player_stats.gd" id="2_v8srq"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/entities/characters/spritesheets/skin/skin_master_sheet.png" id="3_v8srq"]
-[ext_resource type="Texture2D" uid="uid://dcau8ijy34onq" path="res://assets/entities/characters/spritesheets/equipment/clothing/tunics/tunic_1/tunic_blue_master_sheet.png" id="4_2mfmy"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/entities/characters/spritesheets/hand/hand_primary_no_outline_master_sheet.png" id="5_fjvuc"]
+[ext_resource type="Texture2D" uid="uid://tkmucu16wosp" path="res://assets/entities/characters/spritesheets/equipment/clothing/tunics/tunic_1/tunic_green_master_sheet.png" id="5_v8srq"]
 [ext_resource type="Texture2D" uid="uid://qwo57f85jay5" path="res://assets/entities/characters/spritesheets/equipment/clothing/boots/_boots_purple_master_sheet.png" id="6_5poen"]
 [ext_resource type="Texture2D" uid="uid://b2xj0n3587end" path="res://assets/entities/characters/spritesheets/equipment/weapons/swords/gold_sword_master_sheet.png" id="7_d1hxy"]
 [ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/entities/characters/spritesheets/outline/outline_master_sheet.png" id="8_6et17"]
@@ -10287,7 +10287,6 @@ transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTrans
 graph_offset = Vector2(-204.84729, 80.20297)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pgyey"]
-graph_offset = Vector2(0, 28.799995)
 nodes/output/position = Vector2(350, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
@@ -10317,7 +10316,6 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_c14xj")
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -10325,14 +10323,12 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_v8srq")
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
-texture = ExtResource("4_2mfmy")
+texture = ExtResource("5_v8srq")
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -10340,28 +10336,24 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_fjvuc")
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_5poen")
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_d1hxy")
 hframes = 24
 vframes = 22
-frame = 2
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true

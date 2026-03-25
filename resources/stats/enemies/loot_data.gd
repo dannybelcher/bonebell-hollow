@@ -7,3 +7,4 @@ class_name LootData
 @export var max_quantity: int = 1
 @export var min_quality: int  = 1
 @export var max_quality: int  = 1
+@export var modifiers: Array[ItemModifier]

@@ -106,6 +106,18 @@ func get_icon(id: String) -> Texture2D:
 	push_warning("ItemDatabase: icon not found for item: %s" % id)
 	return null
 
+func create_instance(id: String, quantity: int = 1, quality: int = 1, modifiers: Array[ItemModifier] = []) -> ItemInstance:
+	var data = get_item(id)
+	if data == null:
+		return null
+
+	var instance = data.create_instance(quantity, quality)
+
+	for mod in modifiers:
+		mod.apply(instance)
+
+	return instance
+	
 func query(filters: Dictionary) -> Array[ItemData]:
 	var results: Array[ItemData] = []
 	for id in _items:
