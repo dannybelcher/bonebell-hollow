@@ -5,7 +5,13 @@ extends Node2D
 
 var current_seed: SeedItemInstance
 var modifiers: Array[ItemModifier]
+var is_watered: bool = false
 
+func _ready() -> void:
+	animated_sprite_2d.play("default")
+	animated_sprite_2d.pause()
+	animated_sprite_2d.frame = 0
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("down"):
 		_change_seed_stage(-1)
@@ -19,6 +25,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("left"):
 		set_seed("pumpkin_seed")
 		
+	if event.is_action_pressed("hotbar_1"):
+		water(true)
+	if event.is_action_pressed("hotbar_2"):
+		water(false)
 func set_seed(_seed_id: String):
 	if not current_seed:
 		current_seed = ItemDatabase.create_instance(_seed_id, 0, 0, modifiers)
@@ -40,7 +50,7 @@ func _change_seed_stage(amount: int):
 			max_stage
 		)
 		crop_sprite.texture = current_seed.get_current_stage_sprite()
-
+		
 func _clear_seed():
 	current_seed = null
 	crop_sprite.texture = null
@@ -53,7 +63,13 @@ func harvest():
 			_set_seed_stage(max(current_seed.current_stage - current_seed.get_data().regrowth_days, 0))
 		else:
 			_clear_seed()
-		
+
+func water(_water: bool = true):
+	is_watered = _water
+	if is_watered: 
+		animated_sprite_2d.frame = 2
+	else:
+		animated_sprite_2d.frame = 1
 
 func _add_seed_to_inventory():
 	if current_seed:
