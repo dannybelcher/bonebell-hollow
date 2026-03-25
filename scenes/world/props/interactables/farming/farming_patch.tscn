@@ -33,12 +33,12 @@ animations = [{
 }]
 
 [node name="FarmingPatch" type="Node2D"]
+position = Vector2(48, 40)
 script = ExtResource("1_er82k")
-seed_id = "carrot_seed"
+seed_id = "corn_seed"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(104, 72)
 sprite_frames = SubResource("SpriteFrames_4rmm2")
 
 [node name="CropSprite" type="Sprite2D" parent="."]
-position = Vector2(96, 64)
+position = Vector2(0, -8)

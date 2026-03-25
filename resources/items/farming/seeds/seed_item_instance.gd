@@ -5,6 +5,9 @@ var growth_speed_modifier: float = 1.0
 var yield_modifier: int = 0
 var current_stage: int = 0
 
+var is_watered: int = 0
+var fertilizer_level: int = 0
+
 func get_current_stage_sprite() -> Texture2D:
 	var texture = load("res://assets/farming/crops/" + id.replace("_seed", "") + ".png")
 

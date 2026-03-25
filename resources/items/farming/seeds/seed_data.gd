@@ -3,7 +3,7 @@ extends ItemData
 
 var grows_into: String 
 var grow_time: int         
-var regrowth_days: int     
+var regrowth_days: int
 var yield_amount: int       
 var seasons: Array[int]    
 var region: String    
