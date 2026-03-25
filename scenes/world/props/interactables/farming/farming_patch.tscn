@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://iaqcyurqecrj"]
+
+[ext_resource type="Script" uid="uid://vw7deppxv5g4" path="res://scenes/world/props/interactables/farming/farming_patch.gd" id="1_er82k"]
+[ext_resource type="Texture2D" uid="uid://b0uebiulqoka" path="res://assets/farming/misc.png" id="1_fy21d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er82k"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc7wo"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meip1"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4rmm2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er82k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc7wo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meip1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="FarmingPatch" type="Node2D"]
+script = ExtResource("1_er82k")
+seed_id = "carrot_seed"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(104, 72)
+sprite_frames = SubResource("SpriteFrames_4rmm2")
+
+[node name="CropSprite" type="Sprite2D" parent="."]
+position = Vector2(96, 64)

@@ -7,7 +7,6 @@ var regrowth_days: int
 var yield_amount: int       
 var seasons: Array[int]    
 var region: String    
-var growth_stages: int      
 
 func can_grow_in_season(season: int) -> bool:
 	return season in seasons
@@ -24,7 +23,6 @@ static func from_dict(data: Dictionary) -> SeedItemData:
 	seed.yield_amount  = data.get("yield", 1)
 	seed.seasons       = Array(data.get("seasons", [0]), TYPE_INT, "", null)
 	seed.region        = data.get("region", "common")
-	seed.growth_stages = data.get("growth_stages", 4)
 	return seed
 
 func create_instance(quantity: int = 1, quality: int = 1) -> ItemInstance:

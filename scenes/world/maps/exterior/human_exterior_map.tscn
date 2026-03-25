@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=4 uid="uid://dqljm0xmsqqic"]
 
-[ext_resource type="PackedScene" uid="uid://736d2ka3w0jq" path="res://scenes/world/tilemaplayers/exterior/ground/ground.tscn" id="1_mdq3p"]
-[ext_resource type="PackedScene" uid="uid://dpt0kte663h86" path="res://scenes/world/tilemaplayers/exterior/house/house.tscn" id="2_efx0t"]
+[ext_resource type="PackedScene" uid="uid://736d2ka3w0jq" path="res://scenes/world/maps/tilemaplayers/exterior/ground/ground.tscn" id="1_mdq3p"]
+[ext_resource type="PackedScene" uid="uid://dpt0kte663h86" path="res://scenes/world/maps/tilemaplayers/exterior/house/house.tscn" id="2_efx0t"]
 
 [node name="HumanExteriorMap" type="Node2D"]
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://3tq8w35c0j8j" path="res://assets/tilesets/exterior/Tileset/Spring/spring.png" id="1_8cb7g"]
 [ext_resource type="Texture2D" uid="uid://dd38r74vxexr3" path="res://assets/tilesets/exterior/Tileset/Spring/spring path.png" id="2_vdjpa"]
-[ext_resource type="Script" uid="uid://cjktrhy88vs5t" path="res://scenes/world/tilemaplayers/exterior/ground/ground.gd" id="3_01q5o"]
+[ext_resource type="Script" uid="uid://cjktrhy88vs5t" path="res://scenes/world/maps/tilemaplayers/exterior/ground/ground.gd" id="3_01q5o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_shkhb"]
 texture = ExtResource("1_8cb7g")

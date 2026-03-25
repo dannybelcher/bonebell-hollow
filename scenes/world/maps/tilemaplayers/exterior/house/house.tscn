@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dpt0kte663h86"]
 
 [ext_resource type="Texture2D" uid="uid://bw47sv03i7xao" path="res://assets/tilesets/exterior/House/house.png" id="1_2wqs6"]
-[ext_resource type="Script" uid="uid://duno7ijqmgqj5" path="res://scenes/world/tilemaplayers/exterior/house/house.gd" id="1_ioac7"]
+[ext_resource type="Script" uid="uid://duno7ijqmgqj5" path="res://scenes/world/maps/tilemaplayers/exterior/house/house.gd" id="1_ioac7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2wqs6"]
 texture = ExtResource("1_2wqs6")

@@ -3,6 +3,37 @@ extends ItemInstance
 
 var growth_speed_modifier: float = 1.0
 var yield_modifier: int = 0
+var current_stage: int = 0
+
+func get_current_stage_sprite() -> Texture2D:
+	var texture = load("res://assets/farming/crops/" + id.replace("_seed", "") + ".png")
+
+	var frame_width = 16
+	var frame_height = 32
+	var start_frame = 2  
+
+	var num_sprites = (texture.get_width() / frame_width) - start_frame
+	var total_stages = get_data().grow_time 
+
+	var stage = clamp(current_stage, 0, total_stages)
+
+	var sprite_index: int
+
+	if stage >= total_stages:
+		sprite_index = num_sprites - 1
+	else:
+		sprite_index = int(floor(stage * (num_sprites - 1) / total_stages))
+
+	sprite_index = clamp(sprite_index, 0, num_sprites - 1)
+
+	var atlas = AtlasTexture.new()
+	atlas.atlas = texture
+	atlas.region = Rect2(
+		Vector2((sprite_index + start_frame) * frame_width, 0),
+		Vector2i(frame_width, frame_height)
+	)
+
+	return atlas
 	
 func get_actual_grow_time() -> float:
 	var base = (get_data() as SeedItemData).grow_time
