@@ -11694,6 +11694,7 @@ collision_mask = 0
 script = ExtResource("1_wasqw")
 
 [node name="Sprites" type="Node2D" parent="."]
+position = Vector2(0, -2)
 
 [node name="Hand2" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11701,6 +11702,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_5apcq")
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11708,12 +11710,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_bfgux")
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_7cbci")
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11721,23 +11725,27 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_j44p2")
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_5u8mn")
 hframes = 24
 vframes = 22
+frame = 417
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11760,6 +11768,7 @@ libraries = {
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeBlendTree_hij4c")
 advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
 parameters/StateMachine/AttackState/blend_position = Vector2(-0.33013433, 0.3125)
 parameters/StateMachine/AxeState/blend_position = Vector2(0.190476, 0.013624)
 parameters/StateMachine/BowState/blend_position = Vector2(0, 0)
