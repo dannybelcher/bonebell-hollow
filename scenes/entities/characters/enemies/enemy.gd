@@ -1,7 +1,7 @@
 extends Character
 class_name Enemy
 
-@export var stop_distance: float = 24.0
+@export var stop_distance: float = 16.0
 
 func _ready() -> void:
 	super._ready()
