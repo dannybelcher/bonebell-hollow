@@ -11814,4 +11814,9 @@ shape = SubResource("CircleShape2D_ru37r")
 [node name="RayCast2D" type="RayCast2D" parent="."]
 target_position = Vector2(20, 0)
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_postprocessing = 1
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 1, 1)
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_weapon_area_collision"]

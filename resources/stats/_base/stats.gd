@@ -21,6 +21,8 @@ class_name Stats
 @export var damage_modifier: float
 @export var defense_modifier: float
 
+@export var weaknesses: Array[GameManager.Element]
+
 func _setup_stats():
 	current_health = max_health
 	current_stamina = max_stamina

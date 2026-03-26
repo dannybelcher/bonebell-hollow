@@ -10,7 +10,6 @@ class_name EnemyStats
 @export var xp_reward: int
 
 @export var element: GameManager.Element
-@export var weaknesses: Array[GameManager.Element]
 
 func _setup_stats():
 	max_health = int(level * (1 + (tier * .25)))	
@@ -18,4 +17,3 @@ func _setup_stats():
 	base_defense = int(level * (1 + (tier * 0.25)))
 	
 	super._setup_stats()
-	

@@ -163,7 +163,7 @@ func use_active_item() -> void:
 	if get_active_item() == null:
 		return
 
-	get_active_item().use(get_tree().get_first_node_in_group("player"))
+	get_active_item().use(GameManager.get_player())
 
 func save() -> void:
 	var data = {

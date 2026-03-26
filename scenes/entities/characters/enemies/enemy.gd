@@ -5,35 +5,29 @@ class_name Enemy
 
 func _ready() -> void:
 	super._ready()
-
-	print(stats.current_health)
 	select_weapon(stats.weapon, stats.weapon_modifiers)
-	
+	navigation_agent_2d.path_desired_distance = 4.0
+	navigation_agent_2d.target_desired_distance = stop_distance
+
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-		
-	velocity = _chase_player() * (stats.current_speed if is_run_pressed else stats.current_speed * 1.25)
-	super(delta)
 
-func _chase_player() -> Vector2:
-	var player: Player = get_tree().get_first_node_in_group("player") as Player
-	
-	if player == null or player.stats.current_health <= 0:
-		return Vector2.ZERO
-		
-	var to_player = player.global_position - global_position
-	
-	if to_player.length() < stop_distance:
-		selected_weapon.use(self)
-		return Vector2.ZERO
-	
-	return to_player.normalized()
+	var player := GameManager.get_player()
+	var direction := get_follow_direction(player, stop_distance)
+
+	velocity = direction * _get_speed()
+
+	if direction == Vector2.ZERO and player != null:
+		if selected_weapon:
+			selected_weapon.use(self)
+
+	super(delta)
 
 func _handle_death() -> void:
 	super._handle_death()
 	_drop_items()
-	
+
 func _drop_items():
 	for loot in stats.loot_table:
 		if randf() > loot.chance:

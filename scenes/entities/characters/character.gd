@@ -8,6 +8,7 @@ class_name Character
 @onready var sprites: Node2D = $Sprites
 @onready var area_2d: Area2D = $Area2D
 @onready var equipped_item: Sprite2D = %EquippedItem
+@onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 
 var selected_weapon: WeaponItemInstance
 var last_direction: Vector2 = Vector2.DOWN
@@ -15,7 +16,7 @@ var is_run_pressed: bool = false
 var is_swimming: bool = false
 var is_dead: bool = false
 
-const LOCKED_STATES = ["DeathState", "HitState"]
+const UNLOCKED_STATES = ["MoveState"]
 
 var blend_paths := [
 	"parameters/StateMachine/MoveState/Idle/blend_position",
@@ -53,13 +54,29 @@ func _ready() -> void:
 	animation_tree.active = true
 	playback.travel("MoveState")
 	stats._setup_stats()
-	
+
 func _physics_process(_delta: float) -> void:
 	if _is_locked():
 		return
 	_update_move_state()
 	_update_animation()
 	move_and_slide()
+
+func get_follow_direction(target: Node2D, stop_distance: float = 0.0) -> Vector2:
+	if target == null:
+		return Vector2.ZERO
+
+	if target is Character and target.is_dead:
+		return Vector2.ZERO
+
+	navigation_agent_2d.target_position = target.global_position
+	navigation_agent_2d.target_desired_distance = stop_distance
+
+	if navigation_agent_2d.is_navigation_finished():
+		return Vector2.ZERO
+
+	var next_point = navigation_agent_2d.get_next_path_position()
+	return (next_point - global_position).normalized()
 
 func _update_move_state() -> void:
 	if velocity != Vector2.ZERO:
@@ -89,12 +106,11 @@ func update_blend_position(direction_vector: Vector2) -> void:
 		animation_tree.set(path, -direction_vector)
 
 func _is_locked() -> bool:
-	return playback.get_current_node() in LOCKED_STATES
+	return playback.get_current_node() not in UNLOCKED_STATES
 
 func select_weapon(weapon: String, modifiers: Array[ItemModifier] = []) -> void:
 	if weapon == "":
 		return
-		
 	selected_weapon = ItemDatabase.create_instance(weapon, 1, 0, modifiers)
 
 func take_hit(damage: int, type: String, element: int) -> void:
@@ -134,11 +150,9 @@ func hit(foe: Character) -> void:
 
 func _handle_death() -> void:
 	is_dead = true
-	stats.current_speed = 0
 	playback.travel("DeathState")
-	##drop_loot
 	_fade_out()
-	
+
 func _on_weapon_area_collision(area: Area2D) -> void:
 	if area.get_parent() is Character:
 		hit(area.get_parent())
@@ -147,3 +161,6 @@ func _fade_out(time: float = 3.0) -> void:
 	var tween = create_tween()
 	tween.tween_property(sprites, "modulate:a", 0.0, time)
 	tween.tween_callback(queue_free)
+
+func _get_speed() -> float:
+	return stats.base_speed + stats.speed_modifier if not is_run_pressed else (stats.base_speed * 1.25) + stats.speed_modifier
