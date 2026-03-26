@@ -11825,5 +11825,7 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("CircleShape2D_sti0d")
 
+[node name="Camera2D" type="Camera2D" parent="."]
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_weapon_area_collision"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

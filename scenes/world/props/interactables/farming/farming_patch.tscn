@@ -33,7 +33,6 @@ animations = [{
 }]
 
 [node name="FarmingPatch" type="Node2D"]
-position = Vector2(48, 40)
 script = ExtResource("1_er82k")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

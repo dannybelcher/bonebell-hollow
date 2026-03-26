@@ -11811,4 +11811,7 @@ disabled = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("CircleShape2D_ru37r")
 
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(20, 0)
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_weapon_area_collision"]
