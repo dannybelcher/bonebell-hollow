@@ -52,7 +52,8 @@ var blend_paths := [
 func _ready() -> void:
 	animation_tree.active = true
 	playback.travel("MoveState")
-
+	stats._setup_stats()
+	
 func _physics_process(_delta: float) -> void:
 	if _is_locked():
 		return

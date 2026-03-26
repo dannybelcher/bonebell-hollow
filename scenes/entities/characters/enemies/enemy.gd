@@ -5,6 +5,8 @@ class_name Enemy
 
 func _ready() -> void:
 	super._ready()
+
+	print(stats.current_health)
 	select_weapon(stats.weapon, stats.weapon_modifiers)
 	
 func _physics_process(delta: float) -> void:

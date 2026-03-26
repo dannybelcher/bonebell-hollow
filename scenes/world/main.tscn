@@ -32,12 +32,28 @@ metadata/_custom_type_script = "uid://b8df7ioj6pw1w"
 
 [sub_resource type="Resource" id="Resource_j0vxu"]
 script = ExtResource("9_ggrwn")
+level = null
+tier = null
 weapon = "platinum_sword"
+weapon_modifiers = null
 loot_table = Array[ExtResource("8_j0vxu")]([SubResource("Resource_ggrwn"), SubResource("Resource_oaya2")])
+xp_reward = null
+element = null
+weaknesses = null
+name = null
 race = 3
 current_health = 1
 max_health = 1
-current_speed = 70
+current_mana = null
+max_mana = null
+current_stamina = null
+max_stamina = null
+base_speed = null
+base_damage = null
+base_defense = null
+speed_modifier = null
+damage_modifier = null
+defense_modifier = null
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]

@@ -27,7 +27,6 @@ static func from_dict(data: Dictionary) -> WeaponItemData:
 	weapon.durability   = data.get("durability", 1.0)
 	weapon.range        = data.get("range", 64.0)
 	weapon.knockback    = data.get("knockback", 100.0)
-	weapon.element    = data.get("element", 0)
 	weapon.animation   = data.get("animation", "")
 	weapon.animation_sheet = "res://assets/entities/characters/spritesheets/equipment/weapons/" + weapon.weapon_type + "/" + weapon.id + "_master_sheet.png"
 	return weapon

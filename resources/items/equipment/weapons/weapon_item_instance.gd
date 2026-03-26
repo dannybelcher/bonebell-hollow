@@ -10,13 +10,11 @@ func get_damage() -> int:
 	var base = (get_data() as WeaponItemData).base_damage[get_data().weapon_type]
 	return (base * (get_data().weapon_tier + 1)) + int(damage_modifier)
 	
-func get_element() -> GameManager.Element:
-	var base = (get_data() as WeaponItemData).element
-	
+func get_element() -> GameManager.Element:	
 	if current_element != null and current_element != GameManager.Element.NONE:
 		return current_element
 	else:
-		return base
+		return GameManager.Element.NONE
 	
 func use(character: Character):
 	current_durability -= 0.01
