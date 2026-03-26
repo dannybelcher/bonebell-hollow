@@ -7,8 +7,8 @@ var current_durability: float
 var current_element: GameManager.Element
 	
 func get_damage() -> int:
-	var base = (get_data() as WeaponItemData).damage
-	return base + int(damage_modifier)
+	var base = (get_data() as WeaponItemData).base_damage[get_data().weapon_type]
+	return (base * (get_data().weapon_tier + 1)) + int(damage_modifier)
 	
 func get_element() -> GameManager.Element:
 	var base = (get_data() as WeaponItemData).element

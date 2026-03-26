@@ -29,6 +29,8 @@ enum Race {
 	UNDEAD
 }
 
+enum EquipmentTier { WOODEN, STONE, BRONZE, STEEL, GOLD, PLATINUM, ORICHALCUM, MYTHRIL, ADAMANTITE, COSMIC }
+
 signal season_changed(new_season: int)
 signal day_changed(new_day: int)
 signal save_game
