@@ -23,6 +23,17 @@ class_name Stats
 
 @export var weaknesses: Array[GameManager.Element]
 
+enum Abilities {
+	WATERING,
+	PLANTING,
+	HARVESTING,
+	MINING,
+	WOODCUTTING,
+	FISHING,
+	FIGHTING
+}
+@export var abilities: Array[Abilities]
+
 func _setup_stats():
 	current_health = max_health
 	current_stamina = max_stamina

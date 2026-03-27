@@ -130,7 +130,7 @@ func select_weapon(weapon: String, modifiers: Array[ItemModifier] = []) -> void:
 	selected_weapon = ItemDatabase.create_instance(weapon, 1, 0, modifiers)
 
 func take_hit(damage: int, type: String, element: int) -> void:
-	if _is_locked():
+	if _is_locked() or damage <= 0:
 		return
 
 	var adjusted_damage = _calculate_damage(damage, element)
@@ -155,7 +155,6 @@ func _calculate_damage(damage: int, element: int) -> int:
 	)
 
 func hit(foe: Character) -> void:
-	print("hit")
 	if selected_weapon:
 		foe.take_hit(
 			stats.base_damage + stats.damage_modifier + selected_weapon.get_damage(),

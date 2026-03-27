@@ -6,7 +6,13 @@ var base_damage = {
 	"spears": 12,
 	"bows": 14,
 	"hammers": 16,
-	"crossbow": 18
+	"crossbow": 18,
+	"axes": 6,
+	"pickaxes": 2,
+	"hoes": 2,
+	"sickles": 2,
+	"shovels": 2,
+	"watering_cans": 0
 }
 
 var speed: float
