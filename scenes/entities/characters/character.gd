@@ -9,14 +9,16 @@ class_name Character
 @onready var area_2d: Area2D = $Area2D
 @onready var equipped_item: Sprite2D = %EquippedItem
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
+@export var resume_distance: float = 24.0
 
+var _is_in_follow_range: bool = false
 var selected_weapon: WeaponItemInstance
 var last_direction: Vector2 = Vector2.DOWN
 var is_run_pressed: bool = false
 var is_swimming: bool = false
 var is_dead: bool = false
 
-const UNLOCKED_STATES = ["MoveState"]
+const UNLOCKED_STATES = ["MoveState", "Sword1State", "Sword2State"]
 
 var blend_paths := [
 	"parameters/StateMachine/MoveState/Idle/blend_position",
@@ -67,6 +69,18 @@ func get_follow_direction(target: Node2D, stop_distance: float = 0.0) -> Vector2
 		return Vector2.ZERO
 
 	if target is Character and target.is_dead:
+		return Vector2.ZERO
+
+	var distance := global_position.distance_to(target.global_position)
+
+	if distance <= stop_distance:
+		_is_in_follow_range = true
+
+	elif distance >= resume_distance:
+		_is_in_follow_range = false
+
+	if _is_in_follow_range:
+		navigation_agent_2d.target_position = global_position
 		return Vector2.ZERO
 
 	navigation_agent_2d.target_position = target.global_position
@@ -139,6 +153,7 @@ func _calculate_damage(damage: int, element: int) -> int:
 	)
 
 func hit(foe: Character) -> void:
+	print("hit")
 	if selected_weapon:
 		foe.take_hit(
 			stats.base_damage + stats.damage_modifier + selected_weapon.get_damage(),

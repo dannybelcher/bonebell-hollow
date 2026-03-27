@@ -16,11 +16,11 @@ func _physics_process(delta: float) -> void:
 	var player := GameManager.get_player()
 	var direction := get_follow_direction(player, stop_distance)
 
-	velocity = direction * _get_speed()
-
 	if direction == Vector2.ZERO and player != null:
 		if selected_weapon:
 			selected_weapon.use(self)
+			
+	velocity = direction * _get_speed()
 
 	super(delta)
 
