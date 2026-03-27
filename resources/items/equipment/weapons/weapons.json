@@ -27,4 +27,18 @@
 		"knockback": 80.0,
 		"animation": "Sword1State",
 	},
+			{
+		"id": "wooden_axe",
+		"name": "Wooden Axe",
+		"category": "weapon",
+		"weapon_type": "axes",
+		"weapon_tier": 5,
+		"value": 20,
+		"stack_size": 1,
+		"speed": 1.2,
+		"durability": 1.0,
+		"range": 48.0,
+		"knockback": 80.0,
+		"animation": "AxeState",
+	},
 ]

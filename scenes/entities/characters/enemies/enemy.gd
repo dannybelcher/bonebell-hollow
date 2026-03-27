@@ -5,7 +5,7 @@ class_name Enemy
 
 func _ready() -> void:
 	super._ready()
-	select_weapon(stats.weapon, stats.weapon_modifiers)
+	select_item(stats.weapon, stats.weapon_modifiers)
 	navigation_agent_2d.path_desired_distance = 4.0
 	navigation_agent_2d.target_desired_distance = stop_distance
 
@@ -17,8 +17,8 @@ func _physics_process(delta: float) -> void:
 	var direction := get_follow_direction(player, stop_distance)
 
 	if direction == Vector2.ZERO and player != null:
-		if selected_weapon:
-			selected_weapon.use(self)
+		if selected_item:
+			selected_item.use(self)
 			
 	velocity = direction * _get_speed()
 

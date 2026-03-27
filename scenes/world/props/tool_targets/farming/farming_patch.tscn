@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://rie7bi65uaek"]
+
+[ext_resource type="Script" path="res://scenes/world/props/tool_targets/farming/farming_patch.gd" id="1_er82k"]
+[ext_resource type="Texture2D" uid="uid://b0uebiulqoka" path="res://assets/farming/misc.png" id="1_fy21d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er82k"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc7wo"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meip1"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rmm2"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shqbg"]
+atlas = ExtResource("1_fy21d")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4rmm2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er82k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc7wo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meip1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rmm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shqbg")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_er82k"]
+size = Vector2(14, 14)
+
+[node name="FarmingPatch" type="Node2D"]
+script = ExtResource("1_er82k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4rmm2")
+
+[node name="CropSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_er82k")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

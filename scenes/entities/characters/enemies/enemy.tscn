@@ -11838,4 +11838,4 @@ debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 
-[connection signal="area_entered" from="Area2D" to="." method="_on_weapon_area_collision"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_item_area_collision"]

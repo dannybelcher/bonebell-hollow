@@ -24,7 +24,7 @@ func use(character: Character):
 	if current_durability <= 0.0:
 		current_durability = 0.0
 		
-	character.selected_weapon = self
+	character.selected_item = self
 	
 	character.equipped_item.texture = load(get_data().animation_sheet as String)
 

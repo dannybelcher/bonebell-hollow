@@ -14,7 +14,7 @@ class_name Character
 @export var resume_distance: float = 24.0
 
 var _is_in_follow_range: bool = false
-var selected_weapon: WeaponItemInstance
+var selected_item: WeaponItemInstance
 var last_direction: Vector2 = Vector2.DOWN
 var is_run_pressed: bool = false
 var is_swimming: bool = false
@@ -124,10 +124,10 @@ func update_blend_position(direction_vector: Vector2) -> void:
 func _is_locked() -> bool:
 	return playback.get_current_node() not in UNLOCKED_STATES
 
-func select_weapon(weapon: String, modifiers: Array[ItemModifier] = []) -> void:
-	if weapon == "":
+func select_item(item: String, modifiers: Array[ItemModifier] = []) -> void:
+	if item == "":
 		return
-	selected_weapon = ItemDatabase.create_instance(weapon, 1, 0, modifiers)
+	selected_item = ItemDatabase.create_instance(item, 1, 0, modifiers)
 
 func take_hit(damage: int, type: String, element: int) -> void:
 	if _is_locked() or damage <= 0:
@@ -155,11 +155,11 @@ func _calculate_damage(damage: int, element: int) -> int:
 	)
 
 func hit(foe: Character) -> void:
-	if selected_weapon:
+	if selected_item:
 		foe.take_hit(
-			stats.base_damage + stats.damage_modifier + selected_weapon.get_damage(),
-			selected_weapon.get_data().weapon_type,
-			selected_weapon.get_element()
+			stats.base_damage + stats.damage_modifier + selected_item.get_damage(),
+			selected_item.get_data().item_type,
+			selected_item.get_element()
 		)
 	else:
 		foe.take_hit(stats.base_damage + stats.damage_modifier, "", 0)
@@ -169,9 +169,8 @@ func _handle_death() -> void:
 	playback.travel("DeathState")
 	_fade_out()
 
-func _on_weapon_area_collision(area: Area2D) -> void:
-	if area.get_parent() is Character:
-		hit(area.get_parent())
+func _on_item_area_collision(area: Area2D) -> void:
+	print("hit with" + selected_item.get_data().weapon_type)
 
 func _fade_out(time: float = 3.0) -> void:
 	var tween = create_tween()
