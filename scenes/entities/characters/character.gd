@@ -9,6 +9,8 @@ class_name Character
 @onready var area_2d: Area2D = $Area2D
 @onready var equipped_item: Sprite2D = %EquippedItem
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
+@onready var raycast: RayCast2D = $RayCast2D
+
 @export var resume_distance: float = 24.0
 
 var _is_in_follow_range: bool = false

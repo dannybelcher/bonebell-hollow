@@ -24,7 +24,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		harvest()
 		
 	if event.is_action_pressed("left"):
-		set_seed(["pumpkin_seed", "carrot_seed", "watermelon_seed", "corn_seed", "honeydew_seed", "cauliflower_seed", "tomato_seed", "wheat_seed", "strawberry_seed"].pick_random())
+		set_seed(["pumpkin_seed", "carrot_seed", "eggplant_seed", "radish_seed", "turnip_seed", "leek_seed", "garlic_seed", "cucumber_seed", "asparagus_seed", "shallot_seed", "potato_seed", "onion_seed" ,"watermelon_seed", "corn_seed", "honeydew_seed", "cauliflower_seed", "tomato_seed", "wheat_seed", "strawberry_seed"].pick_random())
 	
 	if event.is_action_pressed("hotbar_0"):
 		hoe()

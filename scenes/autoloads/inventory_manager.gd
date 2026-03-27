@@ -165,6 +165,9 @@ func use_active_item() -> void:
 
 	get_active_item().use(GameManager.get_player())
 
+func equip_item(item: ItemInstance, mods: Array[ItemModifier]):
+	pass
+	
 func save() -> void:
 	var data = {
 		"gold": gold,

@@ -76,8 +76,8 @@ tracks/4/keys = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ru37r"]
-radius = 1.9999999
-height = 18.0
+radius = 4.0
+height = 8.0
 
 [sub_resource type="Animation" id="Animation_4sqj5"]
 resource_name = "axe_down"
