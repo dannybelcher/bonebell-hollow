@@ -20,6 +20,7 @@ func get_element() -> GameManager.Element:
 		return GameManager.Element.NONE
 	
 func use(character: Character):
+	print(0)
 	current_durability -= 0.01
 	if current_durability <= 0.0:
 		current_durability = 0.0

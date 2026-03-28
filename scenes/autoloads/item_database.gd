@@ -4,7 +4,6 @@ var FILE_CLASS_MAP = {
 	"res://resources/items/farming/seeds/seeds.json": SeedItemData,
 	"res://resources/items/farming/crops/crops.json": ConsumableItemData,
 	"res://resources/items/equipment/weapons/weapons.json": WeaponItemData,
-	"res://resources/items/equipment/tools/tools.json": ItemData
 }
 
 const CATEGORY_ICONS = {

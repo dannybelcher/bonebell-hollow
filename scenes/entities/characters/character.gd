@@ -154,24 +154,29 @@ func _calculate_damage(damage: int, element: int) -> int:
 		adjusted - (stats.base_defense + stats.defense_modifier)
 	)
 
-func hit(foe: Character) -> void:
-	if selected_item:
-		foe.take_hit(
-			stats.base_damage + stats.damage_modifier + selected_item.get_damage(),
-			selected_item.get_data().item_type,
-			selected_item.get_element()
-		)
-	else:
-		foe.take_hit(stats.base_damage + stats.damage_modifier, "", 0)
-
+func _handle_hit(type: String) -> void:
+	match type:
+		"swords":
+			print("hit with sword")
+			if selected_item:
+				take_hit(
+					stats.base_damage + stats.damage_modifier + selected_item.get_damage(),
+					type,
+					selected_item.get_element()
+				)
+			else:
+				take_hit(stats.base_damage + stats.damage_modifier, "", 0)
+		"axes":
+			print("hit with axe")
+			
 func _handle_death() -> void:
 	is_dead = true
 	playback.travel("DeathState")
 	_fade_out()
 
-func _on_item_area_collision(area: Area2D) -> void:
-	print("hit with" + selected_item.get_data().weapon_type)
-
+func _on_item_area_collision(hit_area: Area2D) -> void:
+	hit_area.get_parent()._handle_hit(selected_item.get_data().weapon_type)
+	
 func _fade_out(time: float = 3.0) -> void:
 	var tween = create_tween()
 	tween.tween_property(sprites, "modulate:a", 0.0, time)
