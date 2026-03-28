@@ -47,7 +47,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_er82k"]
-size = Vector2(14, 14)
+size = Vector2(7, 7)
 
 [node name="FarmingPatch" type="Node2D"]
 script = ExtResource("1_er82k")
@@ -64,3 +64,4 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_er82k")
+debug_color = Color(0, 0.63896304, 0.3757807, 0.41960785)
