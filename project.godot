@@ -164,6 +164,10 @@ hotbar_equal={
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemy"
 2d_physics/layer_4="NPC"
+2d_physics/layer_5="FarmingPatch"
+2d_physics/layer_6="Tree"
+2d_physics/layer_7="Rock"
+2d_physics/layer_8="Interactable"
 
 [rendering]
 

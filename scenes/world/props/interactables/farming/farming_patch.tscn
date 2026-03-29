@@ -58,10 +58,10 @@ sprite_frames = SubResource("SpriteFrames_4rmm2")
 [node name="CropSprite" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="InteractArea" type="Area2D" parent="."]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
 shape = SubResource("RectangleShape2D_er82k")
 debug_color = Color(0, 0.63896304, 0.3757807, 0.41960785)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=4 uid="uid://dl3vnfocgskwl"]
+[gd_scene load_steps=10 format=4 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
 [ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dqljm0xmsqqic" path="res://scenes/world/maps/exterior/human_exterior_map.tscn" id="4_wbupf"]
 [ext_resource type="PackedScene" uid="uid://ctmxavri2ncwc" path="res://scenes/entities/characters/character.tscn" id="5_tt8nk"]
 [ext_resource type="Script" uid="uid://oxbhmfr1s2rm" path="res://resources/stats/_base/stats.gd" id="6_6r0uj"]
+[ext_resource type="PackedScene" uid="uid://sm78fkvrq27i" path="res://scenes/entities/characters/enemies/enemy.tscn" id="7_6r0uj"]
 
 [sub_resource type="Resource" id="Resource_j0r68"]
 script = ExtResource("6_6r0uj")
@@ -38,3 +39,6 @@ position = Vector2(400, 245)
 modulate = Color(0.18431373, 0.50980395, 1, 1)
 position = Vector2(458, 184)
 stats = SubResource("Resource_j0r68")
+
+[node name="Enemy" parent="YSort" instance=ExtResource("7_6r0uj")]
+position = Vector2(336, 289)

@@ -42,6 +42,9 @@ func get_actual_grow_time() -> float:
 	var base = (get_data() as SeedItemData).grow_time
 	return base / growth_speed_modifier
 
+func use(character: Character):
+	character.playback.travel("PlantState")
+	
 func to_dict() -> Dictionary:
 	var data = super.to_dict()
 	data["growth_speed_modifier"] = growth_speed_modifier

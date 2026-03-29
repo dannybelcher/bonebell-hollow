@@ -14,7 +14,7 @@ class_name Character
 @export var resume_distance: float = 24.0
 
 var _is_in_follow_range: bool = false
-var selected_item: WeaponItemInstance
+var selected_item: ItemInstance
 var last_direction: Vector2 = Vector2.DOWN
 var is_run_pressed: bool = false
 var is_swimming: bool = false
@@ -154,20 +154,21 @@ func _calculate_damage(damage: int, element: int) -> int:
 		adjusted - (stats.base_defense + stats.defense_modifier)
 	)
 
-func _handle_hit(type: String) -> void:
+func _handle_hit(item: ItemInstance, hitter: Character) -> void:
+	var type = item.get_data().category
 	match type:
-		"swords":
-			print("hit with sword")
-			if selected_item:
-				take_hit(
-					stats.base_damage + stats.damage_modifier + selected_item.get_damage(),
-					type,
-					selected_item.get_element()
-				)
-			else:
-				take_hit(stats.base_damage + stats.damage_modifier, "", 0)
-		"axes":
-			print("hit with axe")
+		"weapon":
+			#check weapon type here
+			match item.get_data().weapon_type:
+				"swords":
+					if selected_item:
+						take_hit(
+							hitter.stats.base_damage + hitter.stats.damage_modifier + hitter.selected_item.get_damage(),
+							type,
+							hitter.selected_item.get_element()
+						)
+					else:
+						take_hit(hitter.stats.base_damage + hitter.stats.damage_modifier, "", 0)
 			
 func _handle_death() -> void:
 	is_dead = true
@@ -175,7 +176,8 @@ func _handle_death() -> void:
 	_fade_out()
 
 func _on_item_area_collision(hit_area: Area2D) -> void:
-	hit_area.get_parent()._handle_hit(selected_item.get_data().weapon_type)
+	var thing_that_was_hit = hit_area.get_parent()
+	thing_that_was_hit._handle_hit(selected_item, self)
 	
 func _fade_out(time: float = 3.0) -> void:
 	var tween = create_tween()
