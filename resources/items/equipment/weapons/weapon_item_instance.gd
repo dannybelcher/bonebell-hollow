@@ -23,9 +23,9 @@ func use(character: Character):
 	current_durability -= 0.01
 	if current_durability <= 0.0:
 		current_durability = 0.0
-		
-	character.selected_item = self
 	
+	super.use(character)
+
 	character.equipped_item.texture = load(get_data().animation_sheet as String)
 
 	character.playback.travel(get_data().animation)

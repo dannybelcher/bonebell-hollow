@@ -43,6 +43,7 @@ func get_actual_grow_time() -> float:
 	return base / growth_speed_modifier
 
 func use(character: Character):
+	super.use(character)
 	character.playback.travel("PlantState")
 	
 func to_dict() -> Dictionary:

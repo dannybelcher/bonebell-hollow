@@ -18,9 +18,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("up"):
 		_on_day_changed()
 
-	if event.is_action_pressed("left"):
-		set_seed(["pumpkin_seed", "carrot_seed", "eggplant_seed", "radish_seed", "turnip_seed", "leek_seed", "garlic_seed", "cucumber_seed", "asparagus_seed", "shallot_seed", "potato_seed", "onion_seed" ,"watermelon_seed", "corn_seed", "honeydew_seed", "cauliflower_seed", "tomato_seed", "wheat_seed", "strawberry_seed"].pick_random())
-		
 func set_seed(_seed_id: String):
 	if not current_seed and is_hoed:
 		current_seed = ItemDatabase.create_instance(_seed_id, 0, 0, modifiers)
@@ -84,11 +81,22 @@ func _on_day_changed():
 			_change_seed_stage(1)
 	water(false)
 
-func _handle_hit(type: String):
+func _handle_hit(item: ItemInstance, hitter: Character):
+	var type = item.get_data().category
+	print(type)
+	print(item.get_data().id)
 	match type:
-		"hoes":
-			hoe(true)
-		"watering_cans":
-			water(true)
-		"sickles":
-			harvest()
+		"weapon":
+			var w_type = item.get_data().weapon_type
+			match w_type:
+				"hoes":
+					hoe(true)
+				"watering_cans":
+					water(true)
+				"sickles":
+					harvest()
+				_:
+					return
+		"seed":
+			set_seed(item.get_data().id)
+		_: return

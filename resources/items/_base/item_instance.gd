@@ -29,7 +29,7 @@ func to_dict() -> Dictionary:
 	}
 
 func use(character: Character):
-	pass
+	character.selected_item = self
 
 func drop():
 	InventoryManager.add_item(self)
