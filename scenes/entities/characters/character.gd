@@ -141,7 +141,7 @@ func select_item(item: String, modifiers: Array[ItemModifier] = []) -> void:
 		return
 	selected_item = ItemDatabase.create_instance(item, 1, 0, modifiers)
 
-func take_hit(damage: int, type: String, element: int, knockback: float) -> void:
+func take_hit(damage: int, type: String, element: int, knockback: float, dir: Vector2) -> void:
 	if _is_locked() or damage <= 0:
 		return
 
@@ -149,16 +149,16 @@ func take_hit(damage: int, type: String, element: int, knockback: float) -> void
 	stats.current_health -= adjusted_damage
 
 	if stats.current_health <= 0:
+		_handle_knockback(knockback, dir)
 		_handle_death()
 	else:
 		playback.travel("HitState")
-		_handle_knockback(knockback)
+		_handle_knockback(knockback * 2, dir)
 
-
-func _handle_knockback(knockback: float):
-	var direction = Vector2(1,1).normalized()
+func _handle_knockback(knockback: float, dir: Vector2):
+	var direction = dir.normalized()
 	
-	knockback_velocity = direction * 100 * 2
+	knockback_velocity = direction * knockback
 	knockback_timer = knockback_duration
 	
 func _calculate_damage(damage: int, element: int) -> int:
@@ -178,15 +178,16 @@ func _handle_hit(item: ItemInstance, hitter: Character) -> void:
 	var type = item.get_data().category
 	match type:
 		"weapon":
-			if selected_item:
+			if hitter.selected_item:
 				take_hit(
 					hitter.stats.base_damage + hitter.stats.damage_modifier + hitter.selected_item.get_damage(),
 					type,
 					hitter.selected_item.get_element(),
-					hitter.selected_item.get_data().knockback
+					hitter.selected_item.get_data().knockback,
+					hitter.last_direction
 				)
 			else:
-				take_hit(hitter.stats.base_damage + hitter.stats.damage_modifier, "", 0, 0)
+				take_hit(hitter.stats.base_damage + hitter.stats.damage_modifier, "", 0, 0, hitter.last_direction)
 			
 func _handle_death() -> void:
 	is_dead = true
