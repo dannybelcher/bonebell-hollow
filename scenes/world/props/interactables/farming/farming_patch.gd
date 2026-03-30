@@ -88,11 +88,11 @@ func _handle_hit(hitter: Character):
 		"weapon":
 			var w_type = item.get_data().weapon_type
 			match w_type:
-				"hoes":
+				"hoe":
 					hoe(true)
-				"watering_cans":
+				"watering_can":
 					water(true)
-				"sickles":
+				"sickle":
 					harvest()
 				_:
 					return

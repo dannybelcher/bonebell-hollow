@@ -19,8 +19,8 @@ metadata/_custom_type_script = "uid://b8e4kolupp4cs"
 [sub_resource type="CircleShape2D" id="CircleShape2D_e0sn6"]
 radius = 6.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5ktu"]
-size = Vector2(0, 0)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrse3"]
+size = Vector2(16, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sti0d"]
 radius = 7.0
@@ -2733,6 +2733,9 @@ tracks/10/keys = {
 "values": [Vector2(0, 8)]
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5ktu"]
+size = Vector2(0, 0)
+
 [sub_resource type="Animation" id="Animation_7lsal"]
 resource_name = "hammer_side"
 length = 0.6
@@ -5217,9 +5220,6 @@ tracks/7/keys = {
 "update": 1,
 "values": [438, 439, 440, 441, 442, 443]
 }
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrse3"]
-size = Vector2(0, 0)
 
 [sub_resource type="Animation" id="Animation_o3hqw"]
 resource_name = "plant_down"
@@ -11472,7 +11472,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_c14xj")
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11480,14 +11480,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_v8srq")
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("5_v8srq")
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11495,28 +11495,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_fjvuc")
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_5poen")
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("8_v8srq")
 hframes = 24
 vframes = 22
-frame = 287
+frame = 221
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11540,7 +11540,7 @@ collision_mask = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(8, 0)
-shape = SubResource("RectangleShape2D_r5ktu")
+shape = SubResource("RectangleShape2D_rrse3")
 disabled = true
 
 [node name="Hitbox" type="Area2D" parent="."]

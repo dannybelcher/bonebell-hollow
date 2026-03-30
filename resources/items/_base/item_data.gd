@@ -7,6 +7,7 @@ var category: String
 var value: int
 var stack_size: int
 var icon: String
+var giftable: bool
 
 static func from_dict(data: Dictionary) -> ItemData:
 	var item = ItemData.new()
@@ -21,6 +22,7 @@ func _parse_base(data: Dictionary):
 	value      = data.get("value", 0)
 	stack_size = data.get("stack_size", 99)
 	icon       = data.get("icon", "")
+	giftable   = data.get("giftable", true)
 
 func create_instance(quantity: int = 1, quality: int = 1) -> ItemInstance:
 	var instance = ItemInstance.new()
