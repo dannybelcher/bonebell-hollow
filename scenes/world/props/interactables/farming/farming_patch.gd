@@ -81,10 +81,9 @@ func _on_day_changed():
 			_change_seed_stage(1)
 	water(false)
 
-func _handle_hit(item: ItemInstance, hitter: Character):
+func _handle_hit(hitter: Character):
+	var item = hitter.selected_item
 	var type = item.get_data().category
-	print(type)
-	print(item.get_data().id)
 	match type:
 		"weapon":
 			var w_type = item.get_data().weapon_type

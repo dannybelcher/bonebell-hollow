@@ -174,7 +174,7 @@ func _calculate_damage(damage: int, element: int) -> int:
 		adjusted - (stats.base_defense + stats.defense_modifier)
 	)
 
-func _was_hit_by(hitter: Character) -> void:
+func _handle_hit(hitter: Character) -> void:
 	var item = hitter.selected_item
 	var type = item.get_data().category
 	match type:
@@ -197,7 +197,7 @@ func _handle_death() -> void:
 
 func _on_item_area_collision(hit_area: Area2D) -> void:
 	var thing_that_was_hit = hit_area.get_parent()
-	thing_that_was_hit._was_hit_by(self)
+	thing_that_was_hit._handle_hit(self)
 	
 func _fade_out(time: float = 3.0) -> void:
 	var tween = create_tween()
