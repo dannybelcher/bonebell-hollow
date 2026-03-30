@@ -20,7 +20,11 @@ var is_run_pressed: bool = false
 var is_swimming: bool = false
 var is_dead: bool = false
 
-const UNLOCKED_STATES = ["MoveState", "Sword1State", "Sword2State"]
+var knockback_velocity: Vector2 = Vector2.ZERO
+var knockback_timer: float = 0.0
+var knockback_duration: float = 0.25
+
+const UNLOCKED_STATES = ["MoveState", "Sword1State", "Sword2State", "HitState"]
 
 var blend_paths := [
 	"parameters/StateMachine/MoveState/Idle/blend_position",
@@ -59,9 +63,17 @@ func _ready() -> void:
 	playback.travel("MoveState")
 	stats._setup_stats()
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if knockback_timer > 0:
+		knockback_timer -= delta
+		velocity = knockback_velocity
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 2000 * delta)
+		move_and_slide()
+		return
+
 	if _is_locked():
 		return
+
 	_update_move_state()
 	_update_animation()
 	move_and_slide()
@@ -129,7 +141,7 @@ func select_item(item: String, modifiers: Array[ItemModifier] = []) -> void:
 		return
 	selected_item = ItemDatabase.create_instance(item, 1, 0, modifiers)
 
-func take_hit(damage: int, type: String, element: int) -> void:
+func take_hit(damage: int, type: String, element: int, knockback: float) -> void:
 	if _is_locked() or damage <= 0:
 		return
 
@@ -140,7 +152,15 @@ func take_hit(damage: int, type: String, element: int) -> void:
 		_handle_death()
 	else:
 		playback.travel("HitState")
+		_handle_knockback(knockback)
 
+
+func _handle_knockback(knockback: float):
+	var direction = Vector2(1,1).normalized()
+	
+	knockback_velocity = direction * 100 * 2
+	knockback_timer = knockback_duration
+	
 func _calculate_damage(damage: int, element: int) -> int:
 	var adjusted = damage
 	if stats is EnemyStats:
@@ -158,17 +178,15 @@ func _handle_hit(item: ItemInstance, hitter: Character) -> void:
 	var type = item.get_data().category
 	match type:
 		"weapon":
-			#check weapon type here
-			match item.get_data().weapon_type:
-				"swords":
-					if selected_item:
-						take_hit(
-							hitter.stats.base_damage + hitter.stats.damage_modifier + hitter.selected_item.get_damage(),
-							type,
-							hitter.selected_item.get_element()
-						)
-					else:
-						take_hit(hitter.stats.base_damage + hitter.stats.damage_modifier, "", 0)
+			if selected_item:
+				take_hit(
+					hitter.stats.base_damage + hitter.stats.damage_modifier + hitter.selected_item.get_damage(),
+					type,
+					hitter.selected_item.get_element(),
+					hitter.selected_item.get_data().knockback
+				)
+			else:
+				take_hit(hitter.stats.base_damage + hitter.stats.damage_modifier, "", 0, 0)
 			
 func _handle_death() -> void:
 	is_dead = true

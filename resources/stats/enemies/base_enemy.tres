@@ -6,6 +6,8 @@
 
 [resource]
 script = ExtResource("2_rgk0k")
+level = 10
+tier = 10
 weapon = "bronze_sword"
 base_speed = 40
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"

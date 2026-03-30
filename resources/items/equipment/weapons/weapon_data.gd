@@ -2,17 +2,17 @@ class_name WeaponItemData
 extends ItemData
 
 var base_damage = {
-	"swords": 10,
-	"spears": 12,
-	"bows": 14,
-	"hammers": 16,
+	"sword": 10,
+	"spear": 12,
+	"bow": 14,
+	"hammer": 16,
 	"crossbow": 18,
-	"axes": 6,
-	"pickaxes": 2,
-	"hoes": 2,
-	"sickles": 2,
-	"shovels": 2,
-	"watering_cans": 0
+	"axe": 6,
+	"pickaxe": 2,
+	"hoe": 2,
+	"sickle": 2,
+	"shovel": 2,
+	"watering_can": 0
 }
 enum Tiers {
 	WOODEN,
@@ -46,7 +46,7 @@ static func from_dict(data: Dictionary) -> WeaponItemData:
 	weapon.range        = data.get("range", 64.0)
 	weapon.knockback    = data.get("knockback", 100.0)
 	weapon.animation   = data.get("animation", "")
-	weapon.animation_sheet = "res://assets/entities/characters/spritesheets/equipment/weapons/" + weapon.weapon_type + "/" + weapon.id + "_master_sheet.png"
+	weapon.animation_sheet = "res://assets/entities/characters/spritesheets/equipment/weapons/" + weapon.weapon_type + "s/" + weapon.id + "_master_sheet.png"
 	return weapon
 
 func create_instance(quantity: int = 1, quality: int = 1) -> ItemInstance:
