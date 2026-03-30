@@ -353,5 +353,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_button_pressed() -> void:
-	upgrade_backpack()
 	InventoryManager.save()

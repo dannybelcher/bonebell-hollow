@@ -39,10 +39,6 @@ var season: int = Season.SPRING
 var day: int = 1
 var save_path: String = "res://resources/saves/save_1/"
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("up"):
-		save()
-
 func advance_season() -> void:
 	season = (season + 1) % 4
 	season_changed.emit(season)

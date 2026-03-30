@@ -1,13 +1,20 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://c6v34oy1mfk7c"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://c6v34oy1mfk7c"]
 
 [ext_resource type="Script" uid="uid://b8df7ioj6pw1w" path="res://resources/stats/enemies/loot_data.gd" id="1_nnp63"]
 [ext_resource type="Script" uid="uid://bds4s1o8n0lr3" path="res://resources/stats/enemies/enemy_stats.gd" id="2_rgk0k"]
 [ext_resource type="Script" uid="uid://bu1ijdiqx0o4l" path="res://resources/items/_base/item_modifier.gd" id="3_ayohe"]
+
+[sub_resource type="Resource" id="Resource_nnp63"]
+script = ExtResource("1_nnp63")
+item_id = "cosmic_hammer"
+chance = 1.0
+metadata/_custom_type_script = "uid://b8df7ioj6pw1w"
 
 [resource]
 script = ExtResource("2_rgk0k")
 level = 10
 tier = 10
 weapon = "bronze_sword"
+loot_table = Array[ExtResource("1_nnp63")]([SubResource("Resource_nnp63")])
 base_speed = 40
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"

@@ -293,7 +293,7 @@
 	"durability": 0.6,
 	"range": 40.0,
 	"knockback": 90.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "stone_hammer",
@@ -307,7 +307,7 @@
 	"durability": 0.8,
 	"range": 42.0,
 	"knockback": 95.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "bronze_hammer",
@@ -321,7 +321,7 @@
 	"durability": 1.1,
 	"range": 44.0,
 	"knockback": 105.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "steel_hammer",
@@ -335,7 +335,7 @@
 	"durability": 1.3,
 	"range": 45.0,
 	"knockback": 110.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "gold_hammer",
@@ -349,7 +349,7 @@
 	"durability": 1.0,
 	"range": 44.0,
 	"knockback": 100.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "platinum_hammer",
@@ -363,7 +363,7 @@
 	"durability": 1.6,
 	"range": 46.0,
 	"knockback": 115.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "orichalcum_hammer",
@@ -377,7 +377,7 @@
 	"durability": 1.8,
 	"range": 48.0,
 	"knockback": 120.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "mythril_hammer",
@@ -391,7 +391,7 @@
 	"durability": 2.1,
 	"range": 50.0,
 	"knockback": 130.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "adamantite_hammer",
@@ -405,7 +405,7 @@
 	"durability": 2.6,
 	"range": 52.0,
 	"knockback": 140.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
   {
 	"id": "cosmic_hammer",
@@ -419,63 +419,63 @@
 	"durability": 3.2,
 	"range": 55.0,
 	"knockback": 160.0,
-	"animation": "Hammer1State"
+	"animation": "HammerState"
   },
 
   {
 	"id": "wooden_axe",
 	"name": "Wooden Axe",
 	"category": "weapon",
-	"weapon_type": "axes",
+	"weapon_type": "axe",
 	"weapon_tier": 5,
 	"value": 20,
 	"stack_size": 1,
 	"speed": 1.2,
 	"durability": 1.0,
 	"range": 48.0,
-	"knockback": 80.0,
+	"knockback": 40.0,
 	"animation": "AxeState"
   },
   {
 	"id": "hoe",
 	"name": "Hoe",
 	"category": "weapon",
-	"weapon_type": "hoes",
+	"weapon_type": "hoe",
 	"weapon_tier": 5,
 	"value": 20,
 	"stack_size": 1,
 	"speed": 1.2,
 	"durability": 1.0,
 	"range": 48.0,
-	"knockback": 80.0,
+	"knockback": 20.0,
 	"animation": "HoeState"
   },
   {
 	"id": "watering_can",
 	"name": "Watering Can",
 	"category": "weapon",
-	"weapon_type": "watering_cans",
+	"weapon_type": "watering_can",
 	"weapon_tier": 5,
 	"value": 20,
 	"stack_size": 1,
 	"speed": 1.2,
 	"durability": 1.0,
 	"range": 48.0,
-	"knockback": 80.0,
+	"knockback": 0.0,
 	"animation": "WaterState"
   },
   {
 	"id": "sickle",
 	"name": "Sickle",
 	"category": "weapon",
-	"weapon_type": "sickles",
+	"weapon_type": "sickle",
 	"weapon_tier": 5,
 	"value": 20,
 	"stack_size": 1,
 	"speed": 1.2,
 	"durability": 1.0,
 	"range": 48.0,
-	"knockback": 80.0,
+	"knockback": 20.0,
 	"animation": "SickleState"
   }
 ]
