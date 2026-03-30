@@ -14,6 +14,18 @@ var base_damage = {
 	"shovels": 2,
 	"watering_cans": 0
 }
+enum Tiers {
+	WOODEN,
+	STONE,
+	BRONZE,
+	STEEL,
+	GOLD,
+	PLATINUM,
+	ORICHALCUM,
+	MYTHRIL,
+	ADAMANTITE,
+	COSMIC
+}
 
 var speed: float
 var weapon_type: String
