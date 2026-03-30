@@ -175,15 +175,16 @@ func _calculate_damage(damage: int, element: int) -> int:
 	)
 
 func _was_hit_by(hitter: Character) -> void:
-	var type = hitter.selected_item.get_data().category
+	var item = hitter.selected_item
+	var type = item.get_data().category
 	match type:
 		"weapon":
-			if hitter.selected_item:
+			if item:
 				take_hit(
-					hitter.stats.base_damage + hitter.stats.damage_modifier + hitter.selected_item.get_damage(),
+					hitter.stats.base_damage + hitter.stats.damage_modifier + item.get_damage(),
 					type,
-					hitter.selected_item.get_element(),
-					hitter.selected_item.get_data().knockback,
+					item.get_element(),
+					item.get_data().knockback,
 					hitter.last_direction
 				)
 			else:
