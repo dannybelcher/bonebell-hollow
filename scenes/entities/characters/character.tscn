@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://b2xj0n3587end" path="res://assets/entities/characters/spritesheets/equipment/weapons/swords/gold_sword_master_sheet.png" id="7_vxusf"]
 [ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/entities/characters/spritesheets/outline/outline_master_sheet.png" id="8_tsqjw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfm1u"]
-size = Vector2(0, 0)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gjstf"]
+radius = 6.0
 
 [sub_resource type="Animation" id="Animation_yp6y1"]
 length = 0.001
@@ -49,30 +49,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Area2D/CollisionShape2D:shape")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("RectangleShape2D_kfm1u")]
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ru37r"]
@@ -3361,6 +3337,9 @@ tracks/7/keys = {
 "values": [122, 123, 124, 125]
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8srq"]
+size = Vector2(8, 8)
+
 [sub_resource type="Animation" id="Animation_4k81t"]
 resource_name = "hoe_down"
 length = 0.6
@@ -3464,62 +3443,50 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false, true]
+"values": [SubResource("RectangleShape2D_v8srq")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:shape")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("CapsuleShape2D_ru37r")]
+"values": [Vector2(0, 8)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [4.0]
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [8.0]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 8)]
+"values": [Vector2(8, 8)]
 }
 
 [sub_resource type="Animation" id="Animation_fnybw"]
@@ -3629,58 +3596,46 @@ tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("CapsuleShape2D_ru37r")]
+"values": [SubResource("RectangleShape2D_v8srq")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [4.0]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:height")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [8.0]
-}
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(8, 0)]
 }
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Area2D/CollisionShape2D:disabled")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1),
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [true, false, true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 8)]
 }
 
 [sub_resource type="Animation" id="Animation_j80h5"]
@@ -3790,58 +3745,46 @@ tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("CapsuleShape2D_ru37r")]
+"values": [SubResource("RectangleShape2D_v8srq")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [4.0]
+"update": 1,
+"values": [Vector2(0, -8)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [8.0]
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, -8)]
+"update": 0,
+"values": [Vector2(8, 8)]
 }
 
 [sub_resource type="Animation" id="Animation_swy72"]
@@ -5341,6 +5284,9 @@ tracks/7/keys = {
 "values": [438, 439, 440, 441, 442, 443]
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrse3"]
+size = Vector2(0, 0)
+
 [sub_resource type="Animation" id="Animation_o3hqw"]
 resource_name = "plant_down"
 length = 0.4
@@ -5448,10 +5394,10 @@ tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3, 0.4),
+"times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true]
+"values": [true, false]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -5460,43 +5406,31 @@ tracks/9/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("CapsuleShape2D_ru37r")]
+"values": [SubResource("RectangleShape2D_rrse3")]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [4.0]
+"values": [Vector2(8, 8)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [8.0]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(0, 8)]
@@ -5593,14 +5527,14 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Sprites/EquippedItem:frame")
+tracks/7/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [414, 415, 416, 417]
+"values": [true, false]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -5609,58 +5543,34 @@ tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("CapsuleShape2D_ru37r")]
+"values": [SubResource("RectangleShape2D_rrse3")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [4.0]
+"values": [Vector2(8, 8)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [8.0]
-}
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(8, 0)]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Area2D/CollisionShape2D:disabled")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_ew1mf"]
@@ -5766,59 +5676,47 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
+tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [SubResource("CapsuleShape2D_ru37r")]
+"values": [true, false]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:shape:radius")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [4.0]
+"update": 1,
+"values": [SubResource("RectangleShape2D_rrse3")]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:height")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [8.0]
+"values": [Vector2(8, 8)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Area2D/CollisionShape2D:position")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(0, -8)]
@@ -8662,9 +8560,6 @@ tracks/7/keys = {
 "values": [108, 109, 110, 111, 112, 113]
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrse3"]
-size = Vector2(16, 16)
-
 [sub_resource type="Animation" id="Animation_tytah"]
 resource_name = "sword1_down"
 length = 0.6
@@ -8792,26 +8687,26 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(16, 16)]
+"update": 1,
+"values": [Vector2(0, 8)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 8)]
+"update": 0,
+"values": [Vector2(16, 16)]
 }
 
 [sub_resource type="Animation" id="Animation_oa5k3"]
@@ -8935,7 +8830,7 @@ tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(8, 0)]
 }
 tracks/10/type = "value"
@@ -9090,26 +8985,26 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(16, 16)]
+"update": 1,
+"values": [Vector2(0, -8)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, -8)]
+"update": 0,
+"values": [Vector2(16, 16)]
 }
 
 [sub_resource type="Animation" id="Animation_j4kch"]
@@ -9382,7 +9277,7 @@ tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(16, 16)]
 }
 tracks/10/type = "value"
@@ -11686,16 +11581,13 @@ states/WandState/position = Vector2(722.0547, 4.47863)
 states/WaterState/node = SubResource("AnimationNodeBlendSpace2D_mw68x")
 states/WaterState/position = Vector2(33.048447, 140.0945)
 transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_cs2k0"), "MoveState", "AxeState", SubResource("AnimationNodeStateMachineTransition_m6j64"), "AxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ep33s"), "MoveState", "JumpState", SubResource("AnimationNodeStateMachineTransition_2kip3"), "JumpState", "MoveState", SubResource("AnimationNodeStateMachineTransition_0jhgp"), "MoveState", "DeathState", SubResource("AnimationNodeStateMachineTransition_dagc5"), "HitState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wnsg8"), "HitState", "DeathState", SubResource("AnimationNodeStateMachineTransition_l4pw4"), "MoveState", "PickaxeState", SubResource("AnimationNodeStateMachineTransition_wo0do"), "PickaxeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yg7ny"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_ma3ry"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_er5j2"), "MoveState", "PlantState", SubResource("AnimationNodeStateMachineTransition_v1nc6"), "PlantState", "MoveState", SubResource("AnimationNodeStateMachineTransition_wyab0"), "MoveState", "WaterState", SubResource("AnimationNodeStateMachineTransition_8px8f"), "WaterState", "MoveState", SubResource("AnimationNodeStateMachineTransition_elfpb"), "MoveState", "HoeState", SubResource("AnimationNodeStateMachineTransition_swy72"), "HoeState", "MoveState", SubResource("AnimationNodeStateMachineTransition_61iqv"), "MoveState", "FishState", SubResource("AnimationNodeStateMachineTransition_rjriu"), "FishState", "MoveState", SubResource("AnimationNodeStateMachineTransition_yrx1h"), "MoveState", "SwimState", SubResource("AnimationNodeStateMachineTransition_5ydoo"), "SwimState", "MoveState", SubResource("AnimationNodeStateMachineTransition_j01x1"), "MoveState", "ShovelState", SubResource("AnimationNodeStateMachineTransition_hmkph"), "MoveState", "PickupState", SubResource("AnimationNodeStateMachineTransition_7oxr3"), "MoveState", "Sword1State", SubResource("AnimationNodeStateMachineTransition_a3obu"), "MoveState", "Sword2State", SubResource("AnimationNodeStateMachineTransition_m6fku"), "MoveState", "SickleState", SubResource("AnimationNodeStateMachineTransition_ntlni"), "MoveState", "Spear1State", SubResource("AnimationNodeStateMachineTransition_f5nxe"), "MoveState", "Spear2State", SubResource("AnimationNodeStateMachineTransition_tka1x"), "MoveState", "BowState", SubResource("AnimationNodeStateMachineTransition_otdu0"), "MoveState", "CrossbowState", SubResource("AnimationNodeStateMachineTransition_yi7d7"), "MoveState", "WandState", SubResource("AnimationNodeStateMachineTransition_fi1e6"), "MoveState", "HammerState", SubResource("AnimationNodeStateMachineTransition_7gy0g"), "SickleState", "MoveState", SubResource("AnimationNodeStateMachineTransition_tp8b0"), "ShovelState", "MoveState", SubResource("AnimationNodeStateMachineTransition_nbr5b"), "PickupState", "MoveState", SubResource("AnimationNodeStateMachineTransition_oa5k3"), "Sword1State", "MoveState", SubResource("AnimationNodeStateMachineTransition_tytah"), "Spear1State", "MoveState", SubResource("AnimationNodeStateMachineTransition_cpqlp"), "Sword2State", "MoveState", SubResource("AnimationNodeStateMachineTransition_31drk"), "Spear2State", "MoveState", SubResource("AnimationNodeStateMachineTransition_j4kch"), "BowState", "MoveState", SubResource("AnimationNodeStateMachineTransition_l4skd"), "CrossbowState", "MoveState", SubResource("AnimationNodeStateMachineTransition_c11bt"), "WandState", "MoveState", SubResource("AnimationNodeStateMachineTransition_nl6bq"), "HammerState", "MoveState", SubResource("AnimationNodeStateMachineTransition_hjiu0")]
-graph_offset = Vector2(-425.06287, -166.99713)
+graph_offset = Vector2(-452.0477, 142.00291)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_emek6"]
 nodes/output/position = Vector2(350, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_gjstf"]
-radius = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ru37r"]
 radius = 7.0
@@ -11712,7 +11604,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_ru37r")
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11720,14 +11612,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_2cwm6")
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_fkoeo")
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11735,28 +11627,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_gxwu6")
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_8jwhh")
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_vxusf")
 hframes = 24
 vframes = 22
-frame = 186
+frame = 3
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11770,6 +11662,9 @@ unique_name_in_owner = true
 texture = ExtResource("8_tsqjw")
 hframes = 24
 vframes = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gjstf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -11810,13 +11705,9 @@ parameters/StateMachine/Sword2State/blend_position = Vector2(0, 0)
 parameters/StateMachine/WandState/blend_position = Vector2(0, 0)
 parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_gjstf")
-
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("RectangleShape2D_kfm1u")
 disabled = true
 
 [node name="Hitbox" type="Area2D" parent="."]

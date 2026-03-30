@@ -3480,6 +3480,18 @@ tracks/10/keys = {
 "update": 1,
 "values": [true, false, true]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 8)]
+}
 
 [sub_resource type="Animation" id="Animation_fnybw"]
 resource_name = "hoe_side"
@@ -3617,6 +3629,18 @@ tracks/10/keys = {
 "update": 1,
 "values": [true, false, true]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 8)]
+}
 
 [sub_resource type="Animation" id="Animation_j80h5"]
 resource_name = "hoe_up"
@@ -3753,6 +3777,18 @@ tracks/10/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 8)]
 }
 
 [sub_resource type="Animation" id="Animation_swy72"]
@@ -8664,6 +8700,18 @@ tracks/10/keys = {
 "update": 1,
 "values": [Vector2(0, 8)]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
+}
 
 [sub_resource type="Animation" id="Animation_oa5k3"]
 resource_name = "sword1_side"
@@ -8801,6 +8849,18 @@ tracks/10/keys = {
 "update": 1,
 "values": [SubResource("RectangleShape2D_rrse3")]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
+}
 
 [sub_resource type="Animation" id="Animation_cpqlp"]
 resource_name = "sword1_up"
@@ -8937,6 +8997,18 @@ tracks/10/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(0, -8)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
 }
 
 [sub_resource type="Animation" id="Animation_j4kch"]
@@ -11542,7 +11614,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_c14xj")
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11550,14 +11622,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_v8srq")
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("5_v8srq")
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11565,28 +11637,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_fjvuc")
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_5poen")
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_d1hxy")
 hframes = 24
 vframes = 22
-frame = 348
+frame = 228
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11649,7 +11721,7 @@ collision_mask = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_v8srq")
+shape = SubResource("RectangleShape2D_rrse3")
 disabled = true
 
 [node name="Hitbox" type="Area2D" parent="."]
