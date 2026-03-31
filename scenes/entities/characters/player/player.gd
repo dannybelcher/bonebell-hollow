@@ -12,3 +12,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_released("run"):
 		is_run_pressed = false
+
+	if event.is_action_pressed("interact") and raycast.is_colliding():
+		raycast.get_collider().get_parent()._handle_interaction(self)

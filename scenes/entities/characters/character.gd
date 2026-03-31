@@ -109,6 +109,7 @@ func get_follow_direction(target: Node2D, stop_distance: float = 0.0) -> Vector2
 func _update_move_state() -> void:
 	if velocity != Vector2.ZERO:
 		last_direction = velocity
+		raycast.target_position = last_direction.normalized() * 24
 		update_blend_position(velocity)
 
 	if velocity.x < 0:
@@ -179,17 +180,18 @@ func _handle_hit(hitter: Character) -> void:
 	var type = item.get_data().category
 	match type:
 		"weapon":
-			if item:
-				take_hit(
-					hitter.stats.base_damage + hitter.stats.damage_modifier + item.get_damage(),
-					type,
-					item.get_element(),
-					item.get_data().knockback,
-					hitter.last_direction
-				)
-			else:
-				take_hit(hitter.stats.base_damage + hitter.stats.damage_modifier, "", 0, 0, hitter.last_direction)
-			
+			take_hit(
+				hitter.stats.base_damage + hitter.stats.damage_modifier + item.get_damage(),
+				type,
+				item.get_element(),
+				item.get_data().knockback,
+				hitter.last_direction
+			)
+			return
+
+func _handle_interaction(interacter: Character):
+	DialogueManager.show_dialogue_balloon(preload("uid://dch2xjf3uj6h0"))
+	
 func _handle_death() -> void:
 	is_dead = true
 	playback.travel("DeathState")

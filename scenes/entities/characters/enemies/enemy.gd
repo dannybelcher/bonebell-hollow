@@ -44,3 +44,6 @@ func _drop_items():
 		)
 
 		item_instance.drop()
+
+func _handle_interaction(interacter: Character):
+	print("Interacted with enemy: " + stats.name)

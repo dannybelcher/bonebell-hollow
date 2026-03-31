@@ -12,6 +12,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_gjstf"]
 radius = 6.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ru37r"]
+radius = 7.0
+
 [sub_resource type="Animation" id="Animation_yp6y1"]
 length = 0.001
 tracks/0/type = "value"
@@ -11447,9 +11450,6 @@ nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ru37r"]
-radius = 7.0
-
 [node name="Character" type="CharacterBody2D"]
 script = ExtResource("1_y6gjo")
 
@@ -11462,7 +11462,6 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_ru37r")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11470,14 +11469,12 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_2cwm6")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_fkoeo")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11485,28 +11482,24 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_gxwu6")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_8jwhh")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_vxusf")
 hframes = 24
 vframes = 22
-frame = 3
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11523,6 +11516,27 @@ vframes = 22
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_gjstf")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+disabled = true
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_ru37r")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(24, 0)
+collision_mask = 14
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_postprocessing = 1
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 1, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -11562,23 +11576,5 @@ parameters/StateMachine/Sword1State/blend_position = Vector2(0, 0)
 parameters/StateMachine/Sword2State/blend_position = Vector2(0, 0)
 parameters/StateMachine/WandState/blend_position = Vector2(0, 0)
 parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
-
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-disabled = true
-
-[node name="Hitbox" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-shape = SubResource("CircleShape2D_ru37r")
-
-[node name="RayCast2D" type="RayCast2D" parent="."]
-target_position = Vector2(20, 0)
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
-path_postprocessing = 1
-debug_enabled = true
-debug_path_custom_color = Color(1, 0, 1, 1)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_item_area_collision"]

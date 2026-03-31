@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dch2xjf3uj6h0"
+path="res://.godot/imported/untitled.dialogue-323914b63cddb30cfb83016d78f7b8f1.tres"
+
+[deps]
+
+source_file="res://resources/dialogue/entities/characters/npcs/untitled.dialogue"
+dest_files=["res://.godot/imported/untitled.dialogue-323914b63cddb30cfb83016d78f7b8f1.tres"]
+
+[params]
+
+defaults=true

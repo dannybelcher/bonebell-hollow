@@ -11458,8 +11458,6 @@ nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
-collision_layer = 3
-collision_mask = 3
 script = ExtResource("1_uatu6")
 stats = SubResource("Resource_2mfmy")
 
@@ -11555,7 +11553,7 @@ path_postprocessing = 1
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 target_position = Vector2(0, 16)
-collision_mask = 16
+collision_mask = 14
 collide_with_areas = true
 collide_with_bodies = false
 
