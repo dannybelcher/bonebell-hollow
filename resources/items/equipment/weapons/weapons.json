@@ -11,7 +11,8 @@
 	"durability": 0.5,
 	"range": 45.0,
 	"knockback": 60.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "stone_sword",
@@ -25,7 +26,8 @@
 	"durability": 0.7,
 	"range": 46.0,
 	"knockback": 65.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "bronze_sword",
@@ -39,7 +41,8 @@
 	"durability": 1.0,
 	"range": 48.0,
 	"knockback": 80.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "steel_sword",
@@ -53,7 +56,8 @@
 	"durability": 1.2,
 	"range": 49.0,
 	"knockback": 85.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "gold_sword",
@@ -67,7 +71,8 @@
 	"durability": 0.9,
 	"range": 48.0,
 	"knockback": 75.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "platinum_sword",
@@ -81,7 +86,8 @@
 	"durability": 1.5,
 	"range": 50.0,
 	"knockback": 90.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "orichalcum_sword",
@@ -95,7 +101,8 @@
 	"durability": 1.7,
 	"range": 52.0,
 	"knockback": 95.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "mythril_sword",
@@ -109,7 +116,8 @@
 	"durability": 2.0,
 	"range": 54.0,
 	"knockback": 100.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "adamantite_sword",
@@ -123,7 +131,8 @@
 	"durability": 2.5,
 	"range": 55.0,
 	"knockback": 110.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
   {
 	"id": "cosmic_sword",
@@ -137,7 +146,8 @@
 	"durability": 3.0,
 	"range": 60.0,
 	"knockback": 120.0,
-	"animation": "Sword1State"
+	"animation": "Sword1State",
+	"giftable": false
   },
 
   {
@@ -152,7 +162,8 @@
 	"durability": 0.5,
 	"range": 60.0,
 	"knockback": 50.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "stone_spear",
@@ -166,7 +177,8 @@
 	"durability": 0.7,
 	"range": 62.0,
 	"knockback": 55.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "bronze_spear",
@@ -180,7 +192,8 @@
 	"durability": 1.0,
 	"range": 65.0,
 	"knockback": 65.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "steel_spear",
@@ -194,7 +207,8 @@
 	"durability": 1.2,
 	"range": 68.0,
 	"knockback": 70.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "gold_spear",
@@ -208,7 +222,8 @@
 	"durability": 0.9,
 	"range": 66.0,
 	"knockback": 60.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "platinum_spear",
@@ -222,7 +237,8 @@
 	"durability": 1.5,
 	"range": 70.0,
 	"knockback": 75.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "orichalcum_spear",
@@ -236,7 +252,8 @@
 	"durability": 1.7,
 	"range": 72.0,
 	"knockback": 80.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "mythril_spear",
@@ -250,7 +267,8 @@
 	"durability": 2.0,
 	"range": 75.0,
 	"knockback": 85.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "adamantite_spear",
@@ -264,7 +282,8 @@
 	"durability": 2.5,
 	"range": 78.0,
 	"knockback": 95.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
   {
 	"id": "cosmic_spear",
@@ -278,7 +297,8 @@
 	"durability": 3.0,
 	"range": 85.0,
 	"knockback": 110.0,
-	"animation": "Spear1State"
+	"animation": "Spear1State",
+	"giftable": false
   },
 
   {
@@ -293,7 +313,8 @@
 	"durability": 0.6,
 	"range": 40.0,
 	"knockback": 90.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "stone_hammer",
@@ -307,7 +328,8 @@
 	"durability": 0.8,
 	"range": 42.0,
 	"knockback": 95.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "bronze_hammer",
@@ -321,7 +343,8 @@
 	"durability": 1.1,
 	"range": 44.0,
 	"knockback": 105.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "steel_hammer",
@@ -335,7 +358,8 @@
 	"durability": 1.3,
 	"range": 45.0,
 	"knockback": 110.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "gold_hammer",
@@ -349,7 +373,8 @@
 	"durability": 1.0,
 	"range": 44.0,
 	"knockback": 100.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "platinum_hammer",
@@ -363,7 +388,8 @@
 	"durability": 1.6,
 	"range": 46.0,
 	"knockback": 115.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "orichalcum_hammer",
@@ -377,7 +403,8 @@
 	"durability": 1.8,
 	"range": 48.0,
 	"knockback": 120.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "mythril_hammer",
@@ -391,7 +418,8 @@
 	"durability": 2.1,
 	"range": 50.0,
 	"knockback": 130.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "adamantite_hammer",
@@ -405,7 +433,8 @@
 	"durability": 2.6,
 	"range": 52.0,
 	"knockback": 140.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
   {
 	"id": "cosmic_hammer",
@@ -419,7 +448,8 @@
 	"durability": 3.2,
 	"range": 55.0,
 	"knockback": 160.0,
-	"animation": "HammerState"
+	"animation": "HammerState",
+	"giftable": false
   },
 
   {
@@ -434,7 +464,8 @@
 	"durability": 1.0,
 	"range": 48.0,
 	"knockback": 40.0,
-	"animation": "AxeState"
+	"animation": "AxeState",
+	"giftable": false
   },
   {
 	"id": "hoe",
@@ -448,7 +479,8 @@
 	"durability": 1.0,
 	"range": 48.0,
 	"knockback": 20.0,
-	"animation": "HoeState"
+	"animation": "HoeState",
+	"giftable": false
   },
   {
 	"id": "watering_can",
@@ -462,7 +494,8 @@
 	"durability": 1.0,
 	"range": 48.0,
 	"knockback": 0.0,
-	"animation": "WaterState"
+	"animation": "WaterState",
+	"giftable": false
   },
   {
 	"id": "sickle",

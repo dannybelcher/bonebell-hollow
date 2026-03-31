@@ -153,7 +153,8 @@ func cancel_drag(dragged: ItemInstance) -> void:
 func set_active_hotbar_slot(index: int) -> void:
 	active_hotbar_slot = clamp(index, 0, max(hotbar_size - 1, 0))
 	inventory_changed.emit()
-
+	GameManager.get_player().selected_item = get_active_item()
+	
 func get_active_item() -> ItemInstance:
 	if hotbar_inventory.is_empty():
 		return null

@@ -190,8 +190,9 @@ func _handle_hit(hitter: Character) -> void:
 			return
 
 func _handle_interaction(interacter: Character):
-	DialogueManager.show_dialogue_balloon(preload("uid://dch2xjf3uj6h0"))
-	
+	var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
+	DialogueManager.show_dialogue_balloon(load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"), dialogue_start)
+		
 func _handle_death() -> void:
 	is_dead = true
 	playback.travel("DeathState")

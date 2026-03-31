@@ -9,3 +9,11 @@ Nathan: Here are some choices.
 - End the conversation => END
 Nathan: For more information see the online documentation.
 => END
+
+~ give_gift
+Give {{ GameManager.get_player().selected_item.get_name()}}?
+- Yes
+	Nathan: Thank you so much!
+	=> start
+- No
+	=> start
