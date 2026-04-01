@@ -28,6 +28,7 @@ window/size/viewport_height=480
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 mouse_cursor/custom_image="uid://dinotvxjlj2vr"
+mouse_cursor/custom_image_hotspot=Vector2(16, -16)
 
 [editor_plugins]
 

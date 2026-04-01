@@ -11,7 +11,7 @@ class_name Character
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 @onready var raycast: RayCast2D = $RayCast2D
 
-@export var resume_distance: float = 24.0
+@export var resume_distance: float = 16.0
 
 var _is_in_follow_range: bool = false
 var selected_item: ItemInstance

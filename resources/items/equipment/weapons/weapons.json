@@ -449,7 +449,8 @@
 	"range": 55.0,
 	"knockback": 160.0,
 	"animation": "HammerState",
-	"giftable": false
+	"giftable": false,
+	"icon": "res://assets/entities/characters/spritesheets/equipment/weapons/hammers/cosmic_hammer.png"
   },
 
   {
