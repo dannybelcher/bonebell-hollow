@@ -61,8 +61,8 @@ var current_season := 0
 
 func _ready():
 	_make_unique_tileset()
-	GameManager.season_changed.connect(_on_season_changed)
-	current_season = GameManager.season
+	TimeManager.season_changed.connect(_on_season_changed)
+	current_season = TimeManager.current_season
 	_update_tileset()
 
 func _on_season_changed(new_season: int):

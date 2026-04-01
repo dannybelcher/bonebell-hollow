@@ -1,12 +1,5 @@
 extends Node2D
 
-enum Season {
-	SPRING,
-	SUMMER,
-	FALL,
-	WINTER
-}
-
 enum Element {
 	NONE,
 	NATURE,
@@ -31,21 +24,10 @@ enum Race {
 
 enum EquipmentTier { WOODEN, STONE, BRONZE, STEEL, GOLD, PLATINUM, ORICHALCUM, MYTHRIL, ADAMANTITE, COSMIC }
 
-signal season_changed(new_season: int)
-signal day_changed(new_day: int)
 signal save_game
-
-var season: int = Season.SPRING
-var day: int = 1
 var save_path: String = "res://resources/saves/save_1/"
 
-func advance_season() -> void:
-	season = (season + 1) % 4
-	season_changed.emit(season)
-
-func advance_day() -> void:
-	day += 1
-	day_changed.emit(day)
+const UTILITY_DIALOGUE = preload("uid://jlbko0ea5sh")
 
 func save() -> void:
 	save_game.emit()

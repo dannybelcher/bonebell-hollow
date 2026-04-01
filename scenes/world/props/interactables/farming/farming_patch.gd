@@ -12,11 +12,7 @@ func _ready() -> void:
 	animated_sprite_2d.play("default")
 	animated_sprite_2d.pause()
 	animated_sprite_2d.frame = 0
-	
-func _unhandled_input(event: InputEvent) -> void:
-
-	if event.is_action_pressed("up"):
-		_on_day_changed()
+	TimeManager.day_changed.connect(_on_day_changed)
 
 func set_seed(_seed_id: String):
 	if not current_seed and is_hoed:
@@ -76,7 +72,7 @@ func _add_seed_to_inventory():
 				current_seed.quality, \
 				modifiers))
 
-func _on_day_changed():
+func _on_day_changed(new_day: int):
 	if is_watered and current_seed:
 			_change_seed_stage(1)
 	water(false)

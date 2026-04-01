@@ -44,8 +44,11 @@ func get_actual_grow_time() -> float:
 
 func use(character: Character):
 	super.use(character)
-	character.playback.travel("PlantState")
 	
+	if get_data().can_grow_in_season(TimeManager.current_season):
+		character.playback.travel("PlantState")
+	else:
+		DialogueManager.show_dialogue_balloon(GameManager.UTILITY_DIALOGUE, "not_in_season")
 func to_dict() -> Dictionary:
 	var data = super.to_dict()
 	data["growth_speed_modifier"] = growth_speed_modifier
