@@ -144,7 +144,7 @@ func select_item(item: String, modifiers: Array[ItemModifier] = []) -> void:
 
 func take_hit(damage: int, type: String, element: int, knockback: float, dir: Vector2) -> void:
 	print(damage)
-	if _is_locked() or damage <= 0:
+	if damage <= 0:
 		return
 	var adjusted_damage = _calculate_damage(damage, element)
 	stats.current_health -= adjusted_damage
@@ -182,6 +182,9 @@ func _calculate_damage(damage: int, element: int) -> int:
 	)
 
 func _handle_hit(hitter: Character) -> void:
+	if hitter.is_dead or is_dead: 
+		return
+	
 	var item = hitter.selected_item
 	var type = item.get_data().category
 	match type:

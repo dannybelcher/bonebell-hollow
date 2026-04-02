@@ -11457,7 +11457,7 @@ nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_p1oc2")
 nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" groups=["fighters", "player"]]
 motion_mode = 1
 script = ExtResource("1_uatu6")
 stats = SubResource("Resource_2mfmy")
