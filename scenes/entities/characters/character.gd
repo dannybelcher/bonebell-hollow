@@ -187,8 +187,13 @@ func _handle_hit(hitter: Character) -> void:
 				item.get_data().knockback,
 				hitter.last_direction
 			)
+			if self is Enemy:
+				notify_attacked_by(hitter)
 			return
 
+func notify_attacked_by(hitter: Character):
+	pass
+	
 func _handle_interaction(interacter: Character):
 	var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
 	DialogueManager.show_dialogue_balloon(load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"), dialogue_start)
