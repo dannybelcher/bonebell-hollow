@@ -9,7 +9,7 @@ var current_element: GameManager.Element
 func get_damage() -> int:
 	var base = (get_data() as WeaponItemData).base_damage[get_data().weapon_type]
 	if base:
-		return (base * (get_data().weapon_tier + 1)) + int(damage_modifier)
+		return (base * (get_data().weapon_tier - 1)) + int(damage_modifier)
 	else:
 		return 0
 		

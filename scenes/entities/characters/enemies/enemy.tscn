@@ -1,4 +1,4 @@
-[gd_scene load_steps=316 format=3 uid="uid://sm78fkvrq27i"]
+[gd_scene load_steps=317 format=3 uid="uid://sm78fkvrq27i"]
 
 [ext_resource type="Script" uid="uid://i1lcfqcbkel4" path="res://scenes/entities/characters/enemies/enemy.gd" id="1_wasqw"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_5apcq"]
@@ -11,6 +11,9 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lfvvh"]
 radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fg4d2"]
+radius = 9.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_inhee"]
 radius = 7.0
@@ -11465,7 +11468,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_5apcq")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11473,14 +11476,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_bfgux")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_7cbci")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11488,27 +11491,27 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_j44p2")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_5u8mn")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 1
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11528,11 +11531,19 @@ shape = SubResource("CircleShape2D_lfvvh")
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 rotation = 1.5707964
 disabled = true
+
+[node name="ContactDamageBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactDamageBox"]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_fg4d2")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 4
@@ -11589,3 +11600,5 @@ parameters/StateMachine/WandState/blend_position = Vector2(0, 0)
 parameters/StateMachine/WaterState/blend_position = Vector2(0, 0)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_item_area_collision"]
+[connection signal="area_entered" from="ContactDamageBox" to="." method="_on_item_area_collision"]
+[connection signal="body_entered" from="ContactDamageBox" to="." method="_on_body_entered"]

@@ -7,10 +7,9 @@ enum BuffType { ATTACK, DEFENSE, SPEED, CRIT_CHANCE, HEAL, MANA }
 @export var combat_role: CombatRole = CombatRole.NONE
 @export var stop_distance: float = 16.0
 @export var aggro_range: float = 120.0
-@export var recover_days: int = 2  # days unavailable after being knocked out
 
 var _buff_tick_timer: float = 0.0
-const BUFF_TICK_RATE: float = 1.0  # apply buffs every 1 second
+const BUFF_TICK_RATE: float = 1.0
 
 func _ready() -> void:
 	super._ready()
@@ -62,19 +61,13 @@ func _apply_buffs(player: Character) -> void:
 	pass
 
 func _handle_death() -> void:
-	is_dead = true
-
 	_remove_buffs()
-	_retreat_to_town()
+	remove_from_group("fighters")
+
+	super._handle_death()
 
 func _remove_buffs() -> void:
 	pass
-	
-func _retreat_to_town() -> void:
-	remove_from_group("fighters")
-
-	GameManager.npc_knocked_out(self, recover_days)
-	_fade_out(1.5)
 
 func _handle_interaction(interacter: Character):
 	var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"

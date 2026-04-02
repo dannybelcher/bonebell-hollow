@@ -2,6 +2,7 @@ class_name WeaponItemData
 extends ItemData
 
 var base_damage = {
+	"contact": 0,
 	"sword": 10,
 	"spear": 12,
 	"bow": 14,

@@ -14,13 +14,7 @@
 [sub_resource type="Resource" id="Resource_oaya2"]
 script = ExtResource("9_85j56")
 weapon = "bronze_sword"
-current_health = 22
-max_health = 22
-current_mana = 22
-max_mana = 22
-current_stamina = 22
-max_stamina = 22
-base_speed = 22
+base_speed = 50
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]

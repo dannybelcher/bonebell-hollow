@@ -143,18 +143,24 @@ func select_item(item: String, modifiers: Array[ItemModifier] = []) -> void:
 	selected_item = ItemDatabase.create_instance(item, 1, 0, modifiers)
 
 func take_hit(damage: int, type: String, element: int, knockback: float, dir: Vector2) -> void:
+	print(damage)
 	if _is_locked() or damage <= 0:
 		return
-
 	var adjusted_damage = _calculate_damage(damage, element)
 	stats.current_health -= adjusted_damage
-
 	if stats.current_health <= 0:
 		_handle_knockback(knockback, dir)
 		_handle_death()
 	else:
 		playback.travel("HitState")
 		_handle_knockback(knockback * 2, dir)
+	_flash_hit()
+
+func _flash_hit() -> void:
+	var tween = create_tween().set_loops(3)
+	tween.tween_property(sprites, "modulate", Color.RED, 0.05)
+	tween.tween_property(sprites, "modulate", Color.WHITE, 0.05)
+	tween.tween_callback(func(): sprites.modulate = Color.WHITE)
 
 func _handle_knockback(knockback: float, dir: Vector2):
 	var direction = dir.normalized()
@@ -181,7 +187,7 @@ func _handle_hit(hitter: Character) -> void:
 	match type:
 		"weapon":
 			take_hit(
-				hitter.stats.base_damage + hitter.stats.damage_modifier + item.get_damage(),
+				hitter.stats.base_damage + hitter.stats.damage_modifier + (item.get_damage() if item.get_data().weapon_type != "contact" else 0),
 				type,
 				item.get_element(),
 				item.get_data().knockback,
@@ -195,9 +201,8 @@ func notify_attacked_by(hitter: Character):
 	pass
 	
 func _handle_interaction(interacter: Character):
-	var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
-	DialogueManager.show_dialogue_balloon(load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"), dialogue_start)
-		
+	pass
+	
 func _handle_death() -> void:
 	is_dead = true
 	playback.travel("DeathState")
