@@ -5,14 +5,21 @@ class_name Enemy
 @export var stop_distance: float = 8.0
 
 var _current_target: Character = null
+var _is_contact_enemy: bool = false
 
 func _ready() -> void:
 	super._ready()
 	select_item(stats.weapon, stats.weapon_modifiers)
+	_is_contact_enemy = stats.weapon == "contact"
 	navigation_agent_2d.path_desired_distance = 4.0
 	navigation_agent_2d.target_desired_distance = stop_distance
-	contact_damage_box.body_entered.connect(_on_body_entered)
-	_start_damage_cycle()
+	# Only set up contact box if this is a contact enemy
+	if _is_contact_enemy:
+		contact_damage_box.body_entered.connect(_on_body_entered)
+		_start_damage_cycle()
+	else:
+		contact_damage_box.monitoring = false
+		contact_damage_box.monitorable = false
 
 func _start_damage_cycle() -> void:
 	var timer = Timer.new()
@@ -38,6 +45,10 @@ func _physics_process(delta: float) -> void:
 		return
 	_update_target()
 	var direction := get_follow_direction(_current_target, stop_distance)
+	# Weapon enemies attack when in range, contact enemies rely on the damage box
+	if not _is_contact_enemy and direction == Vector2.ZERO and _current_target != null:
+		if selected_item:
+			selected_item.use(self)
 	velocity = direction * _get_speed()
 	super(delta)
 

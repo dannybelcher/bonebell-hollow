@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://b8df7ioj6pw1w"
 
 [resource]
 script = ExtResource("3_nnp63")
-weapon = "contact"
+weapon = "bronze_sword"
 loot_table = Array[ExtResource("1_nnp63")]([SubResource("Resource_nnp63")])
 base_speed = 40
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"

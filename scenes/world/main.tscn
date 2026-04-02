@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://dl3vnfocgskwl"]
+[gd_scene load_steps=14 format=4 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
 [ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
@@ -15,6 +15,19 @@
 script = ExtResource("9_85j56")
 weapon = "bronze_sword"
 base_speed = 50
+metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
+
+[sub_resource type="Resource" id="Resource_nnp63"]
+script = ExtResource("8_ggrwn")
+item_id = "cosmic_hammer"
+chance = 1.0
+metadata/_custom_type_script = "uid://b8df7ioj6pw1w"
+
+[sub_resource type="Resource" id="Resource_ggrwn"]
+script = ExtResource("9_85j56")
+weapon = "contact"
+loot_table = Array[ExtResource("8_ggrwn")]([SubResource("Resource_nnp63")])
+base_speed = 40
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]
@@ -45,3 +58,7 @@ stats = SubResource("Resource_oaya2")
 
 [node name="Enemy" parent="YSort" instance=ExtResource("7_6r0uj")]
 position = Vector2(267, 297)
+
+[node name="Enemy2" parent="YSort" instance=ExtResource("7_6r0uj")]
+position = Vector2(221, 362)
+stats = SubResource("Resource_ggrwn")
