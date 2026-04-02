@@ -9,6 +9,9 @@ var is_watered: int = 0
 var fertilizer_level: int = 0
 
 func get_current_stage_sprite() -> Texture2D:
+	if current_stage == 0:
+		return get_data().get_seed_icon()
+		
 	var texture = load("res://assets/farming/crops/" + id.replace("_seed", "") + ".png")
 
 	var frame_width = 16
@@ -37,7 +40,7 @@ func get_current_stage_sprite() -> Texture2D:
 	)
 
 	return atlas
-	
+
 func get_actual_grow_time() -> float:
 	var base = (get_data() as SeedItemData).grow_time
 	return base / growth_speed_modifier
