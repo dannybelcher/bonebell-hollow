@@ -2,7 +2,7 @@ extends Character
 class_name Enemy
 
 @onready var contact_damage_box: Area2D = $ContactDamageBox
-@export var stop_distance: float = 16.0
+@export var stop_distance: float = 8.0
 
 var _current_target: Character = null
 

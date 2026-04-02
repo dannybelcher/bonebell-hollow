@@ -143,11 +143,12 @@ func select_item(item: String, modifiers: Array[ItemModifier] = []) -> void:
 	selected_item = ItemDatabase.create_instance(item, 1, 0, modifiers)
 
 func take_hit(damage: int, type: String, element: int, knockback: float, dir: Vector2) -> void:
-	print(damage)
 	if damage <= 0:
 		return
 	var adjusted_damage = _calculate_damage(damage, element)
-	stats.current_health -= adjusted_damage
+	
+	stats.change_health(-adjusted_damage)
+	
 	if stats.current_health <= 0:
 		_handle_knockback(knockback, dir)
 		_handle_death()
