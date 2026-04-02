@@ -7,6 +7,7 @@ var current_seed: SeedItemInstance
 var modifiers: Array[ItemModifier]
 var is_watered: bool = false
 var is_hoed: bool = false
+var is_dead: bool = false
 
 func _ready() -> void:
 	animated_sprite_2d.play("default")
@@ -35,6 +36,10 @@ func water(_water: bool = true):
 	animated_sprite_2d.frame = 2 if is_watered else 1
 		
 func harvest():
+	if is_dead:
+		_clear_seed()
+		return
+		
 	if current_seed and current_seed.current_stage == current_seed.get_data().grow_time:
 		_add_seed_to_inventory()
 
@@ -50,7 +55,7 @@ func _set_seed_stage(stage: int):
 		crop_sprite.texture = current_seed.get_current_stage_sprite()
 		
 func _change_seed_stage(amount: int):
-	if current_seed:
+	if current_seed and !is_dead:
 		var max_stage = current_seed.get_data().grow_time
 		current_seed.current_stage = clamp(
 			current_seed.current_stage + amount,
@@ -73,7 +78,12 @@ func _add_seed_to_inventory():
 				modifiers))
 
 func _on_day_changed(new_day: int):
-	if is_watered and current_seed:
+	if current_seed:
+		is_dead = !current_seed.get_data().can_grow_in_season(TimeManager.current_season)
+		
+		if is_dead:
+			crop_sprite.texture = preload("uid://dosoirhw7gc8n")
+		elif is_watered: 
 			_change_seed_stage(1)
 	water(false)
 
