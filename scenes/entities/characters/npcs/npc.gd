@@ -7,6 +7,9 @@ enum BuffType { ATTACK, DEFENSE, SPEED, CRIT_CHANCE, HEAL, MANA }
 @export var combat_role: CombatRole = CombatRole.NONE
 @export var stop_distance: float = 16.0
 @export var aggro_range: float = 24.0
+@export var ranged_distance: float = 128.0
+
+var _current_target: Character = null
 
 var _buff_tick_timer: float = 0.0
 const BUFF_TICK_RATE: float = 1.0
@@ -32,12 +35,14 @@ func _physics_process(delta: float) -> void:
 			_apply_buffs(player)
 
 	if combat_role == CombatRole.FIGHTER:
-		var target := _find_nearest_enemy()
-		if target != null:
-			var direction := get_follow_direction(target, stop_distance)
-			if direction == Vector2.ZERO:
-				if selected_item:
+		_current_target = _find_nearest_enemy()
+		if _current_target != null:
+			var direction := get_follow_direction(_current_target, stop_distance)
+			if selected_item:
+				if direction == Vector2.ZERO and (selected_item.get_data().weapon_type != "bow" or selected_item.get_data().weapon_type != "crossbow"):
 					selected_item.use(self)
+				elif global_position.distance_to(_current_target.position) < ranged_distance:
+					selected_item.use(self) 
 			velocity = direction * _get_speed()
 		else:
 			velocity = get_follow_direction(player, stop_distance) * _get_speed()
@@ -75,3 +80,11 @@ func _handle_interaction(interacter: Character):
 		load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"),
 		dialogue_start
 	)
+
+func _spawn_projectile():
+	if selected_item == null:
+		return
+
+	if selected_item.get_data() is WeaponItemData:
+		if (selected_item.get_data() as WeaponItemData).is_ranged():
+			selected_item.fire_projectile(self, _current_target)
