@@ -52,7 +52,8 @@ func fire_projectile(character: Character, target: Node2D = null) -> void:
 	projectile.element   = get_element()
 	projectile.knockback = data.knockback
 	projectile.source    = character
-
+	projectile.rotation = projectile.direction.angle()
+	
 	character.get_tree().current_scene.add_child(projectile)
 
 func is_broken() -> bool:
