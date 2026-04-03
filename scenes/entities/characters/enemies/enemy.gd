@@ -4,12 +4,14 @@ class_name Enemy
 @onready var contact_damage_box: Area2D = $ContactDamageBox
 
 var _is_contact_enemy: bool = false
+var _last_hit_by: Character = null
+var _last_hit_timer: float = 0.0
+const AGGRO_MEMORY: float = 3.0
 
 func _ready() -> void:
 	target_group = "fighters"
 	combatant_group = "enemies"
 	super._ready()
-
 	_is_contact_enemy = stats.weapon == "contact"
 	if _is_contact_enemy:
 		contact_damage_box.body_entered.connect(_on_body_entered)
@@ -17,6 +19,15 @@ func _ready() -> void:
 	else:
 		contact_damage_box.monitoring  = false
 		contact_damage_box.monitorable = false
+
+func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+	if _last_hit_timer > 0:
+		_last_hit_timer -= delta
+		if _last_hit_timer <= 0:
+			_last_hit_by = null
+	super(delta)
 
 func _get_buff_target() -> Character:
 	return _current_target
@@ -56,13 +67,31 @@ func _fallback_movement() -> Vector2:
 	return get_follow_direction(player, stop_distance)
 
 func _update_target() -> void:
-	if _current_target != null and not _current_target.is_dead:
-		return
+	# 1. Someone hit us recently — target them if still in range
+	if _last_hit_by != null and not _last_hit_by.is_dead:
+		var hit_dist := global_position.distance_to(_last_hit_by.global_position)
+		if hit_dist <= aggro_range:
+			_current_target = _last_hit_by
+			return
+		else:
+			_last_hit_by = null
+
+	# 2. Nearest fighter in range
 	var nearest_fighter := _find_nearest_in_group("fighters")
-	_current_target = nearest_fighter if nearest_fighter != null else GameManager.get_player()
+	if nearest_fighter != null:
+		_current_target = nearest_fighter
+		return
+
+	# 3. Fall back to player
+	_current_target = GameManager.get_player()
+
+func notify_attacked_by(attacker: Character) -> void:
+	if attacker != null and not attacker.is_dead:
+		_last_hit_by = attacker
+		_last_hit_timer = AGGRO_MEMORY
+		_current_target = attacker
 
 func _handle_death() -> void:
-	#_remove_buffs(_current_target)
 	contact_damage_box.monitoring  = false
 	contact_damage_box.monitorable = false
 	super._handle_death()

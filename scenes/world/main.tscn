@@ -13,10 +13,9 @@
 
 [sub_resource type="Resource" id="Resource_oaya2"]
 script = ExtResource("9_85j56")
-level = 2
-tier = 3
-weapon = "yew_bow"
+weapon = "oak_bow"
 base_speed = 50
+damage_modifier = -10000.0
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [sub_resource type="Resource" id="Resource_nnp63"]
@@ -27,11 +26,10 @@ metadata/_custom_type_script = "uid://b8df7ioj6pw1w"
 
 [sub_resource type="Resource" id="Resource_ggrwn"]
 script = ExtResource("9_85j56")
-level = 2
-tier = 4
-weapon = "maple_bow"
+weapon = "oak_bow"
 loot_table = Array[ExtResource("8_ggrwn")]([SubResource("Resource_nnp63")])
 base_speed = 40
+damage_modifier = -100000.0
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]
