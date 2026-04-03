@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c4v45ak8wsd61"]
 
 [ext_resource type="Script" uid="uid://dfcootkcav3np" path="res://scenes/world/props/projectiles/projectile.gd" id="1_jfy6x"]
-[ext_resource type="Texture2D" uid="uid://cok74r5de5lgp" path="res://assets/entities/characters/spritesheets/equipment/weapons/bows/arrows/gold_arrow.png" id="2_1046s"]
+[ext_resource type="Texture2D" uid="uid://cqg6ri4kmyhkc" path="res://assets/entities/characters/spritesheets/equipment/weapons/crossbows/bolts/bronze_bolt.png" id="2_1046s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jfy6x"]
 radius = 6.0827627

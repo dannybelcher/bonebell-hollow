@@ -13,9 +13,9 @@
 
 [sub_resource type="Resource" id="Resource_oaya2"]
 script = ExtResource("9_85j56")
-level = 10
-tier = 10
-weapon = "cosmic_bow"
+level = 2
+tier = 3
+weapon = "yew_bow"
 base_speed = 50
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
@@ -27,6 +27,8 @@ metadata/_custom_type_script = "uid://b8df7ioj6pw1w"
 
 [sub_resource type="Resource" id="Resource_ggrwn"]
 script = ExtResource("9_85j56")
+level = 2
+tier = 4
 weapon = "maple_bow"
 loot_table = Array[ExtResource("8_ggrwn")]([SubResource("Resource_nnp63")])
 base_speed = 40
@@ -57,9 +59,6 @@ position = Vector2(400, 245)
 position = Vector2(132, 268)
 combat_role = 1
 stats = SubResource("Resource_oaya2")
-
-[node name="Enemy" parent="YSort" instance=ExtResource("7_6r0uj")]
-position = Vector2(267, 297)
 
 [node name="Enemy2" parent="YSort" instance=ExtResource("7_6r0uj")]
 position = Vector2(221, 362)

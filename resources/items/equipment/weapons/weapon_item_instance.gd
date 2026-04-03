@@ -37,7 +37,7 @@ func fire_projectile(character: Character, target: Node2D = null) -> void:
 		push_error("Projectile scene not found: " + scene_path)
 		return
 
-	var projectile = projectile_resource.instantiate()
+	var projectile = projectile_resource.instantiate() as Projectile
 	projectile.global_position = character.global_position
 
 	if target != null:
@@ -54,6 +54,13 @@ func fire_projectile(character: Character, target: Node2D = null) -> void:
 	projectile.source    = character
 	projectile.rotation = projectile.direction.angle()
 	
+	#projectile.sprite_2d = data.sprite
+	
+	if character is Enemy:
+		projectile.collision_mask = (1 << 1) | (1 << 3)
+	else:
+		projectile.collision_mask = (1 << 2)
+		
 	character.get_tree().current_scene.add_child(projectile)
 
 func is_broken() -> bool:

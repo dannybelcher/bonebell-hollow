@@ -15,7 +15,7 @@ func _ready() -> void:
 	_is_contact_enemy = stats.weapon == "contact"
 	navigation_agent_2d.path_desired_distance = 4.0
 	navigation_agent_2d.target_desired_distance = stop_distance
-	# Only set up contact box if this is a contact enemy
+
 	if _is_contact_enemy:
 		contact_damage_box.body_entered.connect(_on_body_entered)
 		_start_damage_cycle()
@@ -49,11 +49,16 @@ func _physics_process(delta: float) -> void:
 	var direction := get_follow_direction(_current_target, stop_distance)
 
 	if not _is_contact_enemy and _current_target != null:
-		if selected_item:
-			if direction == Vector2.ZERO and (selected_item.get_data().weapon_type != "bow" or selected_item.get_data().weapon_type != "crossbow"):
-				selected_item.use(self)
-			elif global_position.distance_to(_current_target.position) < ranged_distance:
-				selected_item.use(self) 
+		if selected_item and _current_target != null:
+			var dist = global_position.distance_to(_current_target.global_position)
+			var is_ranged = selected_item.get_data().weapon_type == "bow" or selected_item.get_data().weapon_type == "crossbow"
+
+			if is_ranged:
+				if dist <= ranged_distance:
+					selected_item.use(self)
+			else:
+				if direction == Vector2.ZERO:
+					selected_item.use(self)
 	velocity = direction * _get_speed()
 	super(delta)
 
@@ -119,4 +124,7 @@ func _spawn_projectile():
 
 	if selected_item.get_data() is WeaponItemData:
 		if (selected_item.get_data() as WeaponItemData).is_ranged():
+			if _current_target == null:
+				return
+			
 			selected_item.fire_projectile(self, _current_target)

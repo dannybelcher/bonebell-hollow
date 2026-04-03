@@ -35,14 +35,19 @@ func _physics_process(delta: float) -> void:
 			_apply_buffs(player)
 
 	if combat_role == CombatRole.FIGHTER:
-		_current_target = _find_nearest_enemy()
+		_update_target()
 		if _current_target != null:
 			var direction := get_follow_direction(_current_target, stop_distance)
-			if selected_item:
-				if direction == Vector2.ZERO and (selected_item.get_data().weapon_type != "bow" or selected_item.get_data().weapon_type != "crossbow"):
-					selected_item.use(self)
-				elif global_position.distance_to(_current_target.position) < ranged_distance:
-					selected_item.use(self) 
+			if selected_item and _current_target != null:
+				var dist = global_position.distance_to(_current_target.global_position)
+				var is_ranged = selected_item.get_data().weapon_type == "bow" or selected_item.get_data().weapon_type == "crossbow"
+
+				if is_ranged:
+					if dist <= ranged_distance:
+						selected_item.use(self)
+				else:
+					if direction == Vector2.ZERO:
+						selected_item.use(self)
 			velocity = direction * _get_speed()
 		else:
 			velocity = get_follow_direction(player, stop_distance) * _get_speed()
@@ -62,6 +67,12 @@ func _find_nearest_enemy() -> Character:
 				best = node
 	return best
 
+func _update_target() -> void:
+	if _current_target != null and not _current_target.is_dead:
+		return
+	
+	_current_target = _find_nearest_enemy()
+	
 func _apply_buffs(player: Character) -> void:
 	pass
 
@@ -87,4 +98,7 @@ func _spawn_projectile():
 
 	if selected_item.get_data() is WeaponItemData:
 		if (selected_item.get_data() as WeaponItemData).is_ranged():
+			if _current_target == null:
+				return
+			
 			selected_item.fire_projectile(self, _current_target)

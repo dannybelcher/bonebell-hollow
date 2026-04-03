@@ -1,6 +1,8 @@
 class_name Projectile
 extends Area2D
 
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
 var direction: Vector2
 var speed: float
 var lifetime: float
