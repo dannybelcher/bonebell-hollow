@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://dl3vnfocgskwl"]
+[gd_scene load_steps=13 format=4 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
 [ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
@@ -15,7 +15,13 @@
 script = ExtResource("9_85j56")
 level = 10
 tier = 10
-weapon = "bronze_sword"
+weapon = "oak_bow"
+base_speed = 50
+metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
+
+[sub_resource type="Resource" id="Resource_ggrwn"]
+script = ExtResource("9_85j56")
+weapon = "oak_bow"
 base_speed = 50
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
@@ -47,3 +53,4 @@ stats = SubResource("Resource_oaya2")
 
 [node name="Enemy2" parent="YSort" instance=ExtResource("7_6r0uj")]
 position = Vector2(221, 362)
+stats = SubResource("Resource_ggrwn")
