@@ -27,16 +27,10 @@ func use(character: Character) -> void:
 	character.equipped_item.texture = load(get_data().animation_sheet as String)
 	character.playback.travel(get_data().animation)
 
-	if (get_data() as WeaponItemData).is_ranged():
-		fire_projectile(character)
-
-func fire_projectile(character: Character) -> void:
+func fire_projectile(character: Character, target: Node2D = null) -> void:
 	var data := get_data() as WeaponItemData
 
 	var scene_path = "res://scenes/world/props/projectiles/projectile.tscn"
-
-	if is_broken():
-		scene_path = "res://scenes/world/props/projectiles/projectile.tscn"
 
 	var projectile_resource := load(scene_path) as PackedScene
 	if projectile_resource == null:
@@ -45,14 +39,20 @@ func fire_projectile(character: Character) -> void:
 
 	var projectile = projectile_resource.instantiate()
 	projectile.global_position = character.global_position
-	projectile.direction       = character.last_direction
-	projectile.speed           = data.projectile_speed
-	projectile.lifetime        = data.projectile_lifetime
-	projectile.pierce          = data.projectile_pierce
-	projectile.damage          = get_damage()
-	projectile.element         = get_element()
-	projectile.knockback       = data.knockback
-	projectile.source          = character
+
+	if target != null:
+		var future_position = target.global_position + target.velocity * 0.2
+		projectile.direction = (future_position - character.global_position).normalized()
+	else:
+		projectile.direction = character.last_direction.normalized()
+
+	projectile.speed     = data.projectile_speed
+	projectile.lifetime  = data.projectile_lifetime
+	projectile.pierce    = data.projectile_pierce
+	projectile.damage    = get_damage()
+	projectile.element   = get_element()
+	projectile.knockback = data.knockback
+	projectile.source    = character
 
 	character.get_tree().current_scene.add_child(projectile)
 

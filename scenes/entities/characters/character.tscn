@@ -627,7 +627,7 @@ tracks/9/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"fire_projectile"
+"method": &"_spawn_projectile"
 }]
 }
 
@@ -757,6 +757,20 @@ tracks/9/keys = {
 "method": &"fire_projectile"
 }]
 }
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_spawn_projectile"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_m6fku"]
 resource_name = "bow_up"
@@ -882,6 +896,20 @@ tracks/9/keys = {
 "values": [{
 "args": [],
 "method": &"fire_projectile"
+}]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_spawn_projectile"
 }]
 }
 
@@ -1719,6 +1747,20 @@ tracks/9/keys = {
 "method": &"fire_projectile"
 }]
 }
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_spawn_projectile"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_ntlni"]
 resource_name = "crossbow_side"
@@ -1846,6 +1888,20 @@ tracks/9/keys = {
 "method": &"fire_projectile"
 }]
 }
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_spawn_projectile"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_tka1x"]
 resource_name = "crossbow_up"
@@ -1971,6 +2027,20 @@ tracks/9/keys = {
 "values": [{
 "args": [],
 "method": &"fire_projectile"
+}]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_spawn_projectile"
 }]
 }
 
@@ -11464,7 +11534,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_ru37r")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11472,14 +11542,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_2cwm6")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_fkoeo")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11487,28 +11557,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_gxwu6")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_8jwhh")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_vxusf")
 hframes = 24
 vframes = 22
-frame = 3
+frame = 2
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true

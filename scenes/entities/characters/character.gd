@@ -223,3 +223,11 @@ func _fade_out(time: float = 3.0) -> void:
 
 func _get_speed() -> float:
 	return stats.base_speed + stats.speed_modifier if not is_run_pressed else (stats.base_speed * 1.25) + stats.speed_modifier
+
+func _spawn_projectile():
+	if selected_item == null:
+		return
+
+	if selected_item.get_data() is WeaponItemData:
+		if (selected_item.get_data() as WeaponItemData).is_ranged():
+			selected_item.fire_projectile(self)

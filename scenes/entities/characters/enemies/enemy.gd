@@ -3,6 +3,7 @@ class_name Enemy
 
 @onready var contact_damage_box: Area2D = $ContactDamageBox
 @export var stop_distance: float = 8.0
+@export var ranged_distance: float = 128.0
 
 var _current_target: Character = null
 var _is_contact_enemy: bool = false
@@ -45,13 +46,13 @@ func _physics_process(delta: float) -> void:
 		return
 	_update_target()
 	var direction := get_follow_direction(_current_target, stop_distance)
-	# Weapon enemies attack when in range, contact enemies rely on the damage box
+
 	if not _is_contact_enemy and _current_target != null:
 		if selected_item:
 			if direction == Vector2.ZERO and (selected_item.get_data().weapon_type != "bow" or selected_item.get_data().weapon_type != "crossbow"):
 				selected_item.use(self)
-			else:
-				selected_item.use(self)
+			elif global_position.distance_to(_current_target.position) < ranged_distance:
+				selected_item.use(self) 
 	velocity = direction * _get_speed()
 	super(delta)
 
@@ -110,3 +111,11 @@ func _drop_items() -> void:
 
 func _handle_interaction(interacter: Character) -> void:
 	print("Interacted with enemy: " + stats.name)
+
+func _spawn_projectile():
+	if selected_item == null:
+		return
+
+	if selected_item.get_data() is WeaponItemData:
+		if (selected_item.get_data() as WeaponItemData).is_ranged():
+			selected_item.fire_projectile(self, _current_target)
