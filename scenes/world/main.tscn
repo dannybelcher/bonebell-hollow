@@ -56,7 +56,6 @@ position = Vector2(400, 245)
 [node name="NPC" parent="YSort" instance=ExtResource("7_j0r68")]
 position = Vector2(132, 268)
 combat_role = 1
-ranged_distance = 1000000.0
 stats = SubResource("Resource_oaya2")
 
 [node name="Enemy" parent="YSort" instance=ExtResource("7_6r0uj")]

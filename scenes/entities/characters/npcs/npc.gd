@@ -6,7 +6,7 @@ enum BuffType { ATTACK, DEFENSE, SPEED, CRIT_CHANCE, HEAL, MANA }
 
 @export var combat_role: CombatRole = CombatRole.NONE
 @export var stop_distance: float = 16.0
-@export var aggro_range: float = 24.0
+@export var aggro_range: float = 128.0
 @export var ranged_distance: float = 128.0
 
 var _current_target: Character = null

@@ -4,6 +4,7 @@ class_name Enemy
 @onready var contact_damage_box: Area2D = $ContactDamageBox
 @export var stop_distance: float = 8.0
 @export var ranged_distance: float = 128.0
+@export var aggro_range: float = 128.0
 
 var _current_target: Character = null
 var _is_contact_enemy: bool = false
@@ -76,7 +77,7 @@ func _update_target() -> void:
 
 func _find_nearest_fighter() -> Character:
 	var best: Character = null
-	var best_dist := INF
+	var best_dist := aggro_range
 	for node in get_tree().get_nodes_in_group("fighters"):
 		if node is Character and not node.is_dead:
 			var d := global_position.distance_to(node.global_position)

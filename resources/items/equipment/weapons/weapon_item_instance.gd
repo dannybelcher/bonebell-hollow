@@ -41,8 +41,7 @@ func fire_projectile(character: Character, target: Node2D = null) -> void:
 	projectile.global_position = character.global_position
 
 	if target != null:
-		var future_position = target.global_position + target.velocity * 0.2
-		projectile.direction = (future_position - character.global_position).normalized()
+		projectile.direction = (target.global_position - character.global_position).normalized()
 	else:
 		projectile.direction = character.last_direction.normalized()
 
