@@ -46,9 +46,12 @@ func _physics_process(delta: float) -> void:
 	_update_target()
 	var direction := get_follow_direction(_current_target, stop_distance)
 	# Weapon enemies attack when in range, contact enemies rely on the damage box
-	if not _is_contact_enemy and direction == Vector2.ZERO and _current_target != null:
+	if not _is_contact_enemy and _current_target != null:
 		if selected_item:
-			selected_item.use(self)
+			if direction == Vector2.ZERO and (selected_item.get_data().weapon_type != "bow" or selected_item.get_data().weapon_type != "crossbow"):
+				selected_item.use(self)
+			else:
+				selected_item.use(self)
 	velocity = direction * _get_speed()
 	super(delta)
 

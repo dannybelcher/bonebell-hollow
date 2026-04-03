@@ -8,7 +8,7 @@ radius = 6.0827627
 
 [node name="Projectile" type="Area2D"]
 collision_layer = 256
-collision_mask = 4
+collision_mask = 10
 script = ExtResource("1_jfy6x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
