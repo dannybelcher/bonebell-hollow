@@ -21,9 +21,9 @@ func _physics_process(delta: float) -> void:
 	position += direction * speed * delta
 
 func _on_area_entered(area_2d: Area2D) -> void:
-	print(9)
-	if area_2d.get_parent() == source or area_2d.get_parent() is not Character:
+	if area_2d.get_parent() is not Character:
 		return
+
 	(area_2d.get_parent() as Character).take_hit(damage, "projectile", element, knockback, direction)
 	_hit_count += 1
 	if _hit_count >= pierce:
