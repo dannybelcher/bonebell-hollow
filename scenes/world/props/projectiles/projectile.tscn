@@ -1,8 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://c4v45ak8wsd61"]
+[gd_scene load_steps=4 format=3 uid="uid://c4v45ak8wsd61"]
 
 [ext_resource type="Script" uid="uid://dfcootkcav3np" path="res://scenes/world/props/projectiles/projectile.gd" id="1_jfy6x"]
+[ext_resource type="Texture2D" uid="uid://cok74r5de5lgp" path="res://assets/entities/characters/spritesheets/equipment/weapons/bows/arrows/gold_arrow.png" id="2_1046s"]
 
-[node name="Projectile" type="Node2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_jfy6x"]
+radius = 6.0827627
+
+[node name="Projectile" type="Area2D"]
+collision_layer = 256
+collision_mask = 4
 script = ExtResource("1_jfy6x")
-speed = null
-damage = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jfy6x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1046s")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
