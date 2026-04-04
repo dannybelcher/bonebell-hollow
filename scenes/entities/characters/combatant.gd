@@ -44,7 +44,7 @@ func _get_buff_target() -> Character:
 	return null
 
 func _move_toward_target() -> Vector2:
-	if _current_target == null:
+	if _current_target == null or _current_target._current_tilemap_area != _current_tilemap_area:
 		return _fallback_movement()
 	return get_follow_direction(_current_target, stop_distance)
 

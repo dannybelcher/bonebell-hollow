@@ -64,41 +64,10 @@ func _ready() -> void:
 	animation_tree.active = true
 	playback.travel("MoveState")
 	stats._setup_stats()
-	area_2d.area_entered.connect(_on_area_entered)
-
-func _on_area_entered(area: Area2D) -> void:
-	var tilemap_area := area.get_parent()
-	if not tilemap_area.is_in_group("tilemap_area"):
-		return
-	if tilemap_area == _current_tilemap_area:
-		return
-	_current_tilemap_area = tilemap_area
-	_on_entered_tilemap_area(tilemap_area)
-
-func _on_entered_tilemap_area(area: Node2D) -> void:
-	var ysort := area.get_node_or_null("Layers/YSort")
-	if ysort == null:
-		return
-	if get_parent() == ysort:
-		return
-	reparent(ysort, true)
-	
-	_check_tilemap_area()
-
-func _check_tilemap_area() -> void:
-	if _current_tilemap_area != null:
-		if _current_tilemap_area.get_world_rect().has_point(global_position):
-			return
-	for area in get_tree().get_nodes_in_group("tilemap_area"):
-		if area.get_world_rect().has_point(global_position):
-			if area == _current_tilemap_area:
-				return
-			_current_tilemap_area = area
-			_on_entered_tilemap_area(area)
-			return
 			
 func _physics_process(delta: float) -> void:
 	_check_tilemap_area()
+	
 	if knockback_timer > 0:
 		knockback_timer -= delta
 		velocity = knockback_velocity
@@ -216,7 +185,7 @@ func _calculate_damage(damage: int, element: int) -> int:
 	)
 
 func _handle_hit(hitter: Character) -> void:
-	if hitter.is_dead or is_dead: 
+	if hitter.is_dead or is_dead or hitter._current_tilemap_area != _current_tilemap_area: 
 		return
 	
 	var item = hitter.selected_item
@@ -264,3 +233,25 @@ func _spawn_projectile():
 	if selected_item.get_data() is WeaponItemData:
 		if (selected_item.get_data() as WeaponItemData).is_ranged():
 			selected_item.fire_projectile(self)
+
+func _on_entered_tilemap_area(area: Node2D) -> void:
+	var ysort := area.get_node_or_null("Layers/YSort")
+	if ysort == null:
+		return
+	if get_parent() == ysort:
+		return
+	reparent(ysort, true)
+	
+	_check_tilemap_area()
+
+func _check_tilemap_area() -> void:
+	if _current_tilemap_area != null:
+		if _current_tilemap_area.get_world_rect().has_point(global_position):
+			return
+	for area in get_tree().get_nodes_in_group("tilemap_area"):
+		if area.get_world_rect().has_point(global_position):
+			if area == _current_tilemap_area:
+				return
+			_current_tilemap_area = area
+			_on_entered_tilemap_area(area)
+			return
