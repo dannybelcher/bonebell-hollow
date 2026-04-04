@@ -45,7 +45,7 @@ func fire_projectile(character: Character, target: Node2D = null) -> void:
 	else:
 		projectile.direction = character.last_direction.normalized()
 
-	projectile.speed     = data.projectile_speed
+	projectile.speed     = data.projectile_speed * .5
 	projectile.lifetime  = data.projectile_lifetime
 	projectile.pierce    = data.projectile_pierce
 	projectile.damage    = get_damage()

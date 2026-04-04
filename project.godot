@@ -40,6 +40,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 player=""
 enemy=""
 fighters=""
+tilemap_area=""
 
 [gui]
 
