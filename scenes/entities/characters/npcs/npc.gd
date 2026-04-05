@@ -1,41 +1,29 @@
-extends Combatant
+extends Character
 class_name NPC
 
-enum CombatRole { NONE, FIGHTER }
-
-@export var combat_role: CombatRole = CombatRole.NONE
+@export var stop_distance: float = 16.0
+@export var is_following: bool =true
 
 func _ready() -> void:
-	if combat_role == CombatRole.FIGHTER:
-		target_group = "enemies"
-		combatant_group = "fighters"
-		super._ready()
-	else:
-		super._ready()
+	super._ready()
+	navigation_agent_2d.path_desired_distance = 4.0
+	navigation_agent_2d.target_desired_distance = stop_distance
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-	if combat_role == CombatRole.FIGHTER:
-		super(delta)
-	else:
+	if is_following:
 		var player := GameManager.get_player()
 		if player != null:
 			velocity = get_follow_direction(player, stop_distance) * _get_speed()
-		super._physics_process(delta)
+	super(delta)
 
-func _get_buff_target() -> Character:
-	return GameManager.get_player()
+func start_following() -> void:
+	is_following = true
 
-func _fallback_movement() -> Vector2:
-	var player := GameManager.get_player()
-	if player == null:
-		return Vector2.ZERO
-	return get_follow_direction(player, stop_distance)
-
-func _handle_death() -> void:
-	#_remove_buffs(GameManager.get_player())
-	super._handle_death()
+func stop_following() -> void:
+	is_following = false
+	velocity = Vector2.ZERO
 
 func _handle_interaction(interacter: Character) -> void:
 	var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
@@ -43,3 +31,7 @@ func _handle_interaction(interacter: Character) -> void:
 		load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"),
 		dialogue_start
 	)
+
+func _handle_death() -> void:
+	stop_following()
+	super._handle_death()

@@ -22,7 +22,7 @@ enum Abilities {
 	MINING,
 	WOODCUTTING,
 	FISHING,
-	FIGHTING
+	FIGHTING 
 }
 @export var abilities: Array[Abilities]
 signal health_changed(new_health: float)
