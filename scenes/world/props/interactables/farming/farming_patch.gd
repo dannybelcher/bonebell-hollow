@@ -15,7 +15,7 @@ func _ready() -> void:
 	animated_sprite_2d.frame = 0
 	TimeManager.day_changed.connect(_on_day_changed)
 	_update_groups()
-
+	hoe()
 func _update_groups() -> void:
 	remove_from_group("crop")
 	remove_from_group("waterable_crop")
