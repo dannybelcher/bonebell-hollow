@@ -1,15 +1,16 @@
-[gd_scene load_steps=13 format=4 uid="uid://dl3vnfocgskwl"]
+[gd_scene load_steps=15 format=4 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
 [ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
 [ext_resource type="PackedScene" uid="uid://clenh2pgnlnrs" path="res://scenes/entities/characters/player/player.tscn" id="3_f8fyy"]
 [ext_resource type="PackedScene" uid="uid://df4gao2le5lg7" path="res://scenes/world/maps/tilemaplayers/navigation.tscn" id="4_j0r68"]
 [ext_resource type="PackedScene" uid="uid://dqljm0xmsqqic" path="res://scenes/world/maps/exterior/human_exterior_map.tscn" id="4_wbupf"]
-[ext_resource type="PackedScene" uid="uid://sm78fkvrq27i" path="res://scenes/entities/characters/enemies/enemy.tscn" id="7_6r0uj"]
+[ext_resource type="PackedScene" uid="uid://sm78fkvrq27i" path="res://scenes/entities/characters/combatant/enemies/enemy.tscn" id="7_6r0uj"]
 [ext_resource type="PackedScene" uid="uid://cgimr38sk7tu8" path="res://scenes/entities/characters/npcs/npc.tscn" id="7_j0r68"]
 [ext_resource type="Script" uid="uid://b8df7ioj6pw1w" path="res://resources/stats/enemies/loot_data.gd" id="8_ggrwn"]
 [ext_resource type="Script" uid="uid://bds4s1o8n0lr3" path="res://resources/stats/enemies/enemy_stats.gd" id="9_85j56"]
 [ext_resource type="Script" uid="uid://bu1ijdiqx0o4l" path="res://resources/items/_base/item_modifier.gd" id="10_qip8x"]
+[ext_resource type="PackedScene" uid="uid://dwl3kkfqyx6fp" path="res://scenes/entities/characters/combatant/summon/summon.tscn" id="11_85j56"]
 
 [sub_resource type="Resource" id="Resource_oaya2"]
 script = ExtResource("9_85j56")
@@ -23,6 +24,12 @@ metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 script = ExtResource("9_85j56")
 weapon = "oak_bow"
 base_speed = 50
+metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
+
+[sub_resource type="Resource" id="Resource_85j56"]
+script = ExtResource("9_85j56")
+base_speed = 50
+abilities = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 
 [node name="Main" type="Node2D"]
@@ -52,4 +59,51 @@ stats = SubResource("Resource_oaya2")
 
 [node name="Enemy2" parent="Maps" instance=ExtResource("7_6r0uj")]
 position = Vector2(221, 362)
+stop_distance = null
+aggro_range = null
+ranged_distance = null
+target_group = null
+combatant_group = null
+buffs = null
 stats = SubResource("Resource_ggrwn")
+resume_distance = null
+
+[node name="Summon" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(496, 168)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon2" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(536, 88)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon3" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(616, 136)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon4" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(536, 176)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon5" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(568, 128)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon6" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(584, 192)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon7" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(648, 216)
+duration = 6000.0
+stats = SubResource("Resource_85j56")
+
+[node name="Summon8" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(664, 144)
+duration = 6000.0
+stats = SubResource("Resource_85j56")

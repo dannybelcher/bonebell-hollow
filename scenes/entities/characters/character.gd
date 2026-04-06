@@ -189,19 +189,21 @@ func _handle_hit(hitter: Character) -> void:
 		return
 	
 	var item = hitter.selected_item
-	var type = item.get_data().category
-	match type:
-		"weapon":
-			take_hit(
-				hitter.stats.base_damage + hitter.stats.damage_modifier + (item.get_damage() if item.get_data().weapon_type != "contact" else 0),
-				type,
-				item.get_element(),
-				item.get_data().knockback,
-				hitter.last_direction
-			)
-			if self is Enemy:
-				notify_attacked_by(hitter)
-			return
+	
+	if item:
+		var type = item.get_data().category
+		match type:
+			"weapon":
+				take_hit(
+					hitter.stats.base_damage + hitter.stats.damage_modifier + (item.get_damage() if item.get_data().weapon_type != "contact" else 0),
+					type,
+					item.get_element(),
+					item.get_data().knockback,
+					hitter.last_direction
+				)
+				if self is Enemy:
+					notify_attacked_by(hitter)
+				return
 
 func notify_attacked_by(hitter: Character):
 	pass
