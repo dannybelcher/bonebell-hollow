@@ -13,7 +13,7 @@ var base_damage = {
 	"hoe": 2,
 	"sickle": 2,
 	"shovel": 2,
-	"watering_can": 0
+	"watering_can": 1
 }
 
 enum Tiers {

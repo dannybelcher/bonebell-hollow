@@ -9,14 +9,25 @@ var _ability_tick_timer: float = 0.0
 var _current_task_target: Node2D = null
 var _current_task: String = ""
 var _performing_task: bool = false
+var _follow_offset: Vector2 = Vector2.ZERO
 
 const TASK_STOP_DISTANCE: float = 16.0
 const ABILITY_TICK_RATE: float = 1.0
+const FOLLOW_RADIUS: float = 24.0
 
 func _ready() -> void:
 	target_group = "enemies"
 	combatant_group = "fighters"
 	super._ready()
+	_assign_follow_slot()
+
+func _assign_follow_slot() -> void:
+	var existing := get_tree().get_nodes_in_group("fighters").filter(
+		func(n): return n is Summon and n != self
+	)
+	var index := existing.size()
+	var angle = (TAU / max(index + 1, 8)) * index
+	_follow_offset = Vector2(cos(angle), sin(angle)) * FOLLOW_RADIUS
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -58,7 +69,6 @@ func _tick_abilities() -> void:
 				if _try_fish(): return
 
 func _handle_task() -> void:
-	# Waiting for animation to finish
 	if _performing_task:
 		if not _is_locked():
 			_performing_task = false
@@ -87,7 +97,6 @@ func _handle_task() -> void:
 		move_and_slide()
 		return
 
-	# In range — perform the action
 	velocity = Vector2.ZERO
 	_performing_task = true
 	_perform_task_action()
@@ -236,11 +245,25 @@ func _try_fish() -> bool:
 func _fallback_movement() -> Vector2:
 	if summoner == null:
 		return Vector2.ZERO
-	return get_follow_direction(summoner, stop_distance)
+	var target_pos := summoner.global_position + _follow_offset
+	var dist := global_position.distance_to(target_pos)
+	if dist <= stop_distance:
+		return Vector2.ZERO
+	navigation_agent_2d.target_position = target_pos
+	if navigation_agent_2d.is_navigation_finished():
+		return Vector2.ZERO
+	var next_point := navigation_agent_2d.get_next_path_position()
+	return (next_point - global_position).normalized()
 
 func _expire() -> void:
+	for node in get_tree().get_nodes_in_group("fighters"):
+		if node is Summon and node != self:
+			node._assign_follow_slot()
 	_fade_out(1.0)
 
 func _handle_death() -> void:
 	_clear_task()
+	for node in get_tree().get_nodes_in_group("fighters"):
+		if node is Summon and node != self:
+			node._assign_follow_slot()
 	super._handle_death()
