@@ -4,7 +4,7 @@ class_name Combatant
 enum BuffType { ATTACK, DEFENSE, SPEED, CRIT_CHANCE, HEAL, MANA }
 
 @export var stop_distance: float = 16.0
-@export var aggro_range: float = 128.0
+@export var aggro_range: float = 256.0
 @export var ranged_distance: float = 128.0
 @export var target_group: String = "enemies"
 @export var combatant_group: String = ""
@@ -44,7 +44,7 @@ func _get_buff_target() -> Character:
 	return null
 
 func _move_toward_target() -> Vector2:
-	if _current_target == null or _current_target._current_tilemap_area != _current_tilemap_area:
+	if _current_target == null or _current_target._current_tilemap_area != _current_tilemap_area or global_position.distance_to(_current_target.global_position) > aggro_range:
 		return _fallback_movement()
 	return get_follow_direction(_current_target, stop_distance)
 

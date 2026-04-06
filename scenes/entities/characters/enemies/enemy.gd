@@ -62,7 +62,7 @@ func _deal_contact_damage(target: Character) -> void:
 
 func _fallback_movement() -> Vector2:
 	var player := GameManager.get_player()
-	if player == null or player.is_dead:
+	if player == null or player.is_dead or player._current_tilemap_area != _current_tilemap_area or global_position.distance_to(player.global_position) > aggro_range:
 		return Vector2.ZERO
 	return get_follow_direction(player, stop_distance)
 

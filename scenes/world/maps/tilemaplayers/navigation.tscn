@@ -844,4 +844,5 @@ navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_udkrx")
 
 [node name="Navigation" type="TileMapLayer"]
+visible = false
 tile_set = SubResource("TileSet_qbm8h")

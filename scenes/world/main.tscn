@@ -48,7 +48,6 @@ position = Vector2(808, 296)
 
 [node name="NPC" parent="Maps" instance=ExtResource("7_j0r68")]
 position = Vector2(1408, 296)
-combat_role = 1
 stats = SubResource("Resource_oaya2")
 
 [node name="Enemy2" parent="Maps" instance=ExtResource("7_6r0uj")]
