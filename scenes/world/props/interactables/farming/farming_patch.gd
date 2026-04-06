@@ -16,6 +16,7 @@ func _ready() -> void:
 	TimeManager.day_changed.connect(_on_day_changed)
 	_update_groups()
 	hoe()
+	water(randi_range(0,1))
 func _update_groups() -> void:
 	remove_from_group("crop")
 	remove_from_group("waterable_crop")

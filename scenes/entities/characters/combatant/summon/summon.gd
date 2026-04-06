@@ -8,6 +8,7 @@ var _timer: float = 0.0
 var _ability_tick_timer: float = 0.0
 var _current_task_target: Node2D = null
 var _current_task: String = ""
+var _performing_task: bool = false
 
 const TASK_STOP_DISTANCE: float = 16.0
 const ABILITY_TICK_RATE: float = 1.0
@@ -34,14 +35,14 @@ func _physics_process(delta: float) -> void:
 		_ability_tick_timer = 0.0
 		_tick_abilities()
 
-	if _current_task_target != null:
+	if _current_task_target != null or _performing_task:
 		_handle_task()
 		return
 
 	super(delta)
 
 func _tick_abilities() -> void:
-	if _current_task_target != null:
+	if _current_task_target != null or _performing_task:
 		return
 	for ability in stats.abilities:
 		match ability:
@@ -57,6 +58,17 @@ func _tick_abilities() -> void:
 				if _try_fish(): return
 
 func _handle_task() -> void:
+	# Waiting for animation to finish
+	if _performing_task:
+		if not _is_locked():
+			_performing_task = false
+			_clear_task()
+		velocity = Vector2.ZERO
+		_update_move_state()
+		_update_animation()
+		move_and_slide()
+		return
+
 	if not is_instance_valid(_current_task_target):
 		_clear_task()
 		return
@@ -75,10 +87,10 @@ func _handle_task() -> void:
 		move_and_slide()
 		return
 
-	# In range — directly call the action on the target
+	# In range — perform the action
 	velocity = Vector2.ZERO
+	_performing_task = true
 	_perform_task_action()
-	_clear_task()
 	_update_move_state()
 	_update_animation()
 	move_and_slide()
@@ -86,10 +98,8 @@ func _handle_task() -> void:
 func _perform_task_action() -> void:
 	if not is_instance_valid(_current_task_target):
 		return
-		
 	if selected_item:
 		selected_item.use(self)
-		
 	match _current_task:
 		"watering":
 			if _current_task_target.has_method("water"):
@@ -143,6 +153,7 @@ func _clear_task() -> void:
 	_release_target(_current_task_target)
 	_current_task_target = null
 	_current_task = ""
+	_performing_task = false
 	select_item(stats.weapon, stats.weapon_modifiers)
 	_tick_abilities()
 
