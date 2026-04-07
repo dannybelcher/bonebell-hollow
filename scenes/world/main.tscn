@@ -59,52 +59,51 @@ stats = SubResource("Resource_oaya2")
 
 [node name="Enemy2" parent="Maps" instance=ExtResource("7_6r0uj")]
 position = Vector2(221, 362)
+stop_distance = null
+aggro_range = null
+ranged_distance = null
+target_group = null
+combatant_group = null
+buffs = null
 stats = SubResource("Resource_ggrwn")
+resume_distance = null
 
-[node name="Summon" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
+[node name="Summon" parent="Maps" instance=ExtResource("11_85j56")]
 position = Vector2(496, 168)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon2" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
+[node name="Summon2" parent="Maps" instance=ExtResource("11_85j56")]
 position = Vector2(536, 88)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon3" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
+[node name="Summon3" parent="Maps" instance=ExtResource("11_85j56")]
 position = Vector2(616, 136)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon8" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
-position = Vector2(664, 144)
+[node name="Summon4" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(536, 176)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon9" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
-position = Vector2(664, 144)
+[node name="Summon5" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(568, 128)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon10" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
-position = Vector2(664, 144)
+[node name="Summon6" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(584, 192)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon11" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
-position = Vector2(664, 144)
+[node name="Summon7" parent="Maps" instance=ExtResource("11_85j56")]
+position = Vector2(648, 216)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")
 
-[node name="Summon12" parent="Maps" node_paths=PackedStringArray("summoner") instance=ExtResource("11_85j56")]
+[node name="Summon8" parent="Maps" instance=ExtResource("11_85j56")]
 position = Vector2(664, 144)
 duration = 6000.0
-summoner = NodePath("../Player")
 stats = SubResource("Resource_85j56")

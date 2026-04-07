@@ -54,11 +54,9 @@ func _fallback_movement() -> Vector2:
 func _try_attack(direction: Vector2) -> void:
 	if _current_target == null or selected_item == null:
 		return
-	
 	var data = selected_item.get_data()
 	if not data is WeaponItemData:
 		return
-	print(data is WeaponItemData)
 	var is_ranged := (data as WeaponItemData).is_ranged()
 	if is_ranged:
 		var dist := global_position.distance_to(_current_target.global_position)

@@ -11536,7 +11536,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_g724x")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11544,14 +11544,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_d2ry5")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_7uqt1")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11559,27 +11559,27 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_o833h")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_u4id4")
 hframes = 24
 vframes = 22
-frame = 1
+frame = 3
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11621,11 +11621,8 @@ collision_mask = 260
 shape = SubResource("CircleShape2D_inhee")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
-path_desired_distance = 0.1
-target_desired_distance = 0.1
 path_postprocessing = 1
-debug_enabled = true
-debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 collision_mask = 14
