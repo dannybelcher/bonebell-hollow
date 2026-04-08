@@ -12,6 +12,9 @@ enum BuffType { ATTACK, DEFENSE, SPEED, CRIT_CHANCE, HEAL, MANA }
 
 var _current_target: Character = null
 var _buff_tick_timer: float = 0.0
+var _attack_tick_timer: float = 0.0
+
+var ATTACK_TICK_RATE: float = 1.0
 const BUFF_TICK_RATE: float = 1.0
 
 func _ready() -> void:
@@ -36,7 +39,12 @@ func _physics_process(delta: float) -> void:
 
 	_update_target()
 	var direction := _move_toward_target()
-	_try_attack(direction)
+	
+	_attack_tick_timer += delta
+	if _attack_tick_timer >= ATTACK_TICK_RATE:
+		_attack_tick_timer = 0.0
+		_try_attack(direction)
+		
 	velocity = direction * _get_speed()
 	super(delta)
 

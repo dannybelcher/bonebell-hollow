@@ -45,7 +45,7 @@ func hoe(_hoed: bool = true) -> void:
 	if current_seed:
 		return
 	is_hoed = _hoed
-	animated_sprite_2d.frame = 1 if is_hoed else 0
+	animated_sprite_2d.frame = 2 if is_watered else 1 if is_hoed else 0
 	_update_groups()
 
 func water(_water: bool = true) -> void:

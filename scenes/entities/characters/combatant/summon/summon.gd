@@ -5,7 +5,7 @@ class_name Summon
 @export var summoner: Character = null
 
 var _timer: float = 0.0
-var _ability_tick_timer: float = 0.0
+var _Attack_tick_timer: float = 0.0
 var _current_task_target: Node2D = null
 var _current_task: String = ""
 var _performing_task: bool = false
@@ -30,9 +30,9 @@ func _physics_process(delta: float) -> void:
 	if duration - _timer <= 5.0:
 		sprites.modulate.a = (duration - _timer) / 5.0
 
-	_ability_tick_timer += delta
-	if _ability_tick_timer >= ABILITY_TICK_RATE:
-		_ability_tick_timer = 0.0
+	_Attack_tick_timer += delta
+	if _Attack_tick_timer >= ABILITY_TICK_RATE:
+		_Attack_tick_timer = 0.0
 		_tick_abilities()
 
 	if _current_task_target != null or _performing_task:
