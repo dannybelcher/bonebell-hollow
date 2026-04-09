@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cj0l6nr7idpig"]
 
-[ext_resource type="Script" uid="uid://djq20ehvgr4go" path="res://scenes/ui/inventory/menu/inventory_menu.gd" id="1_k1hny"]
+[ext_resource type="Script" uid="uid://djq20ehvgr4go" path="res://scenes/ui/inventory/menus/inventory_menu.gd" id="1_k1hny"]
 [ext_resource type="Texture2D" uid="uid://c2s3mlyp4qpcn" path="res://assets/ui/UI_Frames.png" id="2_fdtgv"]
 [ext_resource type="PackedScene" uid="uid://cx415gf8ysl5" path="res://scenes/ui/inventory/item_slot/item_slot.tscn" id="2_sfr5x"]
 

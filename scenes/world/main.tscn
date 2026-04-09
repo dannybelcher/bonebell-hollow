@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=4 uid="uid://dl3vnfocgskwl"]
 
 [ext_resource type="PackedScene" uid="uid://cj0qfv2pfh4wm" path="res://scenes/ui/hud/hud.tscn" id="1_mli2r"]
-[ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menu/inventory_menu.tscn" id="2_f8fyy"]
+[ext_resource type="PackedScene" uid="uid://cj0l6nr7idpig" path="res://scenes/ui/inventory/menus/inventory_menu.tscn" id="2_f8fyy"]
 [ext_resource type="PackedScene" uid="uid://clenh2pgnlnrs" path="res://scenes/entities/characters/player/player.tscn" id="3_f8fyy"]
 [ext_resource type="PackedScene" uid="uid://df4gao2le5lg7" path="res://scenes/world/maps/tilemaplayers/navigation.tscn" id="4_j0r68"]
 [ext_resource type="PackedScene" uid="uid://dqljm0xmsqqic" path="res://scenes/world/maps/exterior/human_exterior_map.tscn" id="4_wbupf"]
@@ -59,14 +59,7 @@ stats = SubResource("Resource_oaya2")
 
 [node name="Enemy2" parent="Maps" instance=ExtResource("7_6r0uj")]
 position = Vector2(221, 362)
-stop_distance = null
-aggro_range = null
-ranged_distance = null
-target_group = null
-combatant_group = null
-buffs = null
 stats = SubResource("Resource_ggrwn")
-resume_distance = null
 
 [node name="Summon" parent="Maps" instance=ExtResource("11_85j56")]
 position = Vector2(496, 168)

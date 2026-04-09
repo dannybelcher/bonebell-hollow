@@ -1,0 +1,139 @@
+[gd_scene load_steps=4 format=3 uid="uid://eewpxmxi6i8j"]
+
+[ext_resource type="Texture2D" uid="uid://hfx1aex7vfte" path="res://assets/ui/UI_Ribbons.png" id="1_02xwd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l5pjr"]
+texture = ExtResource("1_02xwd")
+texture_margin_left = 16.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(97, 0, 78, 21)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7iid5"]
+size = Vector2(16, 16)
+
+[node name="ShopMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.0
+offset_top = -88.0
+offset_right = 137.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopName" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_l5pjr")
+
+[node name="Label" type="Label" parent="VBoxContainer/ShopName"]
+layout_mode = 2
+text = "Rowan's General Store"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 148)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Sell" type="VBoxContainer" parent="VBoxContainer/PanelContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Item Name | x99 | 100G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button2" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Item Name Extra Long | x99 | 1000000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button3" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Sm Nm | x99 | 100G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button4" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button5" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button6" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button7" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button8" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button9" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button10" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button11" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button12" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button13" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
+
+[node name="Button14" type="Button" parent="VBoxContainer/PanelContainer/ScrollContainer/Sell"]
+layout_mode = 2
+text = "Expensive | x99 | 10000G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0
