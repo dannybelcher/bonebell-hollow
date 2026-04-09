@@ -11521,7 +11521,8 @@ nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [node name="NPC" type="CharacterBody2D"]
-collision_layer = 0
+collision_layer = 4096
+collision_mask = 2049
 motion_mode = 1
 script = ExtResource("1_nqt7w")
 

@@ -10,6 +10,7 @@ class_name Character
 @onready var equipped_item: Sprite2D = %EquippedItem
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 @onready var raycast: RayCast2D = $RayCast2D
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 @export var resume_distance: float = 16.0
 
@@ -212,6 +213,7 @@ func _handle_interaction(interacter: Character):
 	pass
 	
 func _handle_death() -> void:
+	collision_shape_2d.set_deferred("disabled", true)
 	is_dead = true
 	playback.travel("DeathState")
 	_fade_out()

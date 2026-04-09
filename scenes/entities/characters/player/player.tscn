@@ -1,4 +1,4 @@
-[gd_scene load_steps=318 format=3 uid="uid://clenh2pgnlnrs"]
+[gd_scene load_steps=316 format=3 uid="uid://clenh2pgnlnrs"]
 
 [ext_resource type="Script" uid="uid://d5xjhesx601g" path="res://scenes/entities/characters/player/player.gd" id="1_uatu6"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_c14xj"]
@@ -64,7 +64,7 @@ tracks/2/keys = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v8srq"]
-size = Vector2(8, 8)
+size = Vector2(16, 16)
 
 [sub_resource type="Animation" id="Animation_4sqj5"]
 resource_name = "axe_down"
@@ -2662,8 +2662,8 @@ tracks/7/keys = {
 "values": [488, 489, 490, 491]
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fg4d2"]
-size = Vector2(16, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrse3"]
+size = Vector2(0, 0)
 
 [sub_resource type="Animation" id="Animation_hbsi7"]
 resource_name = "hammer_down"
@@ -2780,30 +2780,39 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:shape")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("RectangleShape2D_fg4d2")]
+"values": [Vector2(0, 8)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2(0, 8)]
+"values": [SubResource("RectangleShape2D_rrse3")]
 }
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5ktu"]
-size = Vector2(0, 0)
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
+}
 
 [sub_resource type="Animation" id="Animation_7lsal"]
 resource_name = "hammer_side"
@@ -2908,14 +2917,14 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
+tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [SubResource("RectangleShape2D_r5ktu")]
+"values": [true, false]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -2932,14 +2941,26 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, false]
+"values": [SubResource("RectangleShape2D_rrse3")]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
 }
 
 [sub_resource type="Animation" id="Animation_bhc05"]
@@ -3045,38 +3066,50 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Area2D/CollisionShape2D:shape")
+tracks/8/path = NodePath("Area2D/CollisionShape2D:disabled")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("RectangleShape2D_r5ktu")]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("Area2D/CollisionShape2D:disabled")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, -8)]
+}
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2(0, -8)]
+"values": [SubResource("RectangleShape2D_rrse3")]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
 }
 
 [sub_resource type="Animation" id="Animation_hmkph"]
@@ -5289,9 +5322,6 @@ tracks/7/keys = {
 "update": 1,
 "values": [438, 439, 440, 441, 442, 443]
 }
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrse3"]
-size = Vector2(0, 0)
 
 [sub_resource type="Animation" id="Animation_o3hqw"]
 resource_name = "plant_down"
@@ -11530,7 +11560,8 @@ nodes/StateMachine/position = Vector2(70, 100)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [node name="Player" type="CharacterBody2D" groups=["fighters", "player"]]
-collision_layer = 0
+collision_layer = 1024
+collision_mask = 2049
 motion_mode = 1
 script = ExtResource("1_uatu6")
 stats = SubResource("Resource_2mfmy")
@@ -11544,7 +11575,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_c14xj")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11552,14 +11583,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_v8srq")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("5_v8srq")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11567,28 +11598,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_fjvuc")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_5poen")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("8_v8srq")
 hframes = 24
 vframes = 22
-frame = 2
+frame = 1
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
