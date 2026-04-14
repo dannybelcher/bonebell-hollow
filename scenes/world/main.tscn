@@ -54,6 +54,7 @@ position = Vector2(384, 248)
 
 [node name="NPC" parent="Maps" instance=ExtResource("7_j0r68")]
 position = Vector2(584, 264)
+is_following = false
 is_merchant = true
 stats = SubResource("Resource_oaya2")
 

@@ -19,13 +19,12 @@ var current_season: int = Season.SPRING
 var current_year: int = 1
 var day_length: float = 25.0
 var is_24_hour: bool = false
-var is_paused: bool = false
 
 const DAYS_PER_WEEK: int = 7
 const WEEKS_PER_SEASON: int = 4
 
 func _physics_process(delta: float) -> void:
-	if is_paused:
+	if GameManager.is_paused:
 		return
 	
 	current_time += delta / day_length
@@ -79,9 +78,6 @@ func _advance_week() -> void:
 	if current_week > WEEKS_PER_SEASON:
 		current_week = 1
 		_advance_season()
-
-func pause_time() -> void:
-	is_paused = !is_paused
 
 func get_day() -> int:
 	return ((current_week - 1) * DAYS_PER_WEEK) + current_day

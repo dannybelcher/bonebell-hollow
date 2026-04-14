@@ -21,8 +21,9 @@ func _ready() -> void:
 		contact_damage_box.monitorable = false
 
 func _physics_process(delta: float) -> void:
-	if is_dead:
+	if is_dead or GameManager.is_paused:
 		return
+		
 	if _last_hit_timer > 0:
 		_last_hit_timer -= delta
 		if _last_hit_timer <= 0:

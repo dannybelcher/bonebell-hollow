@@ -269,7 +269,7 @@ func _deserialize_slots(data: Array, expected_size: int) -> Array:
 	return slots
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("use"):
+	if event.is_action_pressed("use") and not GameManager.is_paused:
 		use_active_item()
 
 func add_gold(new_amt: int):

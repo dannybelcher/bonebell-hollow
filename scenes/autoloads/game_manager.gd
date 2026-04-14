@@ -45,6 +45,7 @@ const PADDING_Y := 0
 var save_path: String = "res://resources/saves/save_1/"
 var current_area:  Node2D = null
 var previous_area: Node2D = null
+var is_paused: bool = false
 
 func _ready() -> void:
 	pass
@@ -101,3 +102,6 @@ func get_player() -> Player:
 
 func save() -> void:
 	save_game.emit()
+
+func pause(paused: bool):
+	is_paused = paused

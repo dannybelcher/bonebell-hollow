@@ -224,12 +224,10 @@ func _show_tooltip(slot: Control) -> void:
 	pos.y        = min(pos.y, screen.y - tip_size.y)
 	_tooltip.global_position = pos
 
-
 func _hide_tooltip() -> void:
 	if _tooltip:
 		_tooltip.queue_free()
 		_tooltip = null
-
 
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed or not InventoryManager.is_open:
@@ -345,9 +343,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
 		if _dragged_item != null:
 			return
-		$BackpackContainer.visible        = !$BackpackContainer.visible
+		$BackpackContainer.visible = !$BackpackContainer.visible
 		InventoryManager.is_open = $BackpackContainer.visible
-
+		GameManager.pause(InventoryManager.is_open)
+		
 	if event.is_action_pressed("hotbar_left"):
 		InventoryManager.set_active_hotbar_slot((InventoryManager.active_hotbar_slot - 1 + InventoryManager.hotbar_size) % InventoryManager.hotbar_size)
 	if event.is_action_pressed("hotbar_right"):

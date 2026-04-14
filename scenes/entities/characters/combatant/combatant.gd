@@ -26,7 +26,7 @@ func _ready() -> void:
 		add_to_group(combatant_group)
 
 func _physics_process(delta: float) -> void:
-	if is_dead:
+	if is_dead or GameManager.is_paused:
 		return
 
 	# Tick buffs/debuffs toward buff target

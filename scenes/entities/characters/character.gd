@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	if _is_locked():
+	if _is_locked() or GameManager.is_paused:
 		return
 
 	_update_move_state()

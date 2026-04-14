@@ -19,7 +19,7 @@ func _ready() -> void:
 	super._ready()
 
 func _physics_process(delta: float) -> void:
-	if is_dead:
+	if is_dead or GameManager.is_paused:
 		return
 
 	_timer += delta

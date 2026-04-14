@@ -23,6 +23,8 @@ func initialize(shop_id: String) -> bool:
 	populate_shop(inventory)
 	
 	visible = true
+	GameManager.pause(true)
+
 	return true
 
 func load_shop_by_id(shop_id: String) -> void:
@@ -143,6 +145,7 @@ func populate_shop(inventory: Array) -> void:
 
 func close_shop():
 	visible = false
+	GameManager.pause(false)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("use") and visible:
