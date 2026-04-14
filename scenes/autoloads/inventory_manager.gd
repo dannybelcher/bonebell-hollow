@@ -2,6 +2,7 @@ extends Node
 
 signal inventory_changed
 signal use_item(item: ItemInstance)
+signal gold_changed
 
 const SAVE_FILE = "inventory_saved_data.json"
 
@@ -270,3 +271,7 @@ func _deserialize_slots(data: Array, expected_size: int) -> Array:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("use"):
 		use_active_item()
+
+func add_gold(new_amt: int):
+	gold += new_amt
+	gold_changed.emit()

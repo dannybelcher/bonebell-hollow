@@ -234,19 +234,34 @@ func _hide_tooltip() -> void:
 func _on_slot_input(event: InputEvent, slot: Control) -> void:
 	if not event is InputEventMouseButton or not event.pressed or not InventoryManager.is_open:
 		return
+
 	var inventory = slot.get_meta("inventory")
 	var index     = slot.get_meta("index")
+	var shop      = get_tree().get_first_node_in_group("shop")
+
 	match event.button_index:
+
 		MOUSE_BUTTON_LEFT:
-			if _dragged_item == null:
-				_start_drag(inventory, index, false)
+			if shop.visible:
+				shop.sell_item(inventory, index, 1)
 			else:
-				_finish_drag(inventory, index)
+				if _dragged_item == null:
+					_start_drag(inventory, index, false)
+				else:
+					_finish_drag(inventory, index)
+
 		MOUSE_BUTTON_RIGHT:
-			if _dragged_item == null:
-				_start_drag(inventory, index, true)
+			if shop.visible:
+				var slots = InventoryManager._get_slots(inventory)
+				var item = slots[index]
+				if item:
+					var amount = max(1, item.quantity / 2)
+					shop.sell_item(inventory, index, amount)
 			else:
-				_finish_drag(inventory, index)
+				if _dragged_item == null:
+					_start_drag(inventory, index, true)
+				else:
+					_finish_drag(inventory, index)
 
 
 func _start_drag(inventory: String, index: int, half_stack: bool) -> void:

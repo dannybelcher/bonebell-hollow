@@ -9,11 +9,12 @@ extends Control
 @onready var stamina: ProgressBar = $Stats/VBoxContainer/Stamina
 
 func _ready() -> void:
-	gold_label.text = "Gold: $" + str(InventoryManager.gold)
+	_on_gold_changed()
 	_set_progress_bar()
 	GameManager.get_player().stats.health_changed.connect(_set_progress_bar)
 	GameManager.get_player().stats.mana_changed.connect(_set_progress_bar)
 	GameManager.get_player().stats.stamina_changed.connect(_set_progress_bar)
+	InventoryManager.gold_changed.connect(_on_gold_changed)
 	
 func _physics_process(delta: float) -> void:
 	date.text = TimeManager.get_season_name() + " " + str(TimeManager.get_day()) + ", Year " + str(TimeManager.current_year) + "\n" + TimeManager.get_time_as_string()
@@ -27,3 +28,6 @@ func _set_progress_bar(value: float = 1.0):
 	
 	stamina.max_value = GameManager.get_player().stats.max_stamina
 	stamina.value = GameManager.get_player().stats.current_stamina
+
+func _on_gold_changed():
+	gold_label.text = "Gold: $" + str(InventoryManager.gold)

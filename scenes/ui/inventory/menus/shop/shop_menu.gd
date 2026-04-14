@@ -166,3 +166,26 @@ func add_item(item: ItemInstance, slot: Node):
 
 		if quantity <= 0:
 			slot.queue_free()
+
+func sell_item(inventory: String, index: int, amount: int = 1):
+	var slots = InventoryManager._get_slots(inventory)
+
+	if index < 0 or index >= slots.size():
+		return
+
+	var item = slots[index]
+	if item == null:
+		return
+
+	var sell_price = get_sell_price(item)
+	
+	amount = min(amount, item.quantity)
+
+	InventoryManager.add_gold(sell_price * amount)
+	InventoryManager.remove_item_at(inventory, index, amount)
+
+func get_sell_price(item: ItemInstance) -> int:
+	var data = item.get_data()
+	if data == null:
+		return 1
+	return int(data.value * 0.5)
