@@ -244,7 +244,7 @@ func _place_in_empty(slots: Array, instance: ItemInstance, remaining: int) -> in
 	return remaining
 
 func _clone_instance(instance: ItemInstance) -> ItemInstance:
-	return instance
+	return ItemDatabase.create_instance(instance.id)
 
 func _serialize_slots(slots: Array) -> Array:
 	var out = []

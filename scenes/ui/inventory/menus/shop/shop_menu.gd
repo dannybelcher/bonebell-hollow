@@ -135,7 +135,7 @@ func populate_shop(inventory: Array) -> void:
 		var slot = SHOP_SLOT.instantiate()
 
 		slot.text = instance.get_name() + " x" + str(quantity)
-
+		slot.item = instance
 		slot.set_meta("item_id", item_id)
 		slot.set_meta("quantity", quantity)
 
@@ -147,3 +147,22 @@ func close_shop():
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("use") and visible:
 		close_shop()
+
+func add_item(item: ItemInstance, slot: Node):
+	if item == null:
+		return
+	
+	var single = ItemDatabase.create_instance(item.id)
+	single.quantity = 1
+
+	var success = InventoryManager.add_item(single)
+
+	if success:
+		var quantity = slot.get_meta("quantity")
+		quantity -= 1
+		slot.set_meta("quantity", quantity)
+
+		slot.text = item.get_name() + " x" + str(quantity)
+
+		if quantity <= 0:
+			slot.queue_free()

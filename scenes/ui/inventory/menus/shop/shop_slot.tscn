@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://buis6u3qgowgd"]
+[gd_scene load_steps=3 format=3 uid="uid://buis6u3qgowgd"]
+
+[ext_resource type="Script" uid="uid://2s3m4kqy1m6" path="res://scenes/ui/inventory/menus/shop/shop_slot.gd" id="1_16o0x"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7iid5"]
 size = Vector2(16, 16)
@@ -7,3 +9,6 @@ size = Vector2(16, 16)
 text = "Item Name | x99 | 100G"
 icon = SubResource("PlaceholderTexture2D_7iid5")
 alignment = 0
+script = ExtResource("1_16o0x")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
