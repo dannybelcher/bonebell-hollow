@@ -58,6 +58,13 @@ is_following = false
 is_merchant = true
 stats = SubResource("Resource_oaya2")
 
+[node name="NPC2" parent="Maps" instance=ExtResource("7_j0r68")]
+position = Vector2(544, 280)
+is_following = false
+is_merchant = true
+shop_id = "general_store_mer"
+stats = SubResource("Resource_oaya2")
+
 [node name="Summon" parent="Maps" instance=ExtResource("11_85j56")]
 position = Vector2(496, 168)
 duration = 6000.0
