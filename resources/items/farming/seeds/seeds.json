@@ -467,7 +467,7 @@
 	{
 		"id": "garlic_seed",
 		"name": "Garlic Seed",
-		"description": "Plant in summer. Takes 8 days to mature.",
+		"description": "Plant in fall. Takes 8 days to mature.",
 		"category": "seed",
 		"value": 20,
 		"stack_size": 99,
@@ -475,7 +475,7 @@
 		"grow_time": 8,
 		"regrowth_days": 0,
 		"yield": 3,
-		"seasons": [1],
+		"seasons": [2],
 		"region": "elf",
 		"seed_icon": 4
 	},

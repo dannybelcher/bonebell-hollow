@@ -39,7 +39,7 @@
 	"id": "pumpkin",
 	"name": "Pumpkin",
 	"category": "crop",
-	"value": 215,
+	"value": 190,
 	"stack_size": 99,
 	"description": "Rotund and orange squash. Its thick shell encases edible seeds and pulp.",
 	"health_restore": 20

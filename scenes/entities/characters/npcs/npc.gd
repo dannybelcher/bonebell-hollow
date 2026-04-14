@@ -2,7 +2,9 @@ extends Character
 class_name NPC
 
 @export var stop_distance: float = 16.0
-@export var is_following: bool =true
+@export var is_following: bool = true
+@export var is_merchant: bool = false
+@export var shop_id: String = 'general_store_human'
 
 func _ready() -> void:
 	super._ready()
@@ -26,11 +28,15 @@ func stop_following() -> void:
 	velocity = Vector2.ZERO
 
 func _handle_interaction(interacter: Character) -> void:
-	var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
-	DialogueManager.show_dialogue_balloon(
-		load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"),
-		dialogue_start
-	)
+	if is_merchant and get_tree().get_first_node_in_group("shop").initialize(shop_id):
+		print("loaded shop ")
+		return
+	else:
+		var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
+		DialogueManager.show_dialogue_balloon(
+			load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"),
+			dialogue_start
+		)
 
 func _handle_death() -> void:
 	stop_following()

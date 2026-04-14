@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://buis6u3qgowgd"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7iid5"]
+size = Vector2(16, 16)
+
+[node name="Button" type="Button"]
+text = "Item Name | x99 | 100G"
+icon = SubResource("PlaceholderTexture2D_7iid5")
+alignment = 0

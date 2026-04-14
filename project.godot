@@ -41,6 +41,7 @@ player=""
 enemy=""
 fighters=""
 tilemap_area=""
+shop=""
 
 [gui]
 
