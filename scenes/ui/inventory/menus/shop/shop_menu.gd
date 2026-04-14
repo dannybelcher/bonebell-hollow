@@ -39,6 +39,7 @@ func load_shop_by_id(shop_id: String) -> void:
 	for shop in data["shops"]:
 		if shop.has("id") and shop["id"] == shop_id:
 			shop_data = shop
+			
 			return
 
 	push_error("Shop ID not found: " + shop_id)
@@ -177,7 +178,7 @@ func sell_item(inventory: String, index: int, amount: int = 1):
 		return
 
 	var item = slots[index]
-	if item == null:
+	if item == null or not item.get_data().category in shop_data["buy_categories"]:
 		return
 
 	var sell_price = get_sell_price(item)
