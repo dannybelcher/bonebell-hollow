@@ -1,40 +1,23 @@
 {
-  "shops": [
-    {
-      "id": "general_store_human",
-      "name": "Template Shop",
-      "owner": "npc_id",
-      "hours": [
-        { "open": "12:00AM", "close": "6:00PM" },
-        { "open": "12:00AM", "close": "6:00PM" },
-        { "open": null, "close": null },
-        { "open": "6:00AM", "close": "6:00PM" },
-        { "open": "6:00AM", "close": "6:00PM" },
-        { "open": "6:00AM", "close": "6:00PM" },
-        { "open": null, "close": null }
-      ],
-      "inventory": {
-        "static": [
-          {
-            "item": "leek_seed",
-            "quantity": 99
-          }
-        ],
-        "seasonal": [
-          {
-            "item": "strawberry_seed",
-            "season": "spring",
-            "quantity": 20
-          }
-        ],
-        "weekly": [
-          {
-            "item": "pumpkin_seed",
-            "quantity": 5
-          }
-        ]
-      },
-      "buy_categories": ["seed"]
-    }
-  ]
+  "shops": {
+	"general_store_human": {
+	  "buy_categories": ["seed"],
+	  "hours": [
+		{ "close": "11:59PM", "open": "12:00AM" },
+		{ "close": "11:59PM", "open": "12:00AM" },
+		{ "close": "11:59PM", "open": "12:00AM" },
+		{ "close": "11:59PM", "open": "12:00AM" },
+		{ "close": "11:59PM", "open": "12:00AM" },
+		{ "close": "11:59PM", "open": "12:00AM" },
+		{ "close": "11:59PM", "open": "12:00AM" }
+	  ],
+	  "inventory": {
+		"seasonal": {},
+		"static": { "leek_seed": 99.0 },
+		"weekly": {}
+	  },
+	  "name": "Template Shop",
+	  "owner": "npc_id"
+	}
+  }
 }

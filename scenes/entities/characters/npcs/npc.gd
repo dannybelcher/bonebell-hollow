@@ -32,7 +32,7 @@ func _handle_interaction(interacter: Character) -> void:
 		print("loaded shop ")
 		return
 	else:
-		var dialogue_start = "give_gift" if interacter.selected_item.get_data().giftable else "start"
+		var dialogue_start = "give_gift" if interacter.selected_item and interacter.selected_item.get_data().giftable else "start"
 		DialogueManager.show_dialogue_balloon(
 			load("res://resources/dialogue/entities/characters/npcs/untitled.dialogue"),
 			dialogue_start
