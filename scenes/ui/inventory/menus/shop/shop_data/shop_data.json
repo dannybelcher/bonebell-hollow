@@ -12,9 +12,54 @@
 		{ "close": "11:59PM", "open": "12:00AM" }
 	  ],
 	  "inventory": {
-		"seasonal": {},
-		"static": { "leek_seed": 99.0 },
-		"weekly": {}
+		"static": {
+		  "daily": {
+			"leek_seed": {
+			  "quantity": 99,
+			  "season": [0, 2]
+			}
+		  },
+		  "weekly": {
+			"leek_seed": {
+			  "quantity": 99,
+			  "season": [0, 2]
+			}
+		  },
+		  "seasonal": {
+			"leek_seed": {
+			  "quantity": 99,
+			  "season": [0, 2]
+			}
+		  }
+		},
+		"rotating": {
+		  "daily": {
+			"pumpkin_seed": {
+			  "quantity": [5, 10, 15],
+			  "season": [0, 1],
+			  "chance": [85, 10, 5]
+			},
+			"onion_seed": {
+			  "quantity": [5, 10, 15],
+			  "season": [0, 1],
+			  "chance": [85, 10, 5]
+			}
+		  },
+		  "weekly": {
+			"radish_seed": {
+			  "quantity": [5, 10, 15],
+			  "season": [0, 1],
+			  "chance": [85, 10, 5]
+			}
+		  },
+		  "seasonal": {
+			"carrot_seed": {
+			  "quantity": [5, 10, 15],
+			  "season": [0, 1],
+			  "chance": [85, 10, 5]
+			}
+		  }
+		}
 	  },
 	  "name": "Template Shop",
 	  "owner": "npc_id"
