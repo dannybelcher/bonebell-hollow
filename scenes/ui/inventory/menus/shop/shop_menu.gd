@@ -188,7 +188,7 @@ func generate_inventory() -> Array:
 func _add_item(result: Array, item_id: String, base_qty: int, restock_type: String) -> void:
 	var bucket: Dictionary = purchases.get(restock_type, {})
 	var bought: int = int(bucket.get(item_id, 0))
-	var remaining: int = base_qty - bought
+	var remaining: int = base_qty - bought 
 
 	if remaining <= 0:
 		return
@@ -262,6 +262,7 @@ func populate_shop(inventory: Array) -> void:
 		var slot = SHOP_SLOT.instantiate()
 		slot.text = instance.get_name() + " x" + str(quantity)
 		slot.item = instance
+		slot.icon = instance.get_icon()
 		slot.set_meta("item_id", item_id)
 		slot.set_meta("quantity", quantity)
 		slot.set_meta("restock", restock)
