@@ -20,13 +20,13 @@
 			}
 		  },
 		  "weekly": {
-			"leek_seed": {
+			"watermelon_seed": {
 			  "quantity": 99,
 			  "season": [0, 2]
 			}
 		  },
 		  "seasonal": {
-			"leek_seed": {
+			"potato_seed": {
 			  "quantity": 99,
 			  "season": [0, 2]
 			}
@@ -37,26 +37,33 @@
 			"pumpkin_seed": {
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
-			  "chance": [85, 10, 5]
+			  "quantity_chance": [85, 10, 5],
+			"chance": 100
 			},
 			"onion_seed": {
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
-			  "chance": [85, 10, 5]
+			  "quantity_chance": [85, 10, 5],
+						"chance": 100
+
 			}
 		  },
 		  "weekly": {
 			"radish_seed": {
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
-			  "chance": [85, 10, 5]
+			  "quantity_chance": [85, 10, 5],
+						"chance": 50
+
 			}
 		  },
 		  "seasonal": {
 			"carrot_seed": {
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
-			  "chance": [85, 10, 5]
+			  "quantity_chance": [85, 10, 5],
+						"chance": 50
+
 			}
 		  }
 		}
