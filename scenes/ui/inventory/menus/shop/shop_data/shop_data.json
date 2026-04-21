@@ -16,7 +16,16 @@
 		  "daily": {
 			"leek_seed": {
 			  "quantity": 99,
-			  "season": [0, 2]
+			  "conditions": {
+				"season": [0, 2],
+				"week": [0, 3],
+				"day": [0, 1, 2, 3, 4, 5, 6],
+				"relationship": {
+				  "npc_id": 1000
+				},
+				"quest": ["quest_id"],
+				"weather": [0, 1, 2, 3, 4]
+			  }
 			}
 		  },
 		  "weekly": {
@@ -38,14 +47,13 @@
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
 			  "quantity_chance": [85, 10, 5],
-			"chance": 100
+			  "chance": 100
 			},
 			"onion_seed": {
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
 			  "quantity_chance": [85, 10, 5],
-						"chance": 100
-
+			  "chance": 100
 			}
 		  },
 		  "weekly": {
@@ -53,8 +61,7 @@
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
 			  "quantity_chance": [85, 10, 5],
-						"chance": 50
-
+			  "chance": 50
 			}
 		  },
 		  "seasonal": {
@@ -62,8 +69,7 @@
 			  "quantity": [5, 10, 15],
 			  "season": [0, 1],
 			  "quantity_chance": [85, 10, 5],
-						"chance": 50
-
+			  "chance": 50
 			}
 		  }
 		}
