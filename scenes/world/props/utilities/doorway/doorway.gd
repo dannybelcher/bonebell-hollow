@@ -26,7 +26,11 @@ func _on_animation_finished() -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if not locked:
 		area.get_parent().global_position = connected_door.marker_2d.global_position
-
+		if area.get_parent() is Player:
+			var player := area.get_parent() as Player
+			player.velocity = Vector2.ZERO
+			player.movement_locked = true
+			
 func unlock(key: String) -> bool:
 	if key == key_id:
 		animated_sprite_2d.play(str(type) + "_open")
