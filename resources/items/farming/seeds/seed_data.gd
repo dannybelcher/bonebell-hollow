@@ -29,7 +29,6 @@ func get_seed_icon() -> Texture2D:
 		Vector2((sprite_index + 2) * frame_width, 0),
 		Vector2i(frame_width, frame_height)
 	)
-	print(9)
 	return atlas
 	
 static func from_dict(data: Dictionary) -> SeedItemData:

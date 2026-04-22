@@ -91,7 +91,6 @@ func update_camera_bounds(rect: Rect2) -> void:
 	camera.limit_bottom = int(bottom)
 
 func on_player_entered_area(area: Node2D) -> void:
-	print(9)
 	previous_area = current_area
 	current_area  = area
 	changed_area.emit(area.name)
