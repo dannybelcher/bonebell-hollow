@@ -300,9 +300,7 @@ func populate_shop(inventory: Array) -> void:
 		sell.add_child(slot)
 
 func add_item(item: ItemInstance, slot: Node) -> void:
-	print(0)
 	if item == null:
-		print(.5)
 		return
 
 	var item_id: String  = item.id
@@ -310,11 +308,9 @@ func add_item(item: ItemInstance, slot: Node) -> void:
 
 	var success = InventoryManager.add_item(item)
 	if not success:
-		print(1)
 		return
 
 	if not purchases.has(restock):
-		print(2)
 		purchases[restock] = {}
 
 	purchases[restock][item_id] = int(purchases[restock].get(item_id, 0)) + 1
@@ -324,9 +320,7 @@ func add_item(item: ItemInstance, slot: Node) -> void:
 	slot.text = item.get_name() + " x" + str(quantity)
 
 	if quantity <= 0:
-		print(3)
 		slot.queue_free()
-	print(4)
 	save_shop_data()
 
 func sell_item(inventory: String, index: int, amount: int = 1) -> void:
