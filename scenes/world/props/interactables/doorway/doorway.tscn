@@ -1,6 +1,6 @@
 [gd_scene load_steps=16 format=3 uid="uid://bkq7r4elnmuyt"]
 
-[ext_resource type="Script" uid="uid://bwif1764ftseu" path="res://scenes/world/props/utilities/doorway/doorway.gd" id="1_x482l"]
+[ext_resource type="Script" uid="uid://bwif1764ftseu" path="res://scenes/world/props/interactables/doorway/doorway.gd" id="1_x482l"]
 [ext_resource type="Texture2D" uid="uid://bw47sv03i7xao" path="res://assets/tilesets/exterior/House/house.png" id="2_8yldl"]
 [ext_resource type="Texture2D" uid="uid://bwivjhc6apufb" path="res://assets/tilesets/dungeon/Props/animated props/Door.png" id="2_rjb2h"]
 

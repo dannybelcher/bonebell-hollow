@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvkgk4q7pulf1"]
+
+[ext_resource type="Script" uid="uid://dkjp5y7fo3k7t" path="res://scenes/world/props/interactables/mining/mining_ore.gd" id="1_8q2xr"]
+[ext_resource type="Texture2D" uid="uid://b7enxf1l8q7pl" path="res://assets/mining/Ores/orichalcum.png" id="1_uhtry"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8q2xr"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8las"]
+size = Vector2(7, 7)
+
+[node name="MiningOre" type="StaticBody2D"]
+script = ExtResource("1_8q2xr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_uhtry")
+hframes = 5
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8q2xr")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("RectangleShape2D_p8las")
+debug_color = Color(0, 0.63896304, 0.3757807, 0.41960785)
