@@ -67,7 +67,8 @@ func get_icon(id: String) -> Texture2D:
 		return _cache[cache_key]
  
 	var item = get_item(id)
- 
+	print("**************************************")
+	print(item.id, item.category)
 	if item.category == "seed":
 		var crop_id = id.replace("_seed", "")
 		var path    = "res://assets/farming/crops/%s.png" % crop_id
@@ -93,24 +94,33 @@ func get_icon(id: String) -> Texture2D:
 		return null
 		
 	if item.category == "ore":
-		var path    = "res://assets/mining/Ores/%s.png" % id
+		print("is_ore")
+		var path    = "res://assets/mining/Ores/%s.png" % id.replace("raw_", "")
 		if ResourceLoader.exists(path):
 			var atlas         = AtlasTexture.new()
 			atlas.atlas       = load(path)
-			atlas.region      = Rect2(Vector2(64, 0), Vector2i(16, 16))
+			var region_y = 0 if (
+				item.id.contains("raw_") or 
+				item.id.contains("coal") or
+				item.id.contains("stone")
+			) else 16
+			atlas.region      = Rect2(Vector2(64, region_y), Vector2i(16, 16))
 			_cache[cache_key] = atlas
 			return atlas
 		push_warning("ItemDatabase: crop icon not found for: %s at %s" % [id, path])
 		return null
 		
 	if item.category == "gem":
-		var path    = "res://assets/mining/Gems/%s.png" % id
+		var path    = "res://assets/mining/Gems/%s.png" % id.replace("uncut_", "")
 		if ResourceLoader.exists(path):
 			var atlas         = AtlasTexture.new()
 			atlas.atlas       = load(path)
-			atlas.region      = Rect2(Vector2(64, 0), Vector2i(16, 16))
+			var region_y = 0 if item.id.contains("uncut_") else 16
+			atlas.region      = Rect2(Vector2(64, region_y), Vector2i(16, 16))
 			_cache[cache_key] = atlas
+
 			return atlas
+	print("**************************************")
 			
 	var path = ""
 	if item and item.icon != "":

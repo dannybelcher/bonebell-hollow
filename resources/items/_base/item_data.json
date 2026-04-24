@@ -1,28 +1,409 @@
 [
-	{ "id": "stone",      "name": "Stone",      "category": "ore", "value": 2,    "stack_size": 99, "description": "A common grey stone. Useful as a basic building material." },
-	{ "id": "coal",       "name": "Coal",       "category": "ore", "value": 10,   "stack_size": 99, "description": "A dark combustible rock. Burns long and hot, ideal for smelting." },
-	{ "id": "iron",       "name": "Iron",       "category": "ore", "value": 20,   "stack_size": 99, "description": "A sturdy metal ore with a reddish tint. The backbone of most tools and weapons." },
-	{ "id": "lead",       "name": "Lead",       "category": "ore", "value": 18,   "stack_size": 99, "description": "A heavy, dull grey metal. Soft enough to work with basic tools." },
-	{ "id": "tin",        "name": "Tin",        "category": "ore", "value": 15,   "stack_size": 99, "description": "A silvery metal often combined with copper to make bronze." },
-	{ "id": "copper",     "name": "Copper",     "category": "ore", "value": 25,   "stack_size": 99, "description": "A warm reddish-orange metal. One of the first metals ever worked by hand." },
-	{ "id": "silver",     "name": "Silver",     "category": "ore", "value": 60,   "stack_size": 99, "description": "A lustrous white metal known for its purity. Said to ward off dark spirits." },
-	{ "id": "tungsten",   "name": "Tungsten",   "category": "ore", "value": 55,   "stack_size": 99, "description": "An exceptionally dense metal with the highest melting point of any element." },
-	{ "id": "gold",       "name": "Gold",       "category": "ore", "value": 150,  "stack_size": 99, "description": "A precious yellow metal that never tarnishes. Coveted by merchants and kings alike." },
-	{ "id": "platinum",   "name": "Platinum",   "category": "ore", "value": 175,  "stack_size": 99, "description": "Rarer than gold and far more durable. Used in the finest jewelry and instruments." },
-	{ "id": "cobalt",     "name": "Cobalt",     "category": "ore", "value": 200,  "stack_size": 99, "description": "A deep blue metallic ore with a faint magical resonance." },
-	{ "id": "palladium",  "name": "Palladium",  "category": "ore", "value": 220,  "stack_size": 99, "description": "A rare silvery metal with unusual lightness for its strength." },
-	{ "id": "mithril",    "name": "Mithril",    "category": "ore", "value": 350,  "stack_size": 99, "description": "A legendary metal, light as a feather and harder than steel. Few living smiths know how to work it." },
-	{ "id": "orichalcum", "name": "Orichalcum", "category": "ore", "value": 400,  "stack_size": 99, "description": "An ancient alloy of mythic origin. Glows faintly with an inner warmth that never fades." },
-	{ "id": "adamantite", "name": "Adamantite", "category": "ore", "value": 500,  "stack_size": 99, "description": "Nearly indestructible. Legends say it was forged in the core of a dying star." },
-	{ "id": "titanium",   "name": "Titanium",   "category": "ore", "value": 480,  "stack_size": 99, "description": "Extraordinarily strong yet surprisingly light. Resistant to corrosion and magic alike." },
-	{ "id": "meteorite",  "name": "Meteorite",  "category": "ore", "value": 600,  "stack_size": 99, "description": "A fragment of rock that fell from the sky. Still radiates a faint cosmic energy." },
+  {
+	"id": "stone",
+	"name": "Stone",
+	"category": "ore",
+	"value": 2,
+	"stack_size": 99,
+	"description": "A common grey stone. Useful as a basic building material."
+  },
+  {
+	"id": "coal",
+	"name": "Coal",
+	"category": "ore",
+	"value": 10,
+	"stack_size": 99,
+	"description": "A dark combustible rock. Burns long and hot, ideal for smelting."
+  },
 
-	{ "id": "diamond",    "name": "Diamond",    "category": "gem", "value": 750,  "stack_size": 99, "description": "The hardest natural substance known. Refracts light into a brilliant spectrum of color." },
-	{ "id": "emerald",    "name": "Emerald",    "category": "gem", "value": 500,  "stack_size": 99, "description": "A deep green gemstone associated with growth, luck, and the natural world." },
-	{ "id": "topaz",      "name": "Topaz",      "category": "gem", "value": 200,  "stack_size": 99, "description": "A warm golden gem said to bring clarity of mind to those who carry it." },
-	{ "id": "amethyst",   "name": "Amethyst",   "category": "gem", "value": 150,  "stack_size": 99, "description": "A violet crystal long associated with calm, wisdom, and spiritual protection." },
-	{ "id": "ruby",       "name": "Ruby",       "category": "gem", "value": 450,  "stack_size": 99, "description": "A fiery red gem that seems to glow from within. Symbol of passion and power." },
-	{ "id": "aquamarine", "name": "Aquamarine", "category": "gem", "value": 300,  "stack_size": 99, "description": "A pale blue-green gem the color of shallow ocean water. Prized by sailors for safe passage." },
-	{ "id": "sapphire",   "name": "Sapphire",   "category": "gem", "value": 400,  "stack_size": 99, "description": "A deep blue gem associated with loyalty, truth, and the night sky." },
-	{ "id": "peridot",    "name": "Peridot",    "category": "gem", "value": 250,  "stack_size": 99, "description": "A bright lime-green gem formed deep in the earth. Occasionally found in meteorites." }
+  {
+	"id": "iron",
+	"name": "Iron",
+	"category": "ore",
+	"value": 20,
+	"stack_size": 99,
+	"description": "A sturdy metal ore with a reddish tint. The backbone of most tools and weapons."
+  },
+  {
+	"id": "raw_iron",
+	"name": "Raw Iron Ore",
+	"category": "ore",
+	"value": 10,
+	"stack_size": 99,
+	"description": "Unrefined iron ore pulled directly from the earth."
+  },
+
+  {
+	"id": "lead",
+	"name": "Lead",
+	"category": "ore",
+	"value": 18,
+	"stack_size": 99,
+	"description": "A heavy, dull grey metal. Soft enough to work with basic tools."
+  },
+  {
+	"id": "raw_lead",
+	"name": "Raw Lead Ore",
+	"category": "ore",
+	"value": 9,
+	"stack_size": 99,
+	"description": "Unrefined lead ore in its natural state."
+  },
+
+  {
+	"id": "tin",
+	"name": "Tin",
+	"category": "ore",
+	"value": 15,
+	"stack_size": 99,
+	"description": "A silvery metal often combined with copper to make bronze."
+  },
+  {
+	"id": "raw_tin",
+	"name": "Raw Tin Ore",
+	"category": "ore",
+	"value": 8,
+	"stack_size": 99,
+	"description": "Unrefined tin ore found in shallow veins."
+  },
+
+  {
+	"id": "copper",
+	"name": "Copper",
+	"category": "ore",
+	"value": 25,
+	"stack_size": 99,
+	"description": "A warm reddish-orange metal. One of the first metals ever worked by hand."
+  },
+  {
+	"id": "raw_copper",
+	"name": "Raw Copper Ore",
+	"category": "ore",
+	"value": 12,
+	"stack_size": 99,
+	"description": "Unrefined copper ore with a dull greenish crust."
+  },
+
+  {
+	"id": "silver",
+	"name": "Silver",
+	"category": "ore",
+	"value": 60,
+	"stack_size": 99,
+	"description": "A lustrous white metal known for its purity. Said to ward off dark spirits."
+  },
+  {
+	"id": "raw_silver",
+	"name": "Raw Silver Ore",
+	"category": "ore",
+	"value": 30,
+	"stack_size": 99,
+	"description": "Unrefined silver ore embedded in dark stone."
+  },
+
+  {
+	"id": "tungsten",
+	"name": "Tungsten",
+	"category": "ore",
+	"value": 55,
+	"stack_size": 99,
+	"description": "An exceptionally dense metal with the highest melting point of any element."
+  },
+  {
+	"id": "raw_tungsten",
+	"name": "Raw Tungsten Ore",
+	"category": "ore",
+	"value": 28,
+	"stack_size": 99,
+	"description": "Unrefined tungsten ore, extremely dense even in its natural form."
+  },
+
+  {
+	"id": "gold",
+	"name": "Gold",
+	"category": "ore",
+	"value": 150,
+	"stack_size": 99,
+	"description": "A precious yellow metal that never tarnishes. Coveted by merchants and kings alike."
+  },
+  {
+	"id": "raw_gold",
+	"name": "Raw Gold Ore",
+	"category": "ore",
+	"value": 75,
+	"stack_size": 99,
+	"description": "Unrefined gold ore flecked with faint golden veins."
+  },
+
+  {
+	"id": "platinum",
+	"name": "Platinum",
+	"category": "ore",
+	"value": 175,
+	"stack_size": 99,
+	"description": "Rarer than gold and far more durable. Used in the finest jewelry and instruments."
+  },
+  {
+	"id": "raw_platinum",
+	"name": "Raw Platinum Ore",
+	"category": "ore",
+	"value": 88,
+	"stack_size": 99,
+	"description": "Unrefined platinum ore, difficult to extract and refine."
+  },
+
+  {
+	"id": "cobalt",
+	"name": "Cobalt",
+	"category": "ore",
+	"value": 200,
+	"stack_size": 99,
+	"description": "A deep blue metallic ore with a faint magical resonance."
+  },
+  {
+	"id": "raw_cobalt",
+	"name": "Raw Cobalt Ore",
+	"category": "ore",
+	"value": 100,
+	"stack_size": 99,
+	"description": "Unrefined cobalt ore with a bluish sheen."
+  },
+
+  {
+	"id": "palladium",
+	"name": "Palladium",
+	"category": "ore",
+	"value": 220,
+	"stack_size": 99,
+	"description": "A rare silvery metal with unusual lightness for its strength."
+  },
+  {
+	"id": "raw_palladium",
+	"name": "Raw Palladium Ore",
+	"category": "ore",
+	"value": 110,
+	"stack_size": 99,
+	"description": "Unrefined palladium ore, light even before refinement."
+  },
+
+  {
+	"id": "mithril",
+	"name": "Mithril",
+	"category": "ore",
+	"value": 350,
+	"stack_size": 99,
+	"description": "A legendary metal, light as a feather and harder than steel. Few living smiths know how to work it."
+  },
+  {
+	"id": "raw_mithril",
+	"name": "Raw Mithril Ore",
+	"category": "ore",
+	"value": 175,
+	"stack_size": 99,
+	"description": "Unrefined mithril ore, faintly luminous even in raw form."
+  },
+
+  {
+	"id": "orichalcum",
+	"name": "Orichalcum",
+	"category": "ore",
+	"value": 400,
+	"stack_size": 99,
+	"description": "An ancient alloy of mythic origin. Glows faintly with an inner warmth that never fades."
+  },
+  {
+	"id": "raw_orichalcum",
+	"name": "Raw Orichalcum Ore",
+	"category": "ore",
+	"value": 200,
+	"stack_size": 99,
+	"description": "Unrefined orichalcum ore with a faint inner glow."
+  },
+
+  {
+	"id": "adamantite",
+	"name": "Adamantite",
+	"category": "ore",
+	"value": 500,
+	"stack_size": 99,
+	"description": "Nearly indestructible. Legends say it was forged in the core of a dying star."
+  },
+  {
+	"id": "raw_adamantite",
+	"name": "Raw Adamantite Ore",
+	"category": "ore",
+	"value": 250,
+	"stack_size": 99,
+	"description": "Unrefined adamantite ore, extremely hard even before processing."
+  },
+
+  {
+	"id": "titanium",
+	"name": "Titanium",
+	"category": "ore",
+	"value": 480,
+	"stack_size": 99,
+	"description": "Extraordinarily strong yet surprisingly light. Resistant to corrosion and magic alike."
+  },
+  {
+	"id": "raw_titanium",
+	"name": "Raw Titanium Ore",
+	"category": "ore",
+	"value": 240,
+	"stack_size": 99,
+	"description": "Unrefined titanium ore, lightweight but incredibly tough."
+  },
+
+  {
+	"id": "meteorite",
+	"name": "Meteorite",
+	"category": "ore",
+	"value": 600,
+	"stack_size": 99,
+	"description": "A fragment of rock that fell from the sky. Still radiates a faint cosmic energy."
+  },
+  {
+	"id": "raw_meteorite",
+	"name": "Raw Meteorite Ore",
+	"category": "ore",
+	"value": 300,
+	"stack_size": 99,
+	"description": "Unrefined meteorite material still charged with cosmic residue."
+  },
+
+  {
+	"id": "diamond",
+	"name": "Diamond",
+	"category": "gem",
+	"value": 750,
+	"stack_size": 99,
+	"description": "The hardest natural substance known. Refracts light into a brilliant spectrum of color."
+  },
+  {
+	"id": "uncut_diamond",
+	"name": "Uncut Diamond",
+	"category": "gem",
+	"value": 450,
+	"stack_size": 99,
+	"description": "A rough diamond in its natural, unrefined form."
+  },
+
+  {
+	"id": "emerald",
+	"name": "Emerald",
+	"category": "gem",
+	"value": 500,
+	"stack_size": 99,
+	"description": "A deep green gemstone associated with growth, luck, and the natural world."
+  },
+  {
+	"id": "uncut_emerald",
+	"name": "Uncut Emerald",
+	"category": "gem",
+	"value": 300,
+	"stack_size": 99,
+	"description": "A rough emerald still embedded in host rock."
+  },
+
+  {
+	"id": "topaz",
+	"name": "Topaz",
+	"category": "gem",
+	"value": 200,
+	"stack_size": 99,
+	"description": "A warm golden gem said to bring clarity of mind to those who carry it."
+  },
+  {
+	"id": "uncut_topaz",
+	"name": "Uncut Topaz",
+	"category": "gem",
+	"value": 120,
+	"stack_size": 99,
+	"description": "A rough topaz crystal in its natural state."
+  },
+
+  {
+	"id": "amethyst",
+	"name": "Amethyst",
+	"category": "gem",
+	"value": 150,
+	"stack_size": 99,
+	"description": "A violet crystal long associated with calm, wisdom, and spiritual protection."
+  },
+  {
+	"id": "uncut_amethyst",
+	"name": "Uncut Amethyst",
+	"category": "gem",
+	"value": 90,
+	"stack_size": 99,
+	"description": "A rough amethyst crystal with a dull exterior crust."
+  },
+
+  {
+	"id": "ruby",
+	"name": "Ruby",
+	"category": "gem",
+	"value": 450,
+	"stack_size": 99,
+	"description": "A fiery red gem that seems to glow from within. Symbol of passion and power."
+  },
+  {
+	"id": "uncut_ruby",
+	"name": "Uncut Ruby",
+	"category": "gem",
+	"value": 270,
+	"stack_size": 99,
+	"description": "A rough ruby still encased in natural mineral matrix."
+  },
+
+  {
+	"id": "aquamarine",
+	"name": "Aquamarine",
+	"category": "gem",
+	"value": 300,
+	"stack_size": 99,
+	"description": "A pale blue-green gem the color of shallow ocean water. Prized by sailors for safe passage."
+  },
+  {
+	"id": "uncut_aquamarine",
+	"name": "Uncut Aquamarine",
+	"category": "gem",
+	"value": 180,
+	"stack_size": 99,
+	"description": "A rough aquamarine crystal with cloudy edges."
+  },
+
+  {
+	"id": "sapphire",
+	"name": "Sapphire",
+	"category": "gem",
+	"value": 400,
+	"stack_size": 99,
+	"description": "A deep blue gem associated with loyalty, truth, and the night sky."
+  },
+  {
+	"id": "uncut_sapphire",
+	"name": "Uncut Sapphire",
+	"category": "gem",
+	"value": 240,
+	"stack_size": 99,
+	"description": "A rough sapphire with a dark, unpolished surface."
+  },
+
+  {
+	"id": "peridot",
+	"name": "Peridot",
+	"category": "gem",
+	"value": 250,
+	"stack_size": 99,
+	"description": "A bright lime-green gem formed deep in the earth. Occasionally found in meteorites."
+  },
+  {
+	"id": "uncut_peridot",
+	"name": "Uncut Peridot",
+	"category": "gem",
+	"value": 150,
+	"stack_size": 99,
+	"description": "A rough peridot crystal with a dull green glow."
+  }
 ]
