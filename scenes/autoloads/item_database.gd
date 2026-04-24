@@ -4,6 +4,7 @@ var FILE_CLASS_MAP = {
 	"res://resources/items/farming/seeds/seeds.json": SeedItemData,
 	"res://resources/items/farming/crops/crops.json": ConsumableItemData,
 	"res://resources/items/equipment/weapons/weapons.json": WeaponItemData,
+	"res://resources/items/_base/item_data.json": ItemData
 }
 
 const CATEGORY_ICONS = {
@@ -91,6 +92,26 @@ func get_icon(id: String) -> Texture2D:
 		push_warning("ItemDatabase: crop icon not found for: %s at %s" % [id, path])
 		return null
 		
+	if item.category == "ore":
+		var path    = "res://assets/mining/Ores/%s.png" % id
+		if ResourceLoader.exists(path):
+			var atlas         = AtlasTexture.new()
+			atlas.atlas       = load(path)
+			atlas.region      = Rect2(Vector2(64, 0), Vector2i(16, 16))
+			_cache[cache_key] = atlas
+			return atlas
+		push_warning("ItemDatabase: crop icon not found for: %s at %s" % [id, path])
+		return null
+		
+	if item.category == "gem":
+		var path    = "res://assets/mining/Gems/%s.png" % id
+		if ResourceLoader.exists(path):
+			var atlas         = AtlasTexture.new()
+			atlas.atlas       = load(path)
+			atlas.region      = Rect2(Vector2(64, 0), Vector2i(16, 16))
+			_cache[cache_key] = atlas
+			return atlas
+			
 	var path = ""
 	if item and item.icon != "":
 		path = item.icon

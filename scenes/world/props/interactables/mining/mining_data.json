@@ -1,0 +1,202 @@
+{
+  "stone": {
+	"drops": {
+	  "stone": 1
+	},
+	"health_points": 2,
+	"tier_level": 1
+  },
+  "coal": {
+	"drops": {
+	  "coal": 1,
+	  "stone": 1
+	},
+	"health_points": 3,
+	"tier_level": 1
+  },
+  "tin": {
+	"drops": {
+	  "tin": 1,
+	  "stone": 1
+	},
+	"health_points": 4,
+	"tier_level": 1
+  },
+  "copper": {
+	"drops": {
+	  "copper": 1,
+	  "stone": 1
+	},
+	"health_points": 4,
+	"tier_level": 1
+  },
+  "iron": {
+	"drops": {
+	  "iron": 1,
+	  "stone": 1
+	},
+	"health_points": 5,
+	"tier_level": 2
+  },
+  "lead": {
+	"drops": {
+	  "lead": 1,
+	  "stone": 1
+	},
+	"health_points": 5,
+	"tier_level": 2
+  },
+  "silver": {
+	"drops": {
+	  "silver": 1,
+	  "stone": 1
+	},
+	"health_points": 6,
+	"tier_level": 2
+  },
+  "tungsten": {
+	"drops": {
+	  "tungsten": 1,
+	  "stone": 1
+	},
+	"health_points": 7,
+	"tier_level": 3
+  },
+  "gold": {
+	"drops": {
+	  "gold": 1,
+	  "stone": 1
+	},
+	"health_points": 8,
+	"tier_level": 3
+  },
+  "platinum": {
+	"drops": {
+	  "platinum": 1,
+	  "stone": 1
+	},
+	"health_points": 9,
+	"tier_level": 3
+  },
+  "cobalt": {
+	"drops": {
+	  "cobalt": 1,
+	  "stone": 1
+	},
+	"health_points": 10,
+	"tier_level": 4
+  },
+  "palladium": {
+	"drops": {
+	  "palladium": 1,
+	  "stone": 1
+	},
+	"health_points": 11,
+	"tier_level": 4
+  },
+  "titanium": {
+	"drops": {
+	  "titanium": 1,
+	  "stone": 1
+	},
+	"health_points": 12,
+	"tier_level": 4
+  },
+  "mithril": {
+	"drops": {
+	  "mithril": 1,
+	  "stone": 1
+	},
+	"health_points": 13,
+	"tier_level": 5
+  },
+  "orichalcum": {
+	"drops": {
+	  "orichalcum": 1,
+	  "stone": 1
+	},
+	"health_points": 14,
+	"tier_level": 5
+  },
+  "adamantite": {
+	"drops": {
+	  "adamantite": 1,
+	  "stone": 1
+	},
+	"health_points": 15,
+	"tier_level": 5
+  },
+  "meteorite": {
+	"drops": {
+	  "meteorite": 1,
+	  "stone": 2
+	},
+	"health_points": 16,
+	"tier_level": 6
+  },
+
+  "amethyst": {
+	"drops": {
+	  "amethyst": 1,
+	  "stone": 1
+	},
+	"health_points": 6,
+	"tier_level": 2
+  },
+  "topaz": {
+	"drops": {
+	  "topaz": 1,
+	  "stone": 1
+	},
+	"health_points": 7,
+	"tier_level": 2
+  },
+  "peridot": {
+	"drops": {
+	  "peridot": 1,
+	  "stone": 1
+	},
+	"health_points": 8,
+	"tier_level": 3
+  },
+  "aquamarine": {
+	"drops": {
+	  "aquamarine": 1,
+	  "stone": 1
+	},
+	"health_points": 9,
+	"tier_level": 3
+  },
+  "sapphire": {
+	"drops": {
+	  "sapphire": 1,
+	  "stone": 1
+	},
+	"health_points": 10,
+	"tier_level": 4
+  },
+  "ruby": {
+	"drops": {
+	  "ruby": 1,
+	  "stone": 1
+	},
+	"health_points": 11,
+	"tier_level": 4
+  },
+  "emerald": {
+	"drops": {
+	  "emerald": 1,
+	  "stone": 1
+	},
+	"health_points": 12,
+	"tier_level": 5
+  },
+  "diamond": {
+	"drops": {
+	  "diamond": 1,
+	  "stone": 2
+	},
+	"health_points": 14,
+	"tier_level": 6
+  }
+}

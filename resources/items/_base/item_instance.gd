@@ -6,9 +6,14 @@ var quantity: int
 var quality: int
 
 func init_instance(item_id: String, _quantity = 1, _quality = 0) -> ItemInstance:
+	print("INIT:", item_id, "quality:", _quality)
+
 	id = item_id
 	quantity = _quantity
 	quality = _quality
+
+	print("AFTER INIT:", quality)
+
 	return self
 
 func get_data() -> ItemData:
