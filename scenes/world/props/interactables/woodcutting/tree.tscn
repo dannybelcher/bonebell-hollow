@@ -369,7 +369,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jtwvn")
 }],
-"loop": true,
+"loop": false,
 "name": &"pine",
 "speed": 5.0
 }, {
@@ -427,7 +427,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4kf23")
 }],
-"loop": true,
+"loop": false,
 "name": &"spruce",
 "speed": 5.0
 }, {
@@ -462,14 +462,16 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8mx3x"]
-radius = 50.596443
+radius = 24.0
 
 [node name="Tree" type="Node2D"]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_picjn")
-animation = &"spruce"
-frame_progress = 0.48308805
+animation = &"pine"
+autoplay = "pine"
+frame = 7
+frame_progress = 1.0
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 513

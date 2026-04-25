@@ -39,6 +39,8 @@ func _update_groups() -> void:
 
 func set_seed(_seed_id: String) -> void:
 	if not current_seed and is_hoed and can_plant():
+		var scene = preload("uid://b6hoe4d0aw7ng").instantiate()
+		add_child(scene)
 		current_seed = ItemDatabase.create_instance(_seed_id, 0, 0, modifiers)
 		if current_seed:
 			_set_seed_stage(0)
