@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var crop_sprite: Sprite2D = $CropSprite
+@onready var area_2d: Area2D = $Area2D
 
 var current_seed: SeedItemInstance
 var modifiers: Array[ItemModifier]
@@ -9,6 +10,9 @@ var is_watered: bool = false
 var is_hoed: bool = false
 var is_dead: bool = false
 
+func can_plant() -> bool:
+	return area_2d.get_overlapping_areas().is_empty()
+	
 func _ready() -> void:
 	animated_sprite_2d.play("default")
 	animated_sprite_2d.pause()
@@ -34,7 +38,7 @@ func _update_groups() -> void:
 		add_to_group("harvestable_crop")
 
 func set_seed(_seed_id: String) -> void:
-	if not current_seed and is_hoed:
+	if not current_seed and is_hoed and can_plant():
 		current_seed = ItemDatabase.create_instance(_seed_id, 0, 0, modifiers)
 		if current_seed:
 			_set_seed_stage(0)

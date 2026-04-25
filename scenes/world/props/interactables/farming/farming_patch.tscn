@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://iaqcyurqecrj"]
+[gd_scene load_steps=11 format=3 uid="uid://iaqcyurqecrj"]
 
 [ext_resource type="Script" uid="uid://vw7deppxv5g4" path="res://scenes/world/props/interactables/farming/farming_patch.gd" id="1_er82k"]
 [ext_resource type="Texture2D" uid="uid://b0uebiulqoka" path="res://assets/farming/misc.png" id="1_fy21d"]
@@ -49,6 +49,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_er82k"]
 size = Vector2(7, 7)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kc7wo"]
+size = Vector2(14, 14)
+
 [node name="FarmingPatch" type="Node2D"]
 script = ExtResource("1_er82k")
 
@@ -65,3 +68,9 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
 shape = SubResource("RectangleShape2D_er82k")
 debug_color = Color(0, 0.63896304, 0.3757807, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 513
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_kc7wo")
