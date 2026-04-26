@@ -36,7 +36,6 @@ metadata/_custom_type_script = "uid://bds4s1o8n0lr3"
 visible = false
 
 [node name="Maps" type="Node2D" parent="."]
-y_sort_enabled = true
 
 [node name="HumanExteriorMap" parent="Maps" instance=ExtResource("4_wbupf")]
 
