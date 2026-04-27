@@ -1,6 +1,7 @@
-[gd_scene load_steps=60 format=3 uid="uid://b6hoe4d0aw7ng"]
+[gd_scene load_steps=62 format=3 uid="uid://b6hoe4d0aw7ng"]
 
 [ext_resource type="Texture2D" uid="uid://f783u4bilwtk" path="res://assets/tilesets/exterior/Props/Tree.png" id="1_8mx3x"]
+[ext_resource type="Script" uid="uid://d1gny5rrq5e5v" path="res://scenes/world/props/interactables/woodcutting/tree.gd" id="1_f2evp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f2evp"]
 atlas = ExtResource("1_8mx3x")
@@ -253,7 +254,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7q8nq")
 }],
-"loop": true,
+"loop": false,
 "name": &"birch",
 "speed": 5.0
 }, {
@@ -282,7 +283,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_llui2")
 }],
-"loop": true,
+"loop": false,
 "name": &"birch_sapling",
 "speed": 5.0
 }, {
@@ -311,7 +312,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t2kh3")
 }],
-"loop": true,
+"loop": false,
 "name": &"maple",
 "speed": 5.0
 }, {
@@ -340,7 +341,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4liiq")
 }],
-"loop": true,
+"loop": false,
 "name": &"maple_sapling",
 "speed": 5.0
 }, {
@@ -398,7 +399,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c3dd6")
 }],
-"loop": true,
+"loop": false,
 "name": &"pine_sapling",
 "speed": 5.0
 }, {
@@ -456,23 +457,27 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_58ikj")
 }],
-"loop": true,
+"loop": false,
 "name": &"spruce_sapling",
 "speed": 1.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mx3x"]
+size = Vector2(16, 16)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8mx3x"]
 radius = 24.0
 
-[node name="Tree" type="Node2D"]
+[node name="Tree" type="StaticBody2D"]
+script = ExtResource("1_f2evp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_picjn")
-animation = &"pine"
-autoplay = "pine"
-frame = 7
-frame_progress = 1.0
+animation = &"spruce_sapling"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8mx3x")
 
 [node name="Area2D" type="Area2D" parent="."]
 position = Vector2(0, -16)

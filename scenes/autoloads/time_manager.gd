@@ -17,7 +17,7 @@ var current_day: int = 1
 var current_week: int = 1
 var current_season: int = Season.SPRING
 var current_year: int = 1
-var day_length: float = 5.0
+var day_length: float = .20
 var is_24_hour: bool = false
 
 const DAYS_PER_WEEK: int = 7

@@ -63,7 +63,7 @@ var weapon_types = [
 ]
 
 var tier: int = 0
-var health: int = 10
+var health: int = 0
 
 # Store loot as:
 # {
@@ -113,7 +113,6 @@ func _set_random_rock_sprite() -> void:
 		sprite_2d.texture = texture
 		return
 
-	# Last column is inventory icon, ignore it
 	var usable_columns := columns - 1
 
 	var possible_frames: Array[Vector2i] = []
@@ -175,9 +174,6 @@ func _handle_hit(character: Character) -> void:
 
 
 func _load_mining_data() -> void:
-	print("=== LOADING MINING DATA ===")
-	print("Rock type:", type)
-
 	var file := FileAccess.open(MINING_DATA_PATH, FileAccess.READ)
 	if file == null:
 		push_error("Failed to open mining data: " + MINING_DATA_PATH)
@@ -185,8 +181,6 @@ func _load_mining_data() -> void:
 
 	var json_text := file.get_as_text()
 	file.close()
-
-	print("Raw JSON text loaded")
 
 	var parsed = JSON.parse_string(json_text)
 
@@ -200,21 +194,14 @@ func _load_mining_data() -> void:
 
 	var data: Dictionary = parsed
 
-	print("Available mining keys:", data.keys())
-
 	if !data.has(type):
 		push_warning("No mining data found for type: " + type)
 		return
 
 	var rock_data: Dictionary = data[type]
 
-	print("Rock data found:", rock_data)
-
 	health = int(rock_data.get("health_points", 10))
 	tier = int(rock_data.get("tier_level", 0))
-
-	print("Health:", health)
-	print("Tier:", tier)
 
 	loot.clear()
 
@@ -226,31 +213,16 @@ func _load_mining_data() -> void:
 
 	loot = drops.duplicate(true)
 
-	print("Loot loaded:", loot)
-	print("=== END LOADING ===")
 func _drop_loot() -> void:
-	print("=== DROPPING LOOT ===")
-	print("Current loot:", loot)
-
 	if loot.is_empty():
 		push_warning("Loot is empty when trying to drop!")
 
 	for item_id in loot.keys():
 		var quantity: int = int(loot[item_id])
-
-		print("Trying to create item:")
-		print("- item_id:", item_id)
-		print("- quantity:", quantity)
-
 		var item_instance = ItemDatabase.create_instance(item_id, quantity, 0)
 
 		if item_instance == null:
 			push_error("FAILED: ItemDatabase.create_instance returned null for: " + str(item_id))
 			continue
 
-		print("Item instance created successfully:", item_instance)
-
 		InventoryManager.add_item(item_instance)
-		print("Added to inventory:", item_id)
-
-	print("=== END DROP ===")
