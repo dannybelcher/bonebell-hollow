@@ -1,6 +1,7 @@
-[gd_scene load_steps=314 format=3 uid="uid://ctmxavri2ncwc"]
+[gd_scene load_steps=315 format=3 uid="uid://ctmxavri2ncwc"]
 
 [ext_resource type="Script" uid="uid://4mqnlb2c51f5" path="res://scenes/entities/characters/character.gd" id="1_y6gjo"]
+[ext_resource type="Texture2D" uid="uid://bc3lyqf4fwkkv" path="res://assets/tilesets/exterior/Icons/shadow.png" id="2_2cwm6"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_ru37r"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/entities/characters/spritesheets/skin/skin_master_sheet.png" id="3_2cwm6"]
 [ext_resource type="Texture2D" uid="uid://tkmucu16wosp" path="res://assets/entities/characters/spritesheets/equipment/clothing/tunics/tunic_1/tunic_green_master_sheet.png" id="4_ru37r"]
@@ -11555,6 +11556,10 @@ collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_y6gjo")
 
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("2_2cwm6")
+
 [node name="Sprites" type="Node2D" parent="."]
 position = Vector2(0, -2)
 
@@ -11564,6 +11569,7 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("2_ru37r")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Skin" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11571,12 +11577,14 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("3_2cwm6")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Outfit" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("4_ru37r")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Hand1" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
@@ -11584,24 +11592,28 @@ self_modulate = Color(0.97642416, 0.8184204, 0.74514747, 1)
 texture = ExtResource("5_gxwu6")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Head" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 visible = false
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Boots" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("6_8jwhh")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="EquippedItem" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true
 texture = ExtResource("7_2cwm6")
 hframes = 24
 vframes = 22
+frame = 1
 
 [node name="Ammo" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true

@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://dvkgk4q7pulf1"]
+[gd_scene load_steps=5 format=3 uid="uid://dvkgk4q7pulf1"]
 
 [ext_resource type="Script" uid="uid://dkjp5y7fo3k7t" path="res://scenes/world/props/interactables/mining/mining_ore.gd" id="1_8q2xr"]
+[ext_resource type="Texture2D" uid="uid://bc3lyqf4fwkkv" path="res://assets/tilesets/exterior/Icons/shadow.png" id="2_8q2xr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8q2xr"]
 size = Vector2(12, 12)
@@ -11,6 +12,9 @@ size = Vector2(7, 7)
 [node name="MiningOre" type="StaticBody2D"]
 script = ExtResource("1_8q2xr")
 type = "coal"
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_8q2xr")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 
