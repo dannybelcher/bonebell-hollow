@@ -6,51 +6,45 @@ class_name Enemy
 var _is_contact_enemy: bool = false
 var _last_hit_by: Character = null
 var _last_hit_timer: float = 0.0
+
 const AGGRO_MEMORY: float = 3.0
+
 
 func _ready() -> void:
 	target_group = "fighters"
 	combatant_group = "enemies"
+
 	super._ready()
+
 	_is_contact_enemy = stats.weapon == "contact"
+
 	if _is_contact_enemy:
 		contact_damage_box.body_entered.connect(_on_body_entered)
-		_start_damage_cycle()
 	else:
-		contact_damage_box.monitoring  = false
+		contact_damage_box.monitoring = false
 		contact_damage_box.monitorable = false
+
 
 func _physics_process(delta: float) -> void:
 	if is_dead or GameManager.is_paused:
 		return
-		
+
 	if _last_hit_timer > 0:
 		_last_hit_timer -= delta
 		if _last_hit_timer <= 0:
 			_last_hit_by = null
+
 	super(delta)
+
 
 func _get_buff_target() -> Character:
 	return _current_target
 
-func _start_damage_cycle() -> void:
-	var timer := Timer.new()
-	add_child(timer)
-	timer.wait_time = stats.contact_damage_rate
-	timer.autostart = true
-	timer.timeout.connect(_cycle_damage_box)
-	timer.start()
-
-func _cycle_damage_box() -> void:
-	if is_dead:
-		return
-	contact_damage_box.monitoring = false
-	await get_tree().process_frame
-	contact_damage_box.monitoring = true
 
 func _on_body_entered(body: Node) -> void:
 	if body is Character and not body is Enemy:
 		_deal_contact_damage(body)
+
 
 func _deal_contact_damage(target: Character) -> void:
 	target.take_hit(
@@ -61,16 +55,24 @@ func _deal_contact_damage(target: Character) -> void:
 		global_position.direction_to(target.global_position)
 	)
 
+
 func _fallback_movement() -> Vector2:
 	var player := GameManager.get_player()
-	if player == null or player.is_dead or player._current_tilemap_area != _current_tilemap_area or global_position.distance_to(player.global_position) > aggro_range:
+
+	if player == null \
+	or player.is_dead \
+	or player._current_tilemap_area != _current_tilemap_area \
+	or global_position.distance_to(player.global_position) > aggro_range:
 		return Vector2.ZERO
+
 	return get_follow_direction(player, stop_distance)
+
 
 func _update_target() -> void:
 	# 1. Someone hit us recently — target them if still in range
 	if _last_hit_by != null and not _last_hit_by.is_dead:
 		var hit_dist := global_position.distance_to(_last_hit_by.global_position)
+
 		if hit_dist <= aggro_range:
 			_current_target = _last_hit_by
 			return
@@ -86,31 +88,39 @@ func _update_target() -> void:
 	# 3. Fall back to player
 	_current_target = GameManager.get_player()
 
+
 func notify_attacked_by(attacker: Character) -> void:
 	if attacker != null and not attacker.is_dead:
 		_last_hit_by = attacker
 		_last_hit_timer = AGGRO_MEMORY
 		_current_target = attacker
 
+
 func _handle_death() -> void:
-	contact_damage_box.monitoring  = false
+	contact_damage_box.monitoring = false
 	contact_damage_box.monitorable = false
+
 	super._handle_death()
 	_drop_items()
+
 
 func _drop_items() -> void:
 	for loot in stats.loot_table:
 		if randf() > loot.chance:
 			continue
-		var quantity      = randi_range(loot.min_quantity, loot.max_quantity)
-		var quality       = randi_range(loot.min_quality,  loot.max_quality)
+
+		var quantity = randi_range(loot.min_quantity, loot.max_quantity)
+		var quality = randi_range(loot.min_quality, loot.max_quality)
+
 		var item_instance = ItemDatabase.create_instance(
 			loot.item_id,
 			quantity,
 			quality,
 			loot.modifiers
 		)
+
 		item_instance.drop()
+
 
 func _handle_interaction(interacter: Character) -> void:
 	print("Interacted with enemy: " + stats.name)
