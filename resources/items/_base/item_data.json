@@ -405,5 +405,13 @@
 	"value": 150,
 	"stack_size": 99,
 	"description": "A rough peridot crystal with a dull green glow."
+  },
+  {
+	"id": "wood",
+	"name": "Wood",
+	"category": "wood",
+	"value": 5,
+	"stack_size": 99,
+	"description": "A simple wooden log. Great for crafting"
   }
 ]

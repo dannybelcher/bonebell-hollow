@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://b6hoe4d0aw7ng"]
+[gd_scene load_steps=63 format=3 uid="uid://b6hoe4d0aw7ng"]
 
 [ext_resource type="Texture2D" uid="uid://f783u4bilwtk" path="res://assets/tilesets/exterior/Props/Tree.png" id="1_8mx3x"]
 [ext_resource type="Script" uid="uid://d1gny5rrq5e5v" path="res://scenes/world/props/interactables/woodcutting/tree.gd" id="1_f2evp"]
@@ -468,7 +468,11 @@ size = Vector2(16, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_8mx3x"]
 radius = 24.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f2evp"]
+size = Vector2(7, 7)
+
 [node name="Tree" type="StaticBody2D"]
+collision_layer = 513
 script = ExtResource("1_f2evp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -485,3 +489,11 @@ collision_layer = 513
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_8mx3x")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("RectangleShape2D_f2evp")
+debug_color = Color(0, 0.63896304, 0.3757807, 0.41960785)
