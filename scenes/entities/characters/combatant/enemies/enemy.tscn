@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://i1lcfqcbkel4" path="res://scenes/entities/characters/combatant/enemies/enemy.gd" id="1_wasqw"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_5apcq"]
+[ext_resource type="Texture2D" uid="uid://1okt02s107jd" path="res://assets/tilesets/exterior/Icons/shadow_wide.png" id="2_663w6"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/entities/characters/spritesheets/skin/skin_master_sheet.png" id="3_bfgux"]
 [ext_resource type="Texture2D" uid="uid://6lu7bdfgjeot" path="res://assets/entities/characters/spritesheets/equipment/clothing/armor/armor_2/armor_2_master_sheet.png" id="4_7cbci"]
 [ext_resource type="Texture2D" uid="uid://peflha0qf4xa" path="res://assets/entities/characters/spritesheets/hand/hand_primary_no_outline_master_sheet.png" id="5_j44p2"]
 [ext_resource type="Texture2D" uid="uid://b2xj0n3587end" path="res://assets/entities/characters/spritesheets/equipment/weapons/swords/gold_sword_master_sheet.png" id="7_5u8mn"]
-[ext_resource type="Texture2D" uid="uid://bc3lyqf4fwkkv" path="res://assets/tilesets/exterior/Icons/shadow.png" id="8_663w6"]
 [ext_resource type="Texture2D" uid="uid://q47hnvujjxmd" path="res://assets/entities/characters/spritesheets/outline/outline_master_sheet.png" id="8_pfnjd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lfvvh"]
@@ -11529,12 +11529,12 @@ collision_mask = 7169
 motion_mode = 1
 script = ExtResource("1_wasqw")
 
-[node name="Shadow" type="Sprite2D" parent="."]
-position = Vector2(0, 1)
-texture = ExtResource("8_663w6")
-
 [node name="Sprites" type="Node2D" parent="."]
 position = Vector2(0, -2)
+
+[node name="Shadow" type="Sprite2D" parent="Sprites"]
+position = Vector2(0, 3)
+texture = ExtResource("2_663w6")
 
 [node name="Hand2" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true

@@ -1,6 +1,7 @@
-[gd_scene load_steps=316 format=3 uid="uid://dwl3kkfqyx6fp"]
+[gd_scene load_steps=317 format=3 uid="uid://dwl3kkfqyx6fp"]
 
 [ext_resource type="Script" uid="uid://d1h7el7qq3b5v" path="res://scenes/entities/characters/combatant/summon/summon.gd" id="1_5mpqm"]
+[ext_resource type="Texture2D" uid="uid://1okt02s107jd" path="res://assets/tilesets/exterior/Icons/shadow_wide.png" id="2_d2ry5"]
 [ext_resource type="Texture2D" uid="uid://b8cqdx56l6fhd" path="res://assets/entities/characters/spritesheets/hand/hand_secondary_master_sheet.png" id="2_g724x"]
 [ext_resource type="Texture2D" uid="uid://4jkenui4sr68" path="res://assets/entities/characters/spritesheets/skin/skin_master_sheet.png" id="3_d2ry5"]
 [ext_resource type="Texture2D" uid="uid://6lu7bdfgjeot" path="res://assets/entities/characters/spritesheets/equipment/clothing/armor/armor_2/armor_2_master_sheet.png" id="4_7uqt1"]
@@ -11530,6 +11531,10 @@ script = ExtResource("1_5mpqm")
 
 [node name="Sprites" type="Node2D" parent="."]
 position = Vector2(0, -2)
+
+[node name="Shadow" type="Sprite2D" parent="Sprites"]
+position = Vector2(0, 3)
+texture = ExtResource("2_d2ry5")
 
 [node name="Hand2" type="Sprite2D" parent="Sprites"]
 unique_name_in_owner = true

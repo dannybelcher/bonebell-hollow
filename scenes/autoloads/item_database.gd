@@ -67,8 +67,6 @@ func get_icon(id: String) -> Texture2D:
 		return _cache[cache_key]
  
 	var item = get_item(id)
-	print("**************************************")
-	print(item.id, item.category)
 	if item.category == "seed":
 		var crop_id = id.replace("_seed", "")
 		var path    = "res://assets/farming/crops/%s.png" % crop_id
@@ -94,7 +92,6 @@ func get_icon(id: String) -> Texture2D:
 		return null
 		
 	if item.category == "ore":
-		print("is_ore")
 		var path    = "res://assets/mining/Ores/%s.png" % id.replace("raw_", "")
 		if ResourceLoader.exists(path):
 			var atlas         = AtlasTexture.new()
@@ -120,8 +117,16 @@ func get_icon(id: String) -> Texture2D:
 			_cache[cache_key] = atlas
 
 			return atlas
-	print("**************************************")
-			
+	if item.category == "wood":
+		var path    = "res://assets/tilesets/exterior/Icons/icon.png"
+		if ResourceLoader.exists(path):
+			var atlas         = AtlasTexture.new()
+			atlas.atlas       = load(path)
+			var region_y = 48 if item.id.contains("hard") else 16
+			atlas.region      = Rect2(Vector2(0, region_y), Vector2i(16, 16))
+			_cache[cache_key] = atlas
+
+			return atlas		
 	var path = ""
 	if item and item.icon != "":
 		path = item.icon

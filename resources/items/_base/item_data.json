@@ -412,6 +412,14 @@
 	"category": "wood",
 	"value": 5,
 	"stack_size": 99,
-	"description": "A simple wooden log. Great for crafting"
+	"description": "A simple wooden log. Great for crafting."
+  },
+  {
+	"id": "hardwood",
+	"name": "Hardwood",
+	"category": "wood",
+	"value": 5,
+	"stack_size": 99,
+	"description": "A hardened log. Used for advanced crafting."
   }
 ]
